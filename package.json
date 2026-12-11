@@ -6,9 +6,15 @@
   "scripts": {
     "build": "pnpm -r build",
     "test": "pnpm -r test",
-    "smoke": "sh scripts/smoke.sh"
+    "smoke": "sh scripts/smoke.sh",
+    "demo": "pnpm build && echo 'Open http://127.0.0.1:4173/apps/playground-vanilla/' && python3 -m http.server 4173 --bind 127.0.0.1",
+    "fixtures": "bash scripts/fixtures.sh",
+    "bench": "pnpm build && node benchmarks/beam/run.ts",
+    "browsers": "pnpm fixtures && playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
     "esbuild": "0.28.2",
     "happy-dom": "21.0.4",
     "typescript": "6.0.3",

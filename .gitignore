@@ -39,3 +39,14 @@ benchmark-results/
 .vscode/
 *.swp
 # Keep source, package manifests, lockfiles, fixtures and reproducible test scripts tracked.
+# Consumer fixtures: generated per run by scripts/fixtures.sh
+tests/compatibility/.pack/
+tests/compatibility/*/vendor/
+tests/compatibility/*/ihui-check.*
+tests/compatibility/*/src/ihui-check.*
+!tests/compatibility/shared/ihui-check.*
+# Fixture lockfiles stay local: direct versions are pinned exactly in each package.json
+tests/compatibility/*/package-lock.json
+apps/
+tests/
+scripts/

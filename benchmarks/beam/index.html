@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ihui-beam benchmark</title>
+<style>
+  body { margin: 0; background: #16171b; color: #e8e8ea; font: 14px/1.4 system-ui, sans-serif; }
+  #grid { display: grid; grid-template-columns: repeat(5, 260px); gap: 12px; padding: 12px; }
+  .card { height: 72px; padding: 12px; box-sizing: border-box; background: #1f2026; border-radius: 16px; }
+  .off #grid { margin-top: 20000px; } /* all beams far below the viewport */
+</style>
+</head>
+<body>
+<div id="grid"></div>
+<script type="module">
+  // ?n=<count>&variant=glow|trace|pulse&drift&off  — the runner (run.ts) measures; this page only builds.
+  import { defineBeam } from '../../packages/core/dist/ihui.min.js';
+  const q = new URLSearchParams(location.search);
+  const n = Number(q.get('n') || 0), variant = q.get('variant') || 'glow';
+  if (q.has('off')) document.body.className = 'off';
+  defineBeam();
+  const grid = document.getElementById('grid');
+  window.add = (count) => {
+    for (let i = 0; i < count; i++) {
+      const b = document.createElement('ihui-beam');
+      b.setAttribute('variant', variant);
+      if (q.has('drift')) b.setAttribute('drift', '');
+      b.innerHTML = '<div class="card">Summarise this week’s support tickets</div>';
+      grid.append(b);
+    }
+  };
+  window.clear = () => grid.replaceChildren();
+  window.add(n);
+  // Frame intervals (ms) from requestAnimationFrame for `ms` milliseconds.
+  window.measureFrames = (ms) => new Promise((done) => {
+    const out = []; let last, total = 0;
+    const tick = (now) => {
+      if (last !== undefined) { out.push(now - last); total += now - last; }
+      last = now;
+      total < ms ? requestAnimationFrame(tick) : done(out);
+    };
+    requestAnimationFrame(tick);
+  });
+</script>
+</body>
+</html>

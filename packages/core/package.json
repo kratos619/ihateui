@@ -1,0 +1,24 @@
+{
+  "name": "@ihateui/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Framework-free core for I Hate UI components.",
+  "type": "module",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && esbuild src/index.ts --bundle --format=esm --target=es2017 --minify --outfile=dist/ihui.min.js",
+    "test": "vitest run"
+  }
+}

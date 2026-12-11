@@ -1,0 +1,41 @@
+# PRIVATE PROJECT CONTEXT — never publish
+/.project-local/
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md
+/.claude/
+/.cursor/
+/.codex/
+/.agent/
+/.github/copilot-instructions.md
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+.npmrc.local
+# Dependencies, builds and caches
+node_modules/
+dist/
+build/
+coverage/
+.turbo/
+.cache/
+.vite/
+.angular/
+.next/
+*.tsbuildinfo
+*.log
+# Test and benchmark output
+playwright-report/
+playwright/.cache/
+test-results/
+benchmark-results/
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+# Keep source, package manifests, lockfiles, fixtures and reproducible test scripts tracked.

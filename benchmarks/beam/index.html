@@ -13,7 +13,7 @@
 <body>
 <div id="grid"></div>
 <script type="module">
-  // ?n=<count>&variant=glow|trace|pulse&drift&off  — the runner (run.ts) measures; this page only builds.
+  // ?n=<count>&variant=<any variant>&drift&off  — the runner (run.ts) measures; this page only builds.
   import { defineBeam } from '../../packages/core/dist/ihui.min.js';
   const q = new URLSearchParams(location.search);
   const n = Number(q.get('n') || 0), variant = q.get('variant') || 'glow';

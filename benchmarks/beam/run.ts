@@ -98,9 +98,8 @@ try {
   env.dpr = await page.evaluate(() => devicePixelRatio);
   env.refreshHz = Math.round(1000 / frameMs);
   const rows = [await run(page, '', true, frameMs)];
-  for (const variant of ['glow', 'trace', 'pulse'])
-    for (const drift of ['', '&drift'])
-      for (const n of [1, 10, 50]) rows.push(await run(page, `n=${n}&variant=${variant}${drift}`, true, frameMs));
+  for (const variant of ['glow', 'trace', 'pulse', 'glass', 'halo', 'horizon', 'foil', 'liquid', 'halftone', 'neon'])
+    for (const q of ['n=1', 'n=10', 'n=50', 'n=50&drift']) rows.push(await run(page, `${q}&variant=${variant}`, true, frameMs));
   rows.push(await run(page, 'n=50&variant=glow&off', true, frameMs));
   rows.push(await run(page, 'n=50&variant=glow&drift&off', true, frameMs));
   results.chrome = rows;

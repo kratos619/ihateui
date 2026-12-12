@@ -1,11 +1,12 @@
 import { define } from '../define.js';
 import { styles } from './styles.js';
 
-export type BeamVariant = 'glow' | 'trace' | 'pulse';
-export type BeamState = 'rest' | 'working';
+export type BeamVariant = 'glow' | 'trace' | 'pulse' | 'glass' | 'halo' | 'horizon' | 'foil' | 'liquid' | 'halftone' | 'neon';
+export type BeamState = 'rest' | 'working' | 'success' | 'error' | 'attention';
 export type BeamPalette = 'spectrum' | 'aurora' | 'ember' | 'mono';
 
-const VARIANTS: readonly string[] = ['glow', 'trace', 'pulse'];
+const VARIANTS: readonly string[] = ['glow', 'trace', 'pulse', 'glass', 'halo', 'horizon', 'foil', 'liquid', 'halftone', 'neon'];
+const STATES: readonly string[] = ['rest', 'working', 'success', 'error', 'attention'];
 const PALETTES: readonly string[] = ['spectrum', 'aurora', 'ember', 'mono'];
 
 /** Attribute value if it is one of `allowed`, else the first (default) entry. */
@@ -15,7 +16,24 @@ function pick<T extends string>(value: string | null, allowed: readonly string[]
 
 export const FLASH_MS = 140;
 export const EASE_MS = 700;
-export const WORKING_RATE = 2.8;
+export const WORKING_RATE = 2.4;
+
+const LAMPS = '<i></i>'.repeat(7);
+
+/**
+ * Lens for the liquid variant: pushes the backdrop inward near each edge. The map is built from plain floods
+ * (red = x shift, green = y shift, 128 = none) instead of an image, so a strict CSP allows it.
+ */
+const flood = (x: number, y: number, w: number, h: number, rgb: string, id: string): string =>
+  `<feFlood x="${x}" y="${y}" width="${w}" height="${h}" flood-color="rgb(${rgb})" result="${id}"/>`;
+const axis = (a: string, b: string, c: string, dev: string, id: string): string =>
+  `<feMerge><feMergeNode in="${a}"/><feMergeNode in="${b}"/><feMergeNode in="${c}"/></feMerge><feGaussianBlur stdDeviation="${dev}" result="${id}"/>`;
+const LENS =
+  '<svg aria-hidden="true" width="0" height="0"><filter id="ihui-lens" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">' +
+  flood(0, 0, 1, 1, '128,0,0', 'a') + flood(0, 0, 0.08, 1, '255,0,0', 'b') + flood(0.92, 0, 0.08, 1, '0,0,0', 'c') + axis('a', 'b', 'c', '.044 0', 'x') +
+  flood(0, 0, 1, 1, '0,128,0', 'd') + flood(0, 0, 1, 0.18, '0,255,0', 'e') + flood(0, 0.82, 1, 0.18, '0,0,0', 'f') + axis('d', 'e', 'f', '0 .1', 'y') +
+  '<feComposite in="x" in2="y" operator="arithmetic" k2="1" k3="1" result="m"/>' +
+  '<feDisplacementMap in="SourceGraphic" in2="m" scale=".2" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
 
 /** Cubic ease-out from `from` to `to`, `elapsed` ms into an EASE_MS glide. */
 export function easeRate(from: number, to: number, elapsed: number): number {
@@ -46,7 +64,7 @@ function adopt(root: ShadowRoot): string {
 const Base: typeof HTMLElement =
   typeof HTMLElement === 'undefined' ? (class {} as unknown as typeof HTMLElement) : HTMLElement;
 
-/** `<ihui-beam>`: a colored border light that shows rest, focus, working and a finish flash. */
+/** `<ihui-beam>`: a colored border light that shows rest, focus, working, a finish flash and the outcome. */
 export class IhuiBeam extends Base {
   static get observedAttributes(): string[] {
     return ['state', 'variant', 'drift'];
@@ -62,9 +80,8 @@ export class IhuiBeam extends Base {
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML =
       adopt(root) +
-      '<slot></slot>' +
-      '<div class="fx" aria-hidden="true"><div class="pool"><div class="light"></div></div>' +
-      '<div class="ring"><div class="light"></div></div></div>';
+      `<div class="back" aria-hidden="true">${LAMPS}</div><slot></slot>` +
+      `<div class="fx" aria-hidden="true">${LAMPS}<div class="light"></div></div>`;
   }
 
   get variant(): BeamVariant {
@@ -92,7 +109,7 @@ export class IhuiBeam extends Base {
   }
 
   get state(): BeamState {
-    return this.getAttribute('state') === 'working' ? 'working' : 'rest';
+    return pick<BeamState>(this.getAttribute('state'), STATES);
   }
   set state(value: BeamState) {
     this.setAttribute('state', value);
@@ -126,12 +143,15 @@ export class IhuiBeam extends Base {
   }
 
   attributeChangedCallback(name: string, old: string | null, now: string | null): void {
-    if (name === 'state') {
-      const was = old === 'working';
-      if (was === (now === 'working')) return;
-      if (was) this.flash();
+    if (old === now) return;
+    if (name === 'state' && old === 'working') this.flash();
+    const root = this.shadowRoot;
+    if (name === 'variant' && now === 'liquid' && root && !root.querySelector('svg')) {
+      const t = document.createElement('template');
+      t.innerHTML = LENS;
+      root.append(t.content);
     }
-    this.ease(); // variant or drift change: new animations need the current rate
+    this.ease(); // any change can start new animations, and they need the current rate
   }
 
   private flash(): void {

@@ -48,6 +48,10 @@ describe('attributes and properties', () => {
     expect(el.hasAttribute('drift')).toBe(true);
     el.drift = false;
     expect(el.hasAttribute('drift')).toBe(false);
+    for (const v of ['trace', 'pulse', 'glass', 'halo', 'horizon', 'foil', 'liquid', 'halftone', 'neon']) {
+      el.setAttribute('variant', v);
+      expect(el.variant).toBe(v);
+    }
     el.setAttribute('variant', 'pulse');
     el.setAttribute('palette', 'mono');
     expect(el.variant).toBe('pulse');
@@ -87,11 +91,30 @@ describe('shadow structure and stylesheet', () => {
     expect(b.adoptedStyleSheets[0]).toBe(a.adoptedStyleSheets[0]);
   });
 
-  test('a slot and a hidden effect layer with two lights', () => {
+  test('a slot between two hidden layers: seven fixed lamps each, one travelling light', () => {
     const root = make().shadowRoot!;
-    expect(root.querySelector('slot')).not.toBeNull();
-    expect(root.querySelector('.fx')!.getAttribute('aria-hidden')).toBe('true');
-    expect(root.querySelectorAll('.light')).toHaveLength(2);
+    expect([...root.children].map((e) => e.className || e.tagName)).toEqual(['back', 'SLOT', 'fx']);
+    for (const layer of ['.back', '.fx']) {
+      expect(root.querySelector(layer)!.getAttribute('aria-hidden')).toBe('true');
+      expect(root.querySelectorAll(`${layer} i`)).toHaveLength(7);
+    }
+    expect(root.querySelectorAll('.light')).toHaveLength(1);
+  });
+
+  test('only liquid carries the lens filter, added once and kept out of other variants', () => {
+    const el = make();
+    const lens = () => el.shadowRoot!.querySelectorAll('svg');
+    expect(lens()).toHaveLength(0);
+    el.variant = 'liquid';
+    el.variant = 'glass';
+    el.variant = 'liquid';
+    expect(lens()).toHaveLength(1);
+    expect(lens()[0].getAttribute('aria-hidden')).toBe('true');
+    expect(el.shadowRoot!.innerHTML).not.toContain('feImage'); // a data: image would break a strict CSP
+  });
+
+  test('every variant except the default has its own rules', () => {
+    for (const v of ['trace', 'pulse', 'glass', 'halo', 'horizon', 'foil', 'liquid', 'halftone', 'neon']) expect(styles).toContain(`[variant=${v}]`);
   });
 
   test('stylesheet uses no @property and only ihui-beam- keyframes', () => {
@@ -103,25 +126,45 @@ describe('shadow structure and stylesheet', () => {
 
   test('stylesheet encodes the spec defaults', () => {
     for (const s of [
-      'var(--ihui-beam-c1,#ff5c8a)', 'var(--ihui-beam-c2,#9b6bff)', 'var(--ihui-beam-c3,#3ec6ff)', 'var(--ihui-beam-c4,#5ee6a8)',
+      'var(--ihui-beam-c1,#ff5c8a)', 'var(--ihui-beam-c2,#9b6bff)', 'var(--ihui-beam-c3,#3ec6ff)', 'var(--ihui-beam-c4,#3fdcae)',
       'var(--ihui-beam-c1,#2ee6c5)', 'var(--ihui-beam-c3,#9d6bff)', 'var(--ihui-beam-c1,#ff4d3d)', 'var(--ihui-beam-c3,#ffc94a)',
       'var(--ihui-beam-c1,currentColor)', 'var(--ihui-beam-radius,16px)',
-      'var(--ihui-beam-width,1.5px)', 'var(--ihui-beam-rest,.75)', 'var(--ihui-beam-glow,.22)',
-      'var(--ihui-beam-width,1px)', 'var(--ihui-beam-rest,.55)', 'var(--ihui-beam-glow,.12)',
-      'var(--ihui-beam-length,110px)', 'offset-rotate:auto',
-      // The light follows the host's real corners (utility classes included), and sits above children's z-index.
-      'offset-path:border-box', '@supports not (offset-path:border-box)', 'pointer-events:none;z-index:10',
-      'ihui-beam-drift 10s ease-in-out infinite', 'hue-rotate(-24deg)', 'hue-rotate(24deg)',
-      // D-017: drift recolours only the moving parts; offscreen and reduced motion always win.
-      ':host([drift]:not([drift=false])) .light{animation:ihui-beam-travel 7s linear infinite,ihui-beam-drift',
-      ':host([drift]:not([drift=false])[variant=pulse]) .ring{animation:ihui-beam-breathe 5s ease-in-out infinite,ihui-beam-drift',
+      // Four custom colours are a complete set: the fifth lamp colour follows c1 unless it is given.
+      'var(--ihui-beam-c5,var(--ihui-beam-c1,#ffb057))',
+      'var(--ihui-beam-width,1px)', 'var(--ihui-beam-rest,.85)', 'var(--ihui-beam-glow,.5)',
+      'var(--ihui-beam-length,190px)', 'offset-rotate:auto',
+      // Lamps sit on the host's real corners (utility classes included), and the layer is above children's z-index.
+      'offset-path:border-box', '@supports not (offset-path:border-box)', 'pointer-events:none', 'z-index:10',
+      'hue-rotate(-24deg)', 'hue-rotate(24deg)',
       'animation-play-state:paused!important', 'animation:none!important',
-      'ihui-beam-travel 7s linear infinite', 'ihui-beam-breathe 5s ease-in-out infinite',
-      'prefers-reduced-motion', ':host([variant=pulse]) .ring{opacity:.45}', 'pointer-events:none',
+      'prefers-reduced-motion', 'prefers-reduced-transparency',
     ]) expect(styles).toContain(s);
     expect(styles).not.toContain('inset(0 round');
-    expect(styles).not.toContain('blur('); // D-017: GPU-heavy at many instances
+    // D-017: blur is GPU-heavy at many instances. Only glass and liquid may blur, and only what is behind them.
+    expect(styles.replace(/backdrop-filter:(url\(#ihui-lens\) )?blur\(/g, '')).not.toContain('blur(');
     expect(styles).not.toContain('.fx{animation');
+  });
+});
+
+describe('outcome states', () => {
+  test('success, error and attention reflect and have their own colour and rules', () => {
+    const el = make();
+    for (const v of ['success', 'error', 'attention'] as const) {
+      el.state = v;
+      expect(el.getAttribute('state')).toBe(v);
+      expect(el.state).toBe(v);
+      expect(styles).toContain(`[state=${v}]`);
+      expect(styles).toContain(`var(--ihui-beam-${v},`);
+    }
+  });
+
+  test('working to success flashes; rest to error does not', () => {
+    const el = make();
+    el.state = 'error';
+    expect(el.hasAttribute('data-settle')).toBe(false);
+    el.state = 'working';
+    el.state = 'success';
+    expect(el.hasAttribute('data-settle')).toBe(true);
   });
 });
 
@@ -160,7 +203,7 @@ describe('finish flash', () => {
 });
 
 describe('speed easing', () => {
-  test('WORKING_RATE is 2.8', () => expect(WORKING_RATE).toBe(2.8));
+  test('WORKING_RATE is 2.4', () => expect(WORKING_RATE).toBe(2.4));
 
   test('easeRate runs from start to target over 700ms, ease-out, clamped', () => {
     expect(easeRate(1, 2.8, 0)).toBe(1);

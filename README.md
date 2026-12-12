@@ -19,7 +19,7 @@ An independent, web-first component library for expressive, customizable UI moti
 
 ## Status
 
-Early foundation. Nothing is published, and no support guarantees or performance results exist yet.
+Early alpha. Nothing is published on npm yet, and there are no support guarantees.
 
 Development needs Node 24.24.0 (`.nvmrc`) and Corepack (`corepack enable`):
 
@@ -27,4 +27,8 @@ Development needs Node 24.24.0 (`.nvmrc`) and Corepack (`corepack enable`):
 pnpm install
 pnpm test    # unit tests
 pnpm smoke   # build, pack and type-check the packed core artifact
-``` A license will be selected before public distribution.
+```
+
+## Licence
+
+[MIT](LICENSE)

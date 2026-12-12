@@ -14,8 +14,11 @@ tgz=$(ls "$tmp"/*.tgz)
 
 echo "== tarball contents"
 tar -tzf "$tgz" | sort
-bad=$(tar -tzf "$tgz" | grep -Ev '^package/(package\.json|dist/.+)$' || true)
+bad=$(tar -tzf "$tgz" | grep -Ev '^package/(package\.json|README\.md|LICENSE|dist/.+)$' || true)
 [ -z "$bad" ] || { echo "FAIL: unexpected files in tarball:"; echo "$bad"; exit 1; }
+for f in README.md LICENSE; do
+  tar -tzf "$tgz" | grep -qx "package/$f" || { echo "FAIL: $f missing from tarball"; exit 1; }
+done
 
 app="$tmp/app"
 mkdir -p "$app/node_modules/@ihateui/core"

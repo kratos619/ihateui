@@ -13,6 +13,10 @@ An independent, web-first component library for expressive, customizable UI moti
 - `scripts/`: development and release utilities.
 - `docs/`: public technical and consumer documentation.
 
+## Components
+
+- [`<ihui-beam>`](docs/beam.md): an animated border light for AI prompt boxes, cards and buttons.
+
 ## Status
 
 Early foundation. Nothing is published, and no support guarantees or performance results exist yet.

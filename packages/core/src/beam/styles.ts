@@ -5,7 +5,8 @@
  * reveal fixed colours. `.light` is the near-white highlight that travels with it.
  * .fx is in front of the content. Its one mask shows the outer --w line at full strength and the inside at --g,
  * so a single set of lamps draws both the line and the glow.
- * Never put overflow:hidden on .fx: Firefox then ignores its border-radius and the light cuts square corners.
+ * contain:paint on .fx stops the masked ends of the lamps from making the page scroll. Never use overflow:hidden for
+ * that: Firefox then ignores the border-radius and the light cuts square corners.
  * .back is behind the content and only rendered by glass and liquid (the surface), halo and neon (light outside).
  * liquid bends its backdrop with the #ihui-lens filter. Only Chromium renders url() there, though all engines claim
  * support, so a Chromium-only property gates it and the others keep a light frost.
@@ -26,7 +27,7 @@ svg{position:absolute}
 :host([palette=aurora]) div{--c1:var(--ihui-beam-c1,#2ee6c5);--c2:var(--ihui-beam-c2,#3e8bff);--c3:var(--ihui-beam-c3,#9d6bff);--c4:var(--ihui-beam-c4,#35d0ff);--c5:var(--ihui-beam-c5,var(--ihui-beam-c1,#5ef0a0))}
 :host([palette=ember]) div{--c1:var(--ihui-beam-c1,#ff4d3d);--c2:var(--ihui-beam-c2,#ff8a2a);--c3:var(--ihui-beam-c3,#ffc94a);--c4:var(--ihui-beam-c4,#ff5f7e);--c5:var(--ihui-beam-c5,var(--ihui-beam-c1,#ff7a45))}
 :host([palette=mono]) div{--c1:var(--ihui-beam-c1,currentColor);--c2:var(--ihui-beam-c2,currentColor);--c3:var(--ihui-beam-c3,currentColor);--c4:var(--ihui-beam-c4,currentColor);--c5:var(--ihui-beam-c5,var(--ihui-beam-c1,currentColor));--hi:var(--c3);--g:var(--ihui-beam-glow,.2)}
-.fx{z-index:10;padding:var(--w);opacity:var(--ihui-beam-rest,.85);transition:opacity .7s ease;-webkit-mask:linear-gradient(rgb(0 0 0/calc(1 - var(--g))) 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(rgb(0 0 0/calc(1 - var(--g))) 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.fx{z-index:10;contain:paint;padding:var(--w);opacity:var(--ihui-beam-rest,.85);transition:opacity .7s ease;-webkit-mask:linear-gradient(rgb(0 0 0/calc(1 - var(--g))) 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(rgb(0 0 0/calc(1 - var(--g))) 0 0) content-box exclude,linear-gradient(#000 0 0)}
 :host(:focus-within) .fx,:host([state=working]) .fx{opacity:1}
 :host([data-settle]) .fx{opacity:1;transition-duration:.14s}
 i,.light{position:absolute;left:0;top:0;offset-path:border-box;offset-rotate:auto;offset-anchor:center;animation:var(--k) var(--d) var(--e) var(--y) var(--r,infinite) both}
@@ -41,7 +42,7 @@ i:nth-child(1){--n:0;--c:var(--c3)}i:nth-child(2){--n:1;--c:var(--c1)}i:nth-chil
 @keyframes ihui-beam-breathe{0%,100%{opacity:.18}50%{opacity:.8}}
 :host([variant=halo]) .fx{--g:.12}
 :host([variant=halo]) .back{display:block;z-index:-1;opacity:var(--ihui-beam-glow,.5)}
-:host([variant=halo]) .back i{width:calc((100cqw + 100cqh)*.46);height:min(150px,190cqmin)}
+:host([variant=halo]) .back i{width:max(calc((100cqw + 100cqh)*.46),min(150px,190cqmin));height:min(150px,190cqmin)}
 :host([variant=glass]) .fx{--g:var(--ihui-beam-glow,.3)}
 :host([variant=liquid]) .fx{--g:var(--ihui-beam-glow,.2)}
 :host([variant=glass]) .fx::before,:host([variant=liquid]) .fx::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(135deg,rgb(255 255 255/.95),rgb(255 255 255/.2) 34% 66%,rgb(255 255 255/.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:var(--w);border-radius:inherit}

@@ -12,6 +12,7 @@ An independent, web-first component library for expressive, customizable UI moti
 - `benchmarks/`: reproducible measurement tools.
 - `scripts/`: development and release utilities.
 - `docs/`: public technical and consumer documentation.
+- `site/`: the website, in plain HTML, CSS and JavaScript.
 
 ## Components
 
@@ -27,6 +28,7 @@ Development needs Node 24.24.0 (`.nvmrc`) and Corepack (`corepack enable`):
 pnpm install
 pnpm test    # unit tests
 pnpm smoke   # build, pack and type-check the packed core artifact
+pnpm site    # build and open the website on http://127.0.0.1:4174/
 ```
 
 ## Licence

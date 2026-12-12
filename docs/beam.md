@@ -285,5 +285,6 @@ It also works under a Content Security Policy that blocks inline styles.
 | Nothing shows | Check that `defineBeam()` ran and that the beam has content, since it takes its size from it |
 | `glass` or `liquid` looks plain | Make the content background see-through and put an image or colour behind the beam |
 | The outer light of `halo` or `neon` is cut off | Remove `overflow: hidden` from the parent, or add padding to it |
+| The page scrolls sideways with `halo` | Its light reaches past the box. Keep some space at the sides, or set `overflow-x: clip` on a parent |
 | A menu is hidden behind the next section | [Raise the beam while the menu is open](#menus-and-tooltips-inside-a-beam) |
 | The light does not match the corners | Set the same `border-radius` on the beam and on your content |

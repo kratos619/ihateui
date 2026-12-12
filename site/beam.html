@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beam: animated border light | I Hate UI</title>
+<meta name="description" content="Beam is an animated border light for AI prompt boxes, cards and buttons. Ten looks, four palettes and five states, with a free playground.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap doc">
+  <nav class="side" aria-label="Components and sections">
+    <h3>Components</h3>
+    <ul id="side"></ul>
+    <h3>On this page</h3>
+    <ul>
+      <li><a href="#examples">Examples</a></li>
+      <li><a href="#playground">Playground</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#options">Options</a></li>
+      <li><a href="#states">States</a></li>
+      <li><a href="#menus">Menus and tooltips</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+      <li><a href="#speed">Speed and support</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <div class="intro">
+      <div><h1>Beam</h1><p>A light that travels around the border of a prompt box, card or button, and shows what it is doing.</p></div>
+    </div>
+    <div class="bar2">
+      <nav class="opts" id="views" aria-label="View"><a class="btn" href="#examples">Preview</a><a class="btn" href="#install">Guide</a></nav>
+      <div class="opts"><div class="opts" id="fw" role="group" aria-label="Framework"></div><button type="button" class="btn main" id="copy-prompt">Copy prompt</button></div>
+    </div>
+
+    <div class="view" id="preview">
+      <h2 id="examples" class="sr">Examples</h2>
+      <div class="tiles" id="tiles"></div>
+
+      <h2 id="playground">Playground</h2>
+      <p>Change anything. The code follows, and so does the page address, so you can share what you made.</p>
+      <div class="play">
+        <section class="stage" id="stage" aria-label="Preview"></section>
+        <div class="code" id="code"></div>
+        <div class="panel" id="panel"></div>
+      </div>
+    </div>
+
+    <div class="view" id="guide">
+      <h2 id="install">Install</h2>
+      <div class="code" id="npm"></div>
+      <div class="prose"><p>Register the element once, then wrap your own markup. Give your content the same corner radius as the beam.</p></div>
+      <div class="code" id="usage"></div>
+      <div class="prose"><p class="dim" id="note"></p></div>
+
+      <h2 id="options">Options</h2>
+      <div class="table" tabindex="0" role="region" aria-label="Attributes"><table>
+        <thead><tr><th>Attribute</th><th>Values</th><th>Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>variant</code></td><td>glow, trace, pulse, glass, halo, horizon, foil, liquid, halftone, neon</td><td>glow</td></tr>
+          <tr><td><code>palette</code></td><td>spectrum, aurora, ember, mono</td><td>spectrum</td></tr>
+          <tr><td><code>state</code></td><td>rest, working, success, error, attention</td><td>rest</td></tr>
+          <tr><td><code>drift</code></td><td>Present or absent. Slowly shifts the colours. No effect on neon.</td><td>absent</td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose"><p>Use CSS variables for your own colours and sizes. Set them on the beam or on any parent.</p></div>
+      <div class="table" tabindex="0" role="region" aria-label="CSS variables"><table>
+        <thead><tr><th>Variable</th><th>What it changes</th></tr></thead>
+        <tbody>
+          <tr><td><code>--ihui-beam-c1</code> to <code>c5</code></td><td>Your own colours, in place of the palette</td></tr>
+          <tr><td><code>--ihui-beam-radius</code></td><td>Corner radius</td></tr>
+          <tr><td><code>--ihui-beam-width</code></td><td>Thickness of the border line</td></tr>
+          <tr><td><code>--ihui-beam-glow</code></td><td>Strength of the light, from 0 to 1</td></tr>
+          <tr><td><code>--ihui-beam-rest</code></td><td>Opacity of the whole effect at rest, from 0 to 1</td></tr>
+          <tr><td><code>--ihui-beam-length</code></td><td>Length of the bright highlight</td></tr>
+          <tr><td><code>--ihui-beam-blur</code></td><td>Background blur for glass and liquid</td></tr>
+          <tr><td><code>--ihui-beam-success</code></td><td>Colour of the success state. Also <code>-error</code> and <code>-attention</code></td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="states">States</h2>
+      <p>Connect the state to what your app is really doing. It stays until you change it.</p>
+      <div class="code" data-code="const beam = document.querySelector('ihui-beam');
+
+beam.state = 'working';
+try {
+  await generate();
+  beam.state = 'success';
+} catch {
+  beam.state = 'error';
+}"></div>
+
+      <h2 id="menus">Menus and tooltips</h2>
+      <p>If a menu opens inside a beam, raise the beam while it is open. Otherwise the next card, beam or footer on the page can cover it.</p>
+      <div class="code" data-code="ihui-beam:has([aria-expanded=&quot;true&quot;]) { z-index: 50; }
+
+/* Keep the beam's light off the menu itself */
+ihui-beam .menu { z-index: 50; }"></div>
+      <div class="prose"><p>The model menu in the first example does exactly this. Menus that use the browser's <code>popover</code>, or that are rendered in a portal on the body, need no rule.</p></div>
+
+      <h2 id="accessibility">Accessibility</h2>
+      <div class="prose"><ul>
+        <li>The light is hidden from screen readers. Show the same status as text, in an element with <code>role="status"</code>.</li>
+        <li>With reduced motion turned on, the light stays but stops moving.</li>
+        <li>With reduced transparency turned on, glass and liquid become solid.</li>
+        <li>Light over text lowers its contrast. Start muted text well above 4.5:1, or lower the glow.</li>
+        <li>Nothing flashes more than twice in a second.</li>
+      </ul></div>
+
+      <h2 id="speed">Speed and support</h2>
+      <p>Frames per second in Chrome on an Apple M1 Pro with a 120 Hz display. Other machines will differ.</p>
+      <div class="table" tabindex="0" role="region" aria-label="Frames per second"><table>
+        <thead><tr><th>Look</th><th>1 beam</th><th>10 beams</th><th>50 beams</th></tr></thead>
+        <tbody>
+          <tr><td>Most looks</td><td>120</td><td>120</td><td>117 to 120</td></tr>
+          <tr><td>Halo</td><td>120</td><td>120</td><td>100</td></tr>
+          <tr><td>Glass</td><td>120</td><td>120</td><td>32</td></tr>
+          <tr><td>Liquid</td><td>120</td><td>89</td><td>16</td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose"><ul>
+        <li>Beams pause when they are scrolled out of view.</li>
+        <li>Use liquid for one main element, not for lists.</li>
+        <li>In Firefox, keep to about 10 glow beams on screen at once.</li>
+        <li>Liquid bends its background in Chrome and Edge. Safari and Firefox show a light frost instead.</li>
+        <li>Tested with Chromium 160, Firefox 162 and WebKit 27.2, the engine behind Safari.</li>
+      </ul><p><a id="full" href="">Read the full guide on GitHub</a></p></div>
+    </div>
+  </main>
+</div>
+<script type="module">
+  import { $, $$, FRAMEWORKS, INSTALL, NOTES, REPO, cap, choices, copy, example, prompt, showCode, tag, tile, usage } from './site.js';
+
+  $('#tiles').append(
+    tile('composer', { variant: 'glow' }, { name: 'Prompt box', note: 'Open the menu, then generate', size: 'w12 tall', menu: true }),
+    tile('mic', { variant: 'halo', palette: 'aurora' }, { name: 'Voice', note: 'Press to listen' }),
+    tile('search', { variant: 'horizon' }, { name: 'Search', note: 'Brightens when you type', size: 'w8' }),
+    tile('approve', { variant: 'pulse', state: 'attention' }, { name: 'Approval', note: 'Asks for attention', size: 'w6' }),
+    tile('upload', { variant: 'glow', palette: 'aurora' }, { name: 'Upload', note: 'Success and error', size: 'w6' }),
+    tile('player', { variant: 'glass' }, { name: 'Glass card', note: 'Frosted over a picture', size: 'w12 tall', scene: 'night' }),
+  );
+
+  /* ---------- Playground ---------- */
+  const KINDS = { composer: 'Prompt', search: 'Search', button: 'Button', mic: 'Voice', status: 'Card', upload: 'Upload', approve: 'Approval', player: 'Player' };
+  const rows = [
+    ['Light', 'variant', ['glow', 'trace', 'pulse', 'halo', 'horizon', 'neon']],
+    ['Material', 'variant', ['glass', 'liquid', 'foil', 'halftone']],
+    ['Colour', 'palette', ['spectrum', 'aurora', 'ember', 'mono']],
+    ['State', 'state', ['rest', 'working', 'success', 'error', 'attention']],
+    ['Colour drift', 'drift', ['off', 'on']],
+    ['Content', 'content', Object.keys(KINDS)],
+  ];
+  const sliders = [['Glow', 'glow', 0, 1, .02, ''], ['Line', 'width', .5, 4, .5, 'px'], ['Corners', 'radius', 0, 40, 1, 'px']];
+  const FIRST = { variant: 'glow', palette: 'spectrum', state: 'rest', drift: 'off', content: 'composer' };
+  const GLOW = { horizon: .32, glass: .3, foil: 0, liquid: .2, halftone: .6, trace: 0 };
+  const RADIUS = { search: 26, button: 14, mic: 40 };
+  const set = { ...FIRST }, vars = {};
+  const params = new URLSearchParams(location.search);
+  for (const [, key, values] of rows) if (values.includes(params.get(key))) set[key] = params.get(key);
+  for (const [, k, min, max] of sliders) { const v = params.get(k); if (v !== null && v !== '' && v >= min && v <= max) vars[k] = String(Number(v)); }
+
+  const startAt = (k) => (k === 'glow' ? (set.palette === 'mono' && ['glow', 'pulse', 'halo', 'neon'].includes(set.variant) ? .2 : GLOW[set.variant] ?? .5) : k === 'width' ? ({ foil: 1.5, neon: 2 }[set.variant] ?? 1) : RADIUS[set.content] ?? 20);
+
+  const panel = $('#panel');
+  panel.innerHTML = rows.map(([label, key, values]) => `<div role="group" aria-label="${label}"><h3>${label}</h3><div class="opts">${values.map((v) => `<button type="button" data-key="${key}" data-value="${v}">${key === 'content' ? KINDS[v] : cap(v)}</button>`).join('')}</div></div>`).join('')
+    + sliders.map(([label, k, min, max, step]) => `<label class="slide">${label}<input type="range" data-var="${k}" min="${min}" max="${max}" step="${step}"><output></output></label>`).join('')
+    + '<button type="button" class="btn" id="reset">Reset</button>';
+
+  const stage = $('#stage');
+  let fw = 'HTML', beam, snippet = '';
+  const attrs = () => Object.fromEntries(Object.entries(set).filter(([k, v]) => k !== 'content' && v !== FIRST[k]).map(([k, v]) => [k, k === 'drift' ? true : v]));
+  const cssVars = () => Object.fromEntries(sliders.filter(([, k]) => vars[k] !== undefined).map(([, k, , , , unit]) => [`--ihui-beam-${k}`, vars[k] + unit]));
+  const mount = () => { beam = example(set.content, attrs(), { menu: true }); stage.replaceChildren(beam); };
+
+  const codes = () => {
+    snippet = tag(fw, attrs(), cssVars());
+    showCode($('#code'), snippet);
+    showCode($('#usage'), usage(fw, tag(fw, { variant: 'glow', state: 'working' })));
+    $('#note').textContent = NOTES[fw];
+  };
+  const render = () => {
+    stage.classList.toggle('scene', ['glass', 'liquid'].includes(set.variant)); // these need something behind them
+    for (const [k, v] of Object.entries(set)) if (k !== 'content') k === 'drift' ? (beam.drift = v === 'on') : v === FIRST[k] ? beam.removeAttribute(k) : beam.setAttribute(k, v);
+    $$('[data-key]', panel).forEach((b) => b.setAttribute('aria-pressed', String(set[b.dataset.key] === b.dataset.value)));
+    for (const [, k, , , , unit] of sliders) {
+      const input = $(`[data-var=${k}]`);
+      input.value = vars[k] ?? startAt(k);
+      input.nextElementSibling.value = input.value + unit;
+      input.disabled = (k === 'glow' && set.variant === 'trace') || (k === 'width' && set.variant === 'halftone');
+      vars[k] === undefined ? beam.style.removeProperty(`--ihui-beam-${k}`) : beam.style.setProperty(`--ihui-beam-${k}`, vars[k] + unit);
+      if (k === 'radius') beam.firstElementChild.style.borderRadius = vars[k] === undefined ? '' : vars[k] + unit;
+    }
+    const q = new URLSearchParams([...Object.entries(set).filter(([k, v]) => v !== FIRST[k]), ...Object.entries(vars)]).toString();
+    try { history.replaceState(null, '', (q ? `?${q}` : location.pathname) + location.hash); } catch { /* Safari limits how often this may run; the next change catches up */ }
+    codes();
+  };
+  panel.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.id === 'reset') { Object.assign(set, FIRST); for (const k in vars) delete vars[k]; mount(); }
+    else {
+      const { key, value } = b.dataset;
+      set[key] = value;
+      if (key === 'variant' || key === 'content') { for (const k in vars) delete vars[k]; mount(); }
+    }
+    render();
+  });
+  panel.addEventListener('input', (e) => { vars[e.target.dataset.var] = e.target.value; render(); });
+
+  /* ---------- Guide, framework and views ---------- */
+  choices($('#fw'), FRAMEWORKS, fw, (v) => { fw = v; codes(); });
+  $('#copy-prompt').addEventListener('click', (e) => copy(e.target, prompt(fw, snippet)));
+  showCode($('#npm'), INSTALL);
+  $$('[data-code]').forEach((el) => showCode(el, el.dataset.code));
+  $('#full').href = `${REPO}/blob/main/docs/beam.md`;
+
+  const view = () => {
+    const to = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+    const guide = !!to?.closest('#guide');
+    $('#preview').hidden = guide; $('#guide').hidden = !guide;
+    $$('#views a').forEach((a, i) => (i === Number(guide) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    if (to && to.id !== 'main') ['examples', 'install'].includes(to.id) ? scrollTo(0, 0) /* first in its view: keep the title and tabs in sight */ : to.scrollIntoView();
+  };
+  mount(); render(); view();
+  addEventListener('hashchange', view);
+</script>
+</body>
+</html>

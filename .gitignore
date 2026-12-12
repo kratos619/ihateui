@@ -50,3 +50,5 @@ tests/compatibility/*/package-lock.json
 apps/
 tests/
 scripts/
+# Copied from the core build by `pnpm site`
+site/ihui.min.js

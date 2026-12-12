@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Hate UI: animated components for any web stack</title>
+<meta name="description" content="Free, open source UI components with motion built in. They work in plain HTML, React, Vue and Angular. Start with Beam, a border light for AI interfaces.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main id="main" class="wrap">
+  <ihui-beam class="hero" id="hero" variant="neon">
+    <div>
+      <div>
+        <h1><span class="hate">Hate building UI.</span><span class="love">Love using it.</span></h1>
+        <p class="say">Components with the motion already done. Wrap your own markup in one tag and it works in plain HTML, React, Vue and Angular.</p>
+        <div class="go">
+          <a class="btn main" href="beam.html">Explore Beam</a>
+          <span class="cmd"><code id="install"></code><button type="button" class="btn" id="copy-install">Copy</button></span>
+        </div>
+      </div>
+      <div class="try">
+        <p id="try-label">This whole panel is the component. Change its light:</p>
+        <div class="opts" id="try" role="group" aria-labelledby="try-label"></div>
+      </div>
+    </div>
+  </ihui-beam>
+
+  <section class="band" id="components">
+    <div class="head"><div><h2>Beam: one tag, ten looks</h2><p>A border light for prompt boxes, cards and buttons. Everything below is live, so press things.</p></div><a class="btn" href="beam.html">Open Beam</a></div>
+    <div class="tiles" id="looks"></div>
+  </section>
+
+  <section class="band works">
+    <div>
+      <h2>Use it with the stack you have</h2>
+      <p class="dim" style="margin-top:12px">It is a native custom element with no dependencies, about 4.5 KB gzipped. Let your coding agent add it:</p>
+      <ol class="steps">
+        <li><b>Copy the prompt</b><span>It holds the install line, the code and every option.</span></li>
+        <li><b>Paste it into your coding agent</b><span>It adds the beam and connects it to your app.</span></li>
+        <li><b>Tune it in the playground</b><span>Every option is free and open.</span></li>
+      </ol>
+      <p style="margin-top:24px"><button type="button" class="btn main" id="copy-prompt">Copy prompt</button></p>
+    </div>
+    <div>
+      <div class="opts" id="fw" role="group" aria-label="Framework"></div>
+      <div class="code" id="code"></div>
+      <p class="dim" id="note" style="margin-top:12px;font-size:15px"></p>
+    </div>
+  </section>
+</main>
+<script type="module">
+  import { $, INSTALL, FRAMEWORKS, NOTES, choices, copy, prompt, showCode, tag, tile, usage } from './site.js';
+
+  const hero = $('#hero');
+  choices($('#try'), ['neon', 'horizon', 'glow', 'halo', 'pulse', 'foil', 'halftone', 'trace'], 'neon', (v) => { hero.variant = v; });
+  $('#install').textContent = INSTALL;
+  let back;
+  $('#copy-install').addEventListener('click', async (e) => {
+    if (!(await copy(e.target, INSTALL))) return;
+    hero.state = 'success'; // the page uses its own component to confirm
+    clearTimeout(back); back = setTimeout(() => { hero.state = 'rest'; }, 2400);
+  });
+
+  $('#looks').append(
+    tile('composer', { variant: 'glow' }, { name: 'Glow', note: 'A soft sweep of colour', size: 'w7' }),
+    tile('mic', { variant: 'halo', palette: 'aurora' }, { name: 'Halo', note: 'Light outside the box', size: 'w5' }),
+    tile('button', { variant: 'neon' }, { name: 'Neon', note: 'Flickers on once' }),
+    tile('search', { variant: 'trace' }, { name: 'Trace', note: 'Only the line' }),
+    tile('button', { variant: 'foil', palette: 'ember' }, { name: 'Foil', note: 'Turning metal', text: 'Claim your seat' }),
+    tile('player', { variant: 'liquid' }, { name: 'Liquid', note: 'Bends what is behind it', size: 'w6 tall', scene: 'dusk' }),
+    tile('player', { variant: 'glass' }, { name: 'Glass', note: 'Frosted, with a bright rim', size: 'w6 tall', scene: 'night' }),
+    tile('status', { variant: 'horizon' }, { name: 'Horizon', note: 'Rises from below' }),
+    tile('approve', { variant: 'pulse', state: 'attention' }, { name: 'Pulse', note: 'Breathes in place' }),
+    tile('upload', { variant: 'halftone' }, { name: 'Halftone', note: 'Printed as dots' }),
+  );
+
+  let fw = 'HTML';
+  const code = () => tag(fw, { variant: 'glow', state: 'working' });
+  const show = () => { showCode($('#code'), usage(fw, code())); $('#note').textContent = NOTES[fw]; };
+  choices($('#fw'), FRAMEWORKS, fw, (v) => { fw = v; show(); });
+  $('#copy-prompt').addEventListener('click', (e) => copy(e.target, prompt(fw, code())));
+  show();
+</script>
+</body>
+</html>

@@ -17,14 +17,15 @@ It is a native custom element, so it works in plain HTML and in any framework. I
 
 ## Quick start
 
-The package is not on npm yet. Build it from a clone of this repository:
+Using React, Vue or Angular? Go to [your framework](#react-vue-and-angular).
 
 ```sh
-pnpm install
-pnpm build
+npm install --save-exact @ihateui/core@alpha
 ```
 
-Copy `packages/core/dist/ihui.min.js` into your project. Register the element once, then wrap your content:
+This is an alpha: names and defaults may still change, so pin the exact version.
+
+With a bundler such as Vite, import from `@ihateui/core`. Without one, copy `node_modules/@ihateui/core/dist/ihui.min.js` next to your page, as below. Register the element once, then wrap your content:
 
 ```html
 <style>
@@ -154,7 +155,7 @@ You don't need any of this when the menu:
 
 ## React, Vue and Angular
 
-Each framework has its own small package: `@ihateui/react`, `@ihateui/vue` and `@ihateui/angular`. They only connect the framework to `<ihui-beam>`, so the light is the same everywhere, and they register the element for you. The examples assume the package is installed locally, because nothing is on npm yet.
+Each framework has its own small package: `@ihateui/react`, `@ihateui/vue` and `@ihateui/angular`. They only connect the framework to `<ihui-beam>`, so the light is the same everywhere, and they register the element for you. Install only the one you need, for example `npm install --save-exact @ihateui/react@alpha`.
 
 ### React (16.14 to 19, and Next.js)
 

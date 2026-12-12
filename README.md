@@ -20,7 +20,7 @@ An independent, web-first component library for expressive, customizable UI moti
 
 ## Status
 
-Early alpha. Nothing is published on npm yet, and there are no support guarantees.
+Early alpha, published on npm under the `alpha` tag. Names and defaults may still change, and there are no support guarantees.
 
 Development needs Node 24.24.0 (`.nvmrc`) and Corepack (`corepack enable`):
 

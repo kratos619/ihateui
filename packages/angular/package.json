@@ -1,7 +1,6 @@
 {
   "name": "@ihateui/angular",
   "version": "0.1.0-alpha.0",
-  "private": true,
   "description": "Angular component for Beam, an animated border light for AI prompt boxes, cards and buttons.",
   "license": "MIT",
   "repository": {

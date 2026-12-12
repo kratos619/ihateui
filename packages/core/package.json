@@ -1,7 +1,6 @@
 {
   "name": "@ihateui/core",
   "version": "0.1.0-alpha.0",
-  "private": true,
   "description": "Animated border light for AI prompt boxes, cards and buttons. A native custom element with no dependencies.",
   "license": "MIT",
   "repository": {

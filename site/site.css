@@ -7,6 +7,8 @@
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+/* First in their view: a link to them shows the page from the top, with the title and the framework switch. */
+#examples, #install { scroll-margin-top: 200vh; }
 body { margin: 0; font: 400 16px/1.55 "Instrument Sans", system-ui, sans-serif; background: var(--page); color: var(--text); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol, pre, table { margin: 0; }
 h1, h2, .logo { font-family: Anybody, "Instrument Sans", sans-serif; text-wrap: balance; }

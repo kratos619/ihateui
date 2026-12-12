@@ -3,7 +3,7 @@ import { defineBeam } from './ihui.min.js';
 defineBeam();
 
 export const REPO = 'https://github.com/kratos619/ihateui';
-export const INSTALL = 'npm install @ihateui/core@alpha';
+export const install = (fw) => `npm install @ihateui/${fw === 'HTML' ? 'core' : fw.toLowerCase()}@alpha`;
 
 // Add a component here and it appears in the side menu and footer of every page.
 export const COMPONENTS = [{ name: 'Beam', page: 'beam.html', icon: 'icon.svg' }];
@@ -33,10 +33,10 @@ document.body.append(html(`<footer><div class="wrap">
 </div></footer>`));
 $('#side')?.append(...COMPONENTS.map((c) => html(`<li><a href="${c.page}"${c.page === here ? ' aria-current="page"' : ''}><img src="${c.icon}" alt="">${c.name}</a></li>`)));
 
-const store = { get: () => { try { return localStorage.getItem('theme'); } catch { return null; } }, set: (v) => { try { localStorage.setItem('theme', v); } catch { /* private mode: the choice lasts for this page */ } } };
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode: the choice lasts for this page */ } } };
 const setTheme = (t) => { root.dataset.theme = t; $('#theme').textContent = t === 'dark' ? 'Lights on' : 'Lights off'; };
-setTheme(store.get() === 'light' ? 'light' : 'dark');
-$('#theme').addEventListener('click', () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; store.set(t); setTheme(t); });
+setTheme(store.get('theme') === 'light' ? 'light' : 'dark');
+$('#theme').addEventListener('click', () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('theme', t); setTheme(t); });
 
 /* ---------- Copying and code ---------- */
 
@@ -61,46 +61,157 @@ export function showCode(box, text) {
 }
 
 export const FRAMEWORKS = ['HTML', 'React', 'Vue', 'Angular'];
+/** The framework switch. The choice is remembered, so a React user sees React on every page. Returns the first choice. */
+export function frameworks(box, onPick) {
+  const saved = store.get('framework'), first = FRAMEWORKS.includes(saved) ? saved : 'HTML';
+  choices(box, FRAMEWORKS, first, (v) => { store.set('framework', v); onPick(v); });
+  return first;
+}
+
+const NAME = { React: 'Beam', Vue: 'Beam' };
 
 /** The tag for a set of attributes and CSS variables, written the way each framework wants it. */
 export function tag(fw, attrs, vars = {}) {
   const css = Object.entries(vars);
   const style = !css.length ? [] : fw === 'React' ? [`style={{ ${css.map(([k, v]) => `'${k}': '${v}'`).join(', ')} }}`] : [`style="${css.map(([k, v]) => `${k}: ${v}`).join('; ')}"`];
   const all = [...Object.entries(attrs).map(([k, v]) => (v === true ? k : `${k}="${v}"`)), ...style];
-  return `<ihui-beam${all.map((a) => ' ' + a).join('')}>\n  <div>Your content</div>\n</ihui-beam>`;
+  const name = NAME[fw] ?? 'ihui-beam';
+  return `<${name}${all.map((a) => ' ' + a).join('')}>\n  <div>Your content</div>\n</${name}>`;
 }
 
 const indent = (t, n) => t.replace(/^/gm, ' '.repeat(n));
 /** A complete first use, per framework. */
 export function usage(fw, code) {
-  if (fw === 'React') return `import { defineBeam } from '@ihateui/core';\n\ndefineBeam();\n\nexport function Example() {\n  return (\n${indent(code, 4)}\n  );\n}`;
-  if (fw === 'Vue') return `<script setup>\nimport { defineBeam } from '@ihateui/core';\n\ndefineBeam();\n</script>\n\n<template>\n${indent(code, 2)}\n</template>`;
-  if (fw === 'Angular') return `import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';\nimport { defineBeam } from '@ihateui/core';\n\ndefineBeam();\n\n@Component({\n  selector: 'app-example',\n  standalone: true,\n  schemas: [CUSTOM_ELEMENTS_SCHEMA],\n  template: \`\n${indent(code, 4)}\n  \`,\n})\nexport class Example {}`;
+  if (fw === 'React') return `import { Beam } from '@ihateui/react';\n\nexport function Example() {\n  return (\n${indent(code, 4)}\n  );\n}`;
+  if (fw === 'Vue') return `<script setup>\nimport { Beam } from '@ihateui/vue';\n</script>\n\n<template>\n${indent(code, 2)}\n</template>`;
+  if (fw === 'Angular') return `import { Component } from '@angular/core';\nimport { Beam } from '@ihateui/angular';\n\n@Component({\n  selector: 'app-example',\n  standalone: true,\n  imports: [Beam],\n  template: \`\n${indent(code, 4)}\n  \`,\n})\nexport class Example {}`;
   return `${code}\n\n<script type="module">\n  import { defineBeam } from '@ihateui/core';\n  defineBeam();\n</script>`;
 }
+/** Connecting the state to real work. */
+const STATES = {
+  React: `import { useState } from 'react';
+import { Beam } from '@ihateui/react';
+
+export function Composer({ generate }) {
+  const [state, setState] = useState('rest'); // TypeScript: useState<BeamState>('rest')
+
+  async function submit(event) {
+    event.preventDefault();
+    setState('working');
+    try {
+      await generate();
+      setState('success');
+    } catch {
+      setState('error');
+    }
+  }
+
+  return (
+    <Beam state={state}>
+      <form onSubmit={submit}>
+        <input aria-label="Prompt" />
+        <button>Generate</button>
+        <p role="status">{state}</p>
+      </form>
+    </Beam>
+  );
+}`,
+  Vue: `<script setup>
+import { ref } from 'vue';
+import { Beam } from '@ihateui/vue';
+
+const props = defineProps(['generate']);
+const state = ref('rest');
+
+async function submit() {
+  state.value = 'working';
+  try {
+    await props.generate();
+    state.value = 'success';
+  } catch {
+    state.value = 'error';
+  }
+}
+<\/script>
+
+<template>
+  <Beam :state="state">
+    <form @submit.prevent="submit">
+      <input aria-label="Prompt">
+      <button>Generate</button>
+      <p role="status">{{ state }}</p>
+    </form>
+  </Beam>
+</template>`,
+  Angular: `import { Component, signal } from '@angular/core';
+import { Beam, type BeamState } from '@ihateui/angular';
+
+@Component({
+  selector: 'app-composer',
+  standalone: true,
+  imports: [Beam],
+  template: \`
+    <ihui-beam [state]="state()">
+      <form (submit)="submit($event)">
+        <input aria-label="Prompt">
+        <button>Generate</button>
+        <p role="status">{{ state() }}</p>
+      </form>
+    </ihui-beam>
+  \`,
+})
+export class Composer {
+  state = signal<BeamState>('rest');
+
+  async submit(event: Event) {
+    event.preventDefault();
+    this.state.set('working');
+    try {
+      await this.generate();
+      this.state.set('success');
+    } catch {
+      this.state.set('error');
+    }
+  }
+
+  async generate() {
+    // Your own request goes here
+  }
+}`,
+  HTML: `const beam = document.querySelector('ihui-beam');
+
+beam.state = 'working';
+try {
+  await generate();
+  beam.state = 'success';
+} catch {
+  beam.state = 'error';
+}`,
+};
+export const states = (fw) => STATES[fw];
 export const NOTES = {
   HTML: 'This import needs a bundler such as Vite. Without one, copy dist/ihui.min.js from the package and import that file instead.',
-  React: 'Works with React 16 to 19. TypeScript needs one small type declaration, which is in the full guide.',
-  Vue: "Works with Vue 3.2 to 3.5. Set compilerOptions.isCustomElement to (tag) => tag.startsWith('ihui-') in your Vue plugin.",
-  Angular: 'Works with Angular 16 to 22.',
+  React: 'Works with React 16.14 to 19 and the Next.js App Router. Types are included. Every option is a prop, and className, style, ref and event handlers work as usual.',
+  Vue: 'Works with Vue 3.2.47 to 3.5. Types are included, and there is no compiler setting to change. Every option is a prop, and class, style and listeners work as usual.',
+  Angular: 'Works with Angular 16.2 to 22. Add Beam to imports, with no schema needed. Every option is a typed input, and class, style and events work as usual.',
 };
 
 /** Everything a coding agent needs, in one paste. */
 export const prompt = (fw, code) => `Add the Beam border light from I Hate UI to my ${fw} app.
 
 Install:
-${INSTALL}
+${install(fw)}
 
 Usage:
 ${usage(fw, code)}
 
 ${NOTES[fw]}
 
-Options (attributes on <ihui-beam>):
+Options (${{ HTML: 'attributes', Angular: 'inputs' }[fw] ?? 'props'} on <${NAME[fw] ?? 'ihui-beam'}>):
 - variant: glow | trace | pulse | glass | halo | horizon | foil | liquid | halftone | neon
 - palette: spectrum | aurora | ember | mono
 - state: rest | working | success | error | attention
-- drift: present or absent, a slow shift of the colours
+- drift: ${fw === 'HTML' ? 'present or absent' : 'true or false'}, a slow shift of the colours
 CSS variables: --ihui-beam-radius, --ihui-beam-width, --ihui-beam-glow (0 to 1), --ihui-beam-c1 to --ihui-beam-c5
 
 Rules:

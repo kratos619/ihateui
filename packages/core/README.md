@@ -12,6 +12,8 @@ npm install --save-exact @ihateui/core@alpha
 
 ## Use
 
+Using a framework? Install [`@ihateui/react`](https://github.com/kratos619/ihateui/tree/main/packages/react), [`@ihateui/vue`](https://github.com/kratos619/ihateui/tree/main/packages/vue) or [`@ihateui/angular`](https://github.com/kratos619/ihateui/tree/main/packages/angular) instead.
+
 Register the element once:
 
 ```js

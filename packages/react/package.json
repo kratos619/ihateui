@@ -1,0 +1,62 @@
+{
+  "name": "@ihateui/react",
+  "version": "0.1.0-alpha.0",
+  "private": true,
+  "description": "React component for Beam, an animated border light for AI prompt boxes, cards and buttons.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kratos619/ihateui.git",
+    "directory": "packages/react"
+  },
+  "keywords": [
+    "react",
+    "react-component",
+    "border-beam",
+    "border-animation",
+    "glow",
+    "ui",
+    "ai"
+  ],
+  "type": "module",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "tag": "alpha"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "prepack": "pnpm run build",
+    "test": "pnpm --filter @ihateui/core build && vitest run"
+  },
+  "dependencies": {
+    "@ihateui/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@types/react": "^16.14.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+    "react": "^16.14.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

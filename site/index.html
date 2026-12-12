@@ -52,14 +52,13 @@
   </section>
 </main>
 <script type="module">
-  import { $, INSTALL, FRAMEWORKS, NOTES, choices, copy, prompt, showCode, tag, tile, usage } from './site.js';
+  import { $, NOTES, choices, copy, frameworks, install, prompt, showCode, tag, tile, usage } from './site.js';
 
   const hero = $('#hero');
   choices($('#try'), ['neon', 'horizon', 'glow', 'halo', 'pulse', 'foil', 'halftone', 'trace'], 'neon', (v) => { hero.variant = v; });
-  $('#install').textContent = INSTALL;
   let back;
   $('#copy-install').addEventListener('click', async (e) => {
-    if (!(await copy(e.target, INSTALL))) return;
+    if (!(await copy(e.target, $('#install').textContent))) return;
     hero.state = 'success'; // the page uses its own component to confirm
     clearTimeout(back); back = setTimeout(() => { hero.state = 'rest'; }, 2400);
   });
@@ -77,10 +76,9 @@
     tile('upload', { variant: 'halftone' }, { name: 'Halftone', note: 'Printed as dots' }),
   );
 
-  let fw = 'HTML';
+  let fw = frameworks($('#fw'), (v) => { fw = v; show(); });
   const code = () => tag(fw, { variant: 'glow', state: 'working' });
-  const show = () => { showCode($('#code'), usage(fw, code())); $('#note').textContent = NOTES[fw]; };
-  choices($('#fw'), FRAMEWORKS, fw, (v) => { fw = v; show(); });
+  const show = () => { $('#install').textContent = install(fw); showCode($('#code'), usage(fw, code())); $('#note').textContent = NOTES[fw]; };
   $('#copy-prompt').addEventListener('click', (e) => copy(e.target, prompt(fw, code())));
   show();
 </script>

@@ -154,89 +154,132 @@ You don't need any of this when the menu:
 
 ## React, Vue and Angular
 
-Call `defineBeam()` once, where your app starts. The examples assume `@ihateui/core` is installed as a local package, because it is not on npm yet.
+Each framework has its own small package: `@ihateui/react`, `@ihateui/vue` and `@ihateui/angular`. They only connect the framework to `<ihui-beam>`, so the light is the same everywhere, and they register the element for you. The examples assume the package is installed locally, because nothing is on npm yet.
 
-### React (16 to 19)
+### React (16.14 to 19, and Next.js)
 
 ```tsx
-import { defineBeam } from '@ihateui/core';
+import { useState, type FormEvent } from 'react';
+import { Beam, type BeamState } from '@ihateui/react';
 
-defineBeam();
+export function Composer({ generate }: { generate: () => Promise<void> }) {
+  const [state, setState] = useState<BeamState>('rest');
 
-export function Composer({ busy }: { busy: boolean }) {
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    setState('working');
+    try {
+      await generate();
+      setState('success');
+    } catch {
+      setState('error');
+    }
+  }
+
   return (
-    <ihui-beam variant="glow" state={busy ? 'working' : 'rest'}>
-      <textarea />
-    </ihui-beam>
+    <Beam state={state} style={{ '--ihui-beam-radius': '12px' }}>
+      <form onSubmit={submit}>
+        <input aria-label="Prompt" />
+        <button>Generate</button>
+        <p role="status">{state === 'working' ? 'Thinking' : state === 'success' ? 'Answer ready' : state === 'error' ? 'Something went wrong' : ''}</p>
+      </form>
+    </Beam>
   );
 }
 ```
 
-With TypeScript, declare the tag once, for example in `src/ihui-beam.d.ts`:
+- Every [attribute](#attributes) is a prop with the same name. `drift` is a boolean.
+- `className`, `style`, event handlers, `aria-*` and `data-*` go to the element. `style` accepts the CSS variables, in TypeScript too.
+- `ref` gives you the element.
+- There is nothing to register. The component does it in the browser.
+- In the Next.js App Router you can use `<Beam>` directly in a Server Component.
 
-```ts
-import type { BeamPalette, BeamState, BeamVariant } from '@ihateui/core';
-import type { DetailedHTMLProps, HTMLAttributes } from 'react';
-
-type IhuiBeamProps = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
-  variant?: BeamVariant;
-  palette?: BeamPalette;
-  drift?: boolean;
-  state?: BeamState;
-};
-
-declare module 'react' {
-  namespace JSX {
-    interface IntrinsicElements {
-      'ihui-beam': IhuiBeamProps;
-    }
-  }
-}
-```
-
-In React 16 to 18, replace `declare module 'react'` with `declare global`.
-
-### Vue (3.2 to 3.5)
-
-Tell Vue that `ihui-` tags are custom elements, in `vite.config.js`:
-
-```js
-import { defineConfig } from 'vite';
-import vue from '@vitejs/plugin-vue';
-
-export default defineConfig({
-  plugins: [vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('ihui-') } } })],
-});
-```
+### Vue (3.2.47 to 3.5)
 
 ```vue
+<script setup>
+import { ref } from 'vue';
+import { Beam } from '@ihateui/vue';
+
+const props = defineProps(['generate']);
+const state = ref('rest');
+
+async function submit() {
+  state.value = 'working';
+  try {
+    await props.generate();
+    state.value = 'success';
+  } catch {
+    state.value = 'error';
+  }
+}
+</script>
+
 <template>
-  <ihui-beam variant="glow" :state="busy ? 'working' : 'rest'">
-    <textarea></textarea>
-  </ihui-beam>
+  <Beam :state="state">
+    <form @submit.prevent="submit">
+      <input aria-label="Prompt">
+      <button>Generate</button>
+      <p role="status">{{ state }}</p>
+    </form>
+  </Beam>
 </template>
 ```
 
-### Angular (16 to 22)
+- Every [attribute](#attributes) is a prop with the same name. `drift` is a boolean.
+- `class`, `style`, listeners, `aria-*` and `data-*` go to the element. A template ref gives you the component, and its `$el` is the element.
+- There is nothing to register and no `isCustomElement` setting.
 
-Add `CUSTOM_ELEMENTS_SCHEMA` to the component that uses the beam:
+### Angular (16.2 to 22)
 
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { Beam, type BeamState } from '@ihateui/angular';
 
 @Component({
   selector: 'app-composer',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [Beam],
   template: `
-    <ihui-beam variant="glow" [state]="busy() ? 'working' : 'rest'">
-      <textarea></textarea>
+    <ihui-beam [state]="state()">
+      <form (submit)="submit($event)">
+        <input aria-label="Prompt">
+        <button>Generate</button>
+        <p role="status">{{ state() }}</p>
+      </form>
     </ihui-beam>
   `,
 })
 export class Composer {
-  busy = signal(false);
+  state = signal<BeamState>('rest');
+
+  async submit(event: Event) {
+    event.preventDefault();
+    this.state.set('working');
+    try {
+      await this.generate();
+      this.state.set('success');
+    } catch {
+      this.state.set('error');
+    }
+  }
+
+  async generate() {
+    // Your own request goes here
+  }
 }
+```
+
+- Every [attribute](#attributes) is a typed input with the same name. `drift` is a boolean.
+- The tag stays `<ihui-beam>`, with no extra element around it, so your own CSS still matches it.
+- There is nothing to register and no `CUSTOM_ELEMENTS_SCHEMA`.
+
+### Server rendering
+
+With server rendering, your content is in the HTML and the light starts once your framework loads in the browser. Until then the browser treats the tag as inline, so add this rule to stop the box from shifting:
+
+```css
+ihui-beam:not(:defined) { display: block; }
 ```
 
 ## Accessibility

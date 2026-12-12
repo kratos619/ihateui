@@ -16,7 +16,7 @@ An independent, web-first component library for expressive, customizable UI moti
 
 ## Components
 
-- [`<ihui-beam>`](docs/beam.md): an animated border light for AI prompt boxes, cards and buttons.
+- [`<ihui-beam>`](docs/beam.md): an animated border light for AI prompt boxes, cards and buttons. Packages for [React](packages/react/README.md), [Vue](packages/vue/README.md) and [Angular](packages/angular/README.md).
 
 ## Status
 
@@ -27,7 +27,7 @@ Development needs Node 24.24.0 (`.nvmrc`) and Corepack (`corepack enable`):
 ```sh
 pnpm install
 pnpm test    # unit tests
-pnpm smoke   # build, pack and type-check the packed core artifact
+pnpm smoke   # build, pack and type-check the packed packages
 pnpm site    # build and open the website on http://127.0.0.1:4174/
 ```
 

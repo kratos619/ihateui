@@ -52,7 +52,7 @@
     <div class="view" id="guide">
       <h2 id="install">Install</h2>
       <div class="code" id="npm"></div>
-      <div class="prose"><p>Register the element once, then wrap your own markup. Give your content the same corner radius as the beam.</p></div>
+      <div class="prose"><p>Wrap your own markup and the light follows its border. Give your content the same corner radius as the beam.</p></div>
       <div class="code" id="usage"></div>
       <div class="prose"><p class="dim" id="note"></p></div>
 
@@ -83,15 +83,7 @@
 
       <h2 id="states">States</h2>
       <p>Connect the state to what your app is really doing. It stays until you change it.</p>
-      <div class="code" data-code="const beam = document.querySelector('ihui-beam');
-
-beam.state = 'working';
-try {
-  await generate();
-  beam.state = 'success';
-} catch {
-  beam.state = 'error';
-}"></div>
+      <div class="code" id="state-code"></div>
 
       <h2 id="menus">Menus and tooltips</h2>
       <p>If a menu opens inside a beam, raise the beam while it is open. Otherwise the next card, beam or footer on the page can cover it.</p>
@@ -132,7 +124,7 @@ ihui-beam .menu { z-index: 50; }"></div>
   </main>
 </div>
 <script type="module">
-  import { $, $$, FRAMEWORKS, INSTALL, NOTES, REPO, cap, choices, copy, example, prompt, showCode, tag, tile, usage } from './site.js';
+  import { $, $$, NOTES, REPO, cap, copy, example, frameworks, install, prompt, showCode, states, tag, tile, usage } from './site.js';
 
   $('#tiles').append(
     tile('composer', { variant: 'glow' }, { name: 'Prompt box', note: 'Open the menu, then generate', size: 'w12 tall', menu: true }),
@@ -170,7 +162,7 @@ ihui-beam .menu { z-index: 50; }"></div>
     + '<button type="button" class="btn" id="reset">Reset</button>';
 
   const stage = $('#stage');
-  let fw = 'HTML', beam, snippet = '';
+  let fw = frameworks($('#fw'), (v) => { fw = v; codes(); }), beam, snippet = '';
   const attrs = () => Object.fromEntries(Object.entries(set).filter(([k, v]) => k !== 'content' && v !== FIRST[k]).map(([k, v]) => [k, k === 'drift' ? true : v]));
   const cssVars = () => Object.fromEntries(sliders.filter(([, k]) => vars[k] !== undefined).map(([, k, , , , unit]) => [`--ihui-beam-${k}`, vars[k] + unit]));
   const mount = () => { beam = example(set.content, attrs(), { menu: true }); stage.replaceChildren(beam); };
@@ -179,6 +171,8 @@ ihui-beam .menu { z-index: 50; }"></div>
     snippet = tag(fw, attrs(), cssVars());
     showCode($('#code'), snippet);
     showCode($('#usage'), usage(fw, tag(fw, { variant: 'glow', state: 'working' })));
+    showCode($('#npm'), install(fw));
+    showCode($('#state-code'), states(fw));
     $('#note').textContent = NOTES[fw];
   };
   const render = () => {
@@ -210,10 +204,8 @@ ihui-beam .menu { z-index: 50; }"></div>
   });
   panel.addEventListener('input', (e) => { vars[e.target.dataset.var] = e.target.value; render(); });
 
-  /* ---------- Guide, framework and views ---------- */
-  choices($('#fw'), FRAMEWORKS, fw, (v) => { fw = v; codes(); });
+  /* ---------- Guide and views ---------- */
   $('#copy-prompt').addEventListener('click', (e) => copy(e.target, prompt(fw, snippet)));
-  showCode($('#npm'), INSTALL);
   $$('[data-code]').forEach((el) => showCode(el, el.dataset.code));
   $('#full').href = `${REPO}/blob/main/docs/beam.md`;
 
@@ -222,7 +214,7 @@ ihui-beam .menu { z-index: 50; }"></div>
     const guide = !!to?.closest('#guide');
     $('#preview').hidden = guide; $('#guide').hidden = !guide;
     $$('#views a').forEach((a, i) => (i === Number(guide) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-    if (to && to.id !== 'main') ['examples', 'install'].includes(to.id) ? scrollTo(0, 0) /* first in its view: keep the title and tabs in sight */ : to.scrollIntoView();
+    if (to && to.id !== 'main') to.scrollIntoView();
   };
   mount(); render(); view();
   addEventListener('hashchange', view);

@@ -28,6 +28,21 @@ const mount = (props: Record<string, unknown> = {}, slot = () => [h('textarea')]
   return box.querySelector('ihui-beam')!;
 };
 
+// Must be the first mount: Vue writes drift="false" while the tag is not registered yet, and sets the property later.
+test('drift can be switched on after the first render', async () => {
+  const props: Record<string, unknown> = reactive({ drift: false });
+  app = createApp({ render: () => h(Beam, { ...props }) });
+  app.mount(box);
+  const el = box.querySelector('ihui-beam')!;
+  expect(el.getAttribute('drift')).toBe('false');
+  props.drift = true;
+  await nextTick();
+  expect(el.drift).toBe(true);
+  props.drift = false;
+  await nextTick();
+  expect(el.drift).toBe(false);
+});
+
 test('renders a registered beam around its slot, with the defaults and no compiler setup', () => {
   const el = mount();
   expect(el).toBeInstanceOf(IhuiBeam);

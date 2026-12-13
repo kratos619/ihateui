@@ -4,6 +4,9 @@ import { defineBeam } from '@ihateui/core';
 import type { BeamPalette, BeamState, BeamVariant, IhuiBeam } from '@ihateui/core';
 
 export type { BeamPalette, BeamState, BeamVariant, IhuiBeam } from '@ihateui/core';
+export type { IhuiOrb, OrbPalette, OrbState, OrbVariant } from '@ihateui/core';
+export { Orb } from './orb.js';
+export type { OrbProps } from './orb.js';
 
 export interface BeamProps {
   /** The look of the light. Default `glow`. */
@@ -20,7 +23,7 @@ export interface BeamProps {
  * `<ihui-beam>` as a Vue component. It is made with a render function, so `isCustomElement` is not needed.
  * The type is written out because the one Vue 3.5 infers does not compile in Vue 3.2.
  */
-export const Beam = defineComponent({
+export const Beam = /*#__PURE__*/ defineComponent({
   name: 'Beam',
   props: {
     variant: { type: String as PropType<BeamVariant>, default: 'glow' },

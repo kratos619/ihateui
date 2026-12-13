@@ -1,6 +1,11 @@
 # @ihateui/core
 
-`<ihui-beam>`: an animated border light for AI prompt boxes, cards and buttons. It is a native custom element with no dependencies, about 4.5 KB gzipped, and works in plain HTML, React, Vue and Angular.
+Native custom elements for AI apps, with no dependencies. They work in plain HTML, React, Vue and Angular.
+
+- **Beam**, `<ihui-beam>`: an animated border light for prompt boxes, cards and buttons. About 4.5 KB gzipped.
+- **Orb**, `<ihui-orb>`: a small orb of fine dots that shows what your AI is doing. About 10 KB gzipped.
+
+With a bundler you only ship the ones you use. Without one, each has its own file: `dist/ihui.min.js` is Beam and `dist/ihui-orb.min.js` is Orb.
 
 **Alpha:** names and defaults may still change between versions, so pin the exact one you use.
 
@@ -10,7 +15,7 @@
 npm install --save-exact @ihateui/core@alpha
 ```
 
-## Use
+## Beam
 
 Using a framework? Install [`@ihateui/react`](https://github.com/kratos619/ihateui/tree/main/packages/react), [`@ihateui/vue`](https://github.com/kratos619/ihateui/tree/main/packages/vue) or [`@ihateui/angular`](https://github.com/kratos619/ihateui/tree/main/packages/angular) instead.
 
@@ -37,6 +42,24 @@ Then wrap your content:
 The light is hidden from screen readers, so always show the status in text as well.
 
 Opening a menu or tooltip inside a beam? It needs one line of CSS to stay on top. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/beam.md#menus-and-tooltips-inside-a-beam), which also covers custom colours, framework setup and speed limits.
+
+## Orb
+
+```js
+import { defineOrb } from '@ihateui/core';
+
+defineOrb();
+```
+
+```html
+<p role="status"><ihui-orb state="thinking" size="24"></ihui-orb> Thinking</p>
+```
+
+- **Two variants:** `gyro`, `meridian`
+- **Twelve states:** `idle`, `listening`, `thinking`, `speaking`, `searching`, `working`, `connecting`, `solving`, `success`, `error`, `warning`, `info`
+- **Six palettes:** `iris`, `cobalt`, `teal`, `rose`, `graphite`, `spectrum`. `success`, `error`, `warning` and `info` keep their own colours
+
+The orb does not announce anything to screen readers, so keep the text next to it. The [full guide](https://github.com/kratos619/ihateui/blob/main/docs/orb.md) covers voice, framework setup and accessibility.
 
 ## Licence
 

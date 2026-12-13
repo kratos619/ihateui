@@ -8,7 +8,7 @@
     "test": "pnpm -r test",
     "smoke": "sh scripts/smoke.sh",
     "demo": "pnpm build && echo 'Open http://127.0.0.1:4173/apps/playground-vanilla/' && python3 -m http.server 4173 --bind 127.0.0.1",
-    "site": "pnpm build && cp packages/core/dist/ihui.min.js site/ && echo 'Open http://127.0.0.1:4174/' && python3 -m http.server 4174 --bind 127.0.0.1 --directory site",
+    "site": "pnpm build && cp packages/core/dist/ihui*.min.js site/ && echo 'Open http://127.0.0.1:4174/' && python3 -m http.server 4174 --bind 127.0.0.1 --directory site",
     "fixtures": "bash scripts/fixtures.sh",
     "bench": "pnpm build && node benchmarks/beam/run.ts",
     "browsers": "pnpm fixtures && playwright test"

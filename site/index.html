@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I Hate UI: animated components for any web stack</title>
-<meta name="description" content="Free, open source UI components with motion built in. They work in plain HTML, React, Vue and Angular. Start with Beam, a border light for AI interfaces.">
+<meta name="description" content="Free, open source UI components with motion built in. They work in plain HTML, React, Vue and Angular. Start with Beam, a border light, and Orb, a small sign of what your AI is doing.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
@@ -31,6 +31,14 @@
   <section class="band" id="components">
     <div class="head"><div><h2>Beam: one tag, ten looks</h2><p>A border light for prompt boxes, cards and buttons. Everything below is live, so press things.</p></div><a class="btn" href="beam.html">Open Beam</a></div>
     <div class="tiles" id="looks"></div>
+  </section>
+
+  <section class="band" id="orb">
+    <div class="head"><div><h2>Orb: see what your AI is doing</h2><p>A small orb of fine dots with twelve states, from idle to success. It stays clear at 20 px, right next to your text.</p></div><a class="btn" href="orb.html">Open Orb</a></div>
+    <div class="tiles">
+      <div class="tile w6"><div class="show"><div class="pills"><span class="pill"><ihui-orb state="thinking" size="24"></ihui-orb>Thinking</span><span class="pill"><ihui-orb state="searching" size="24"></ihui-orb>Searching</span><span class="pill"><ihui-orb state="working" size="24"></ihui-orb>Working</span><span class="pill"><ihui-orb state="success" size="24"></ihui-orb>Done</span></div></div><div class="cap"><p><b>Gyro</b>Depth and soft light</p></div></div>
+      <div class="tile w6"><div class="show"><ihui-orb variant="meridian" state="thinking" size="140"></ihui-orb></div><div class="cap"><p><b>Meridian</b>Only dots, on a globe</p></div></div>
+    </div>
   </section>
 
   <section class="band works">

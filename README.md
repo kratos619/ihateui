@@ -17,6 +17,7 @@ An independent, web-first component library for expressive, customizable UI moti
 ## Components
 
 - [`<ihui-beam>`](docs/beam.md): an animated border light for AI prompt boxes, cards and buttons. Packages for [React](packages/react/README.md), [Vue](packages/vue/README.md) and [Angular](packages/angular/README.md).
+- [`<ihui-orb>`](docs/orb.md): a small orb of fine dots that shows what your AI is doing. In the same packages.
 
 ## Status
 

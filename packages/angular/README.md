@@ -1,6 +1,6 @@
 # @ihateui/angular
 
-`<ihui-beam>` for Angular templates: an animated border light for AI prompt boxes, cards and buttons. Works with Angular 16.2 to 22. Types are included.
+Angular components for AI apps: `<ihui-beam>`, an animated border light for prompt boxes, cards and buttons, and `<ihui-orb>`, a small sign of what your AI is doing. Works with Angular 16.2 to 22. Types are included.
 
 **Alpha:** names and defaults may still change between versions, so pin the exact one you use.
 
@@ -10,7 +10,7 @@
 npm install --save-exact @ihateui/angular@alpha
 ```
 
-## Use
+## Beam
 
 ```ts
 import { Component, signal } from '@angular/core';
@@ -51,6 +51,37 @@ ihui-beam:not(:defined) { display: block; }
 The light is hidden from screen readers, so always show the status in text as well.
 
 Opening a menu or tooltip inside a beam? It needs one line of CSS to stay on top. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/beam.md#menus-and-tooltips-inside-a-beam), which also covers custom colours and speed limits.
+
+## Orb
+
+A small orb of fine dots that shows what your AI is doing.
+
+```ts
+import { Component, signal } from '@angular/core';
+import { Orb } from '@ihateui/angular';
+
+@Component({
+  selector: 'app-status',
+  standalone: true,
+  imports: [Orb],
+  template: `<p role="status"><ihui-orb [state]="busy() ? 'thinking' : 'success'" size="24"></ihui-orb> {{ busy() ? 'Thinking' : 'Done' }}</p>`,
+})
+export class Status {
+  busy = signal(true);
+}
+```
+
+| Input | Values | Default |
+|---|---|---|
+| `variant` | `gyro`, `meridian` | `gyro` |
+| `state` | `idle`, `listening`, `thinking`, `speaking`, `searching`, `working`, `connecting`, `solving`, `success`, `error`, `warning`, `info` | `idle` |
+| `palette` | `iris`, `cobalt`, `teal`, `rose`, `graphite`, `spectrum` | `iris` |
+| `size` | px, at most 512 | `64` |
+| `label` | Text for screen readers, if no text next to the orb says the same | none |
+| `paused` | `true` stops the movement | `false` |
+| `level` | Loudness of the voice, 0 to 1, for `listening` and `speaking` | `0` |
+
+The orb does not announce anything to screen readers, so keep the text next to it. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/orb.md), which covers the microphone and server rendering.
 
 ## Licence
 

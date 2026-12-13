@@ -5,6 +5,9 @@ import { defineBeam } from '@ihateui/core';
 import type { BeamPalette, BeamState, BeamVariant, IhuiBeam } from '@ihateui/core';
 
 export type { BeamPalette, BeamState, BeamVariant, IhuiBeam } from '@ihateui/core';
+export type { IhuiOrb, OrbPalette, OrbState, OrbVariant } from '@ihateui/core';
+export { Orb } from './orb.js'; // named: Next.js refuses `export *` in a 'use client' file
+export type { OrbProps } from './orb.js';
 
 export interface BeamProps extends Omit<HTMLAttributes<IhuiBeam>, 'style'> {
   /** The look of the light. Default `glow`. */
@@ -24,7 +27,7 @@ export interface BeamProps extends Omit<HTMLAttributes<IhuiBeam>, 'style'> {
 const useBrowserEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /** `<ihui-beam>` as a React component. `ref` gives you the element. */
-export const Beam = forwardRef<IhuiBeam, BeamProps>(function Beam(
+export const Beam = /*#__PURE__*/ forwardRef<IhuiBeam, BeamProps>(function Beam(
   // Defaults are written out because React 19 sets a removed prop to undefined, which would become the attribute text.
   { variant = 'glow', palette = 'spectrum', state = 'rest', drift = false, className, hidden, ...rest },
   ref,

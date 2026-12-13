@@ -124,7 +124,7 @@ ihui-beam .menu { z-index: 50; }"></div>
   </main>
 </div>
 <script type="module">
-  import { $, $$, NOTES, REPO, cap, copy, example, frameworks, install, prompt, showCode, states, tag, tile, usage } from './site.js';
+  import { $, $$, NOTES, REPO, cap, copy, example, frameworks, install, prompt, showCode, states, tag, tile, usage, views } from './site.js';
 
   $('#tiles').append(
     tile('composer', { variant: 'glow' }, { name: 'Prompt box', note: 'Open the menu, then generate', size: 'w12 tall', menu: true }),
@@ -209,15 +209,7 @@ ihui-beam .menu { z-index: 50; }"></div>
   $$('[data-code]').forEach((el) => showCode(el, el.dataset.code));
   $('#full').href = `${REPO}/blob/main/docs/beam.md`;
 
-  const view = () => {
-    const to = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
-    const guide = !!to?.closest('#guide');
-    $('#preview').hidden = guide; $('#guide').hidden = !guide;
-    $$('#views a').forEach((a, i) => (i === Number(guide) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-    if (to && to.id !== 'main') to.scrollIntoView();
-  };
-  mount(); render(); view();
-  addEventListener('hashchange', view);
+  mount(); render(); views();
 </script>
 </body>
 </html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ihui-orb test page</title>
+<style>
+  body { margin: 0; padding: 20px; background: #0d0d11; color: #f4f4f6; font: 14px system-ui; }
+  body.light { background: #fff; color: #17171c; }
+  body.ok { background: oklch(0.985 0 0); color: oklch(0.145 0 0); }
+  #host { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>
+</head>
+<body>
+<main id="host"></main>
+<script type="module">
+  // ?n=3&variant=gyro&state=thinking&size=64&all&off  (all: one orb per variant and state; off: pushed out of view)
+  import { defineOrb } from '/packages/core/dist/ihui-orb.min.js';
+  defineOrb();
+  const q = new URLSearchParams(location.search), host = document.getElementById('host');
+  const STATES = ['idle', 'listening', 'thinking', 'speaking', 'searching', 'working', 'connecting', 'solving', 'success', 'error', 'warning', 'info'];
+  const add = (attrs) => {
+    const el = document.createElement('ihui-orb');
+    for (const k in attrs) if (attrs[k] !== null) el.setAttribute(k, attrs[k]);
+    host.append(el);
+    return el;
+  };
+  const common = { variant: q.get('variant'), palette: q.get('palette'), size: q.get('size') };
+  if (q.has('off')) host.style.marginTop = '3000px';
+  if (q.has('all')) for (const variant of ['gyro', 'meridian']) for (const state of STATES) add({ ...common, variant, state });
+  else for (let i = 0; i < +(q.get('n') ?? 1); i++) add({ ...common, state: q.get('state') ?? STATES[i % STATES.length] });
+  // a made-up voice
+  setInterval(() => { const t = performance.now() / 1000; for (const o of host.children) o.level = 0.5 + 0.45 * Math.sin(t * 7) * Math.sin(t * 2.3); }, 33);
+  window.add = (n) => { for (let i = 0; i < n; i++) add({ state: STATES[i % STATES.length] }); };
+  window.clear = () => host.replaceChildren();
+  window.measureFrames = (ms) => new Promise((done) => {
+    const iv = [];
+    let t0 = 0, prev = 0;
+    const f = (t) => {
+      if (!t0) t0 = t; else iv.push(t - prev);
+      prev = t;
+      if (t - t0 < ms) requestAnimationFrame(f); else done(iv);
+    };
+    requestAnimationFrame(f);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orb: shows what your AI is doing | I Hate UI</title>
+<meta name="description" content="Orb is a small animated orb of fine dots that shows what an AI is doing. Two looks, twelve states and six colours, from 20 px up, with a free playground.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap doc">
+  <nav class="side" aria-label="Components and sections">
+    <h3>Components</h3>
+    <ul id="side"></ul>
+    <h3>On this page</h3>
+    <ul>
+      <li><a href="#examples">Examples</a></li>
+      <li><a href="#moods">States</a></li>
+      <li><a href="#status">Status</a></li>
+      <li><a href="#sizes">Sizes</a></li>
+      <li><a href="#playground">Playground</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#options">Options</a></li>
+      <li><a href="#states">Connect your app</a></li>
+      <li><a href="#voice">Voice</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+      <li><a href="#speed">Speed and support</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <div class="intro">
+      <div><h1>Orb</h1><p>A small orb of fine dots that shows what your AI is doing, clear from 20&nbsp;px up.</p></div>
+    </div>
+    <div class="bar2">
+      <nav class="opts" id="views" aria-label="View"><a class="btn" href="#examples">Preview</a><a class="btn" href="#install">Guide</a></nav>
+      <div class="opts"><div class="opts" id="fw" role="group" aria-label="Framework"></div><button type="button" class="btn main" id="copy-prompt">Copy prompt</button></div>
+    </div>
+
+    <div class="view" id="preview">
+      <h2 id="examples" class="sr">Examples</h2>
+      <div class="kind"><div class="kinds" id="kinds" role="group" aria-label="Look"></div><p class="dim" id="kind-note"></p></div>
+      <div class="tiles">
+        <section class="tile w7"><div class="show"><span class="pill lg"><ihui-orb id="run" state="listening"></ihui-orb><span id="run-text">Listening</span></span></div><div class="cap"><p><b>One task</b>Start to finish, 64 px</p><button type="button" class="btn" id="replay">Replay</button></div></section>
+        <section class="tile w5"><div class="show"><div class="call"><ihui-orb id="call" state="speaking" size="128"></ihui-orb><p id="call-text">Your flight is on time. It boards at gate 14.</p></div></div><div class="cap"><p><b>Voice screen</b>128 px</p></div></section>
+        <section class="tile"><div class="show"><div class="chat"><p class="me">Summarise the contract</p><p class="bot"><ihui-orb state="thinking" size="32"></ihui-orb>Reading the contract</p></div></div><div class="cap"><p><b>Chat reply</b>32 px</p></div></section>
+        <section class="tile"><div class="show"><button type="button" class="btn cta send" id="send"><ihui-orb size="24"></ihui-orb><span>Create report</span></button></div><div class="cap"><p><b>Button</b>24 px, press it</p></div></section>
+        <section class="tile"><div class="show"><div class="pills"><span class="pill"><ihui-orb state="searching" size="20"></ihui-orb>Searching the web</span><span class="pill"><ihui-orb state="connecting" size="20"></ihui-orb>Connecting</span><span class="pill"><ihui-orb state="solving" size="20"></ihui-orb>Solving</span><span class="pill"><ihui-orb state="success" size="20"></ihui-orb>Saved</span></div></div><div class="cap"><p><b>Status chips</b>20 px</p></div></section>
+        <section class="tile w6"><div class="show"><ul class="ui tasks">
+          <li><ihui-orb state="success" size="24"></ihui-orb><span>Read 14 invoices</span><span>Done</span></li>
+          <li><ihui-orb state="working" size="24"></ihui-orb><span>Match payments</span><span>Working</span></li>
+          <li><ihui-orb state="error" size="24"></ihui-orb><span>Fetch bank statement</span><span>Failed</span></li>
+          <li><ihui-orb size="24" palette="graphite"></ihui-orb><span>Write the report</span><span>Next</span></li>
+        </ul></div><div class="cap"><p><b>Agent tasks</b>24 px</p></div></section>
+        <section class="tile w6"><div class="show"><div class="ui talkbox"><input aria-label="Message" id="ask" placeholder="Ask anything"><button type="button" id="talk" aria-label="Talk" aria-pressed="false"><ihui-orb size="32"></ihui-orb></button></div></div><div class="cap"><p><b>Message box</b>32 px, press the orb</p></div></section>
+      </div>
+
+      <h2 id="moods">States</h2>
+      <p>Each state has one idea and its own movement. Pick one to open it in the playground.</p>
+      <div class="states" id="grid"></div>
+
+      <h2 id="status">Status</h2>
+      <p>Four states say how something went. Each has its own symbol and its own colour in every palette, so nobody has to rely on colour alone.</p>
+      <div class="tiles">
+        <section class="tile w6"><div class="show"><div class="ui note"><ihui-orb state="success" size="40"></ihui-orb><p><b>Invoice sent</b>Asha will get it in a minute.</p><button type="button" class="btn">Undo</button></div></div><div class="cap"><p><b>Success</b>Toast, 40 px</p><code>state="success"</code></div></section>
+        <section class="tile w6"><div class="show"><div class="field"><label for="iban">Account number</label><input id="iban" value="DE89 3704 0044 0532" aria-invalid="true" aria-describedby="iban-error" autocomplete="off"><p id="iban-error"><ihui-orb state="error" size="20"></ihui-orb>This number is too short. Six digits are missing.</p></div></div><div class="cap"><p><b>Danger</b>Form, 20 px</p><code>state="error"</code></div></section>
+        <section class="tile w6"><div class="show"><ul class="ui tasks">
+          <li><ihui-orb state="success" size="24"></ihui-orb><span>Copy 1,204 photos</span><span>Done</span></li>
+          <li><ihui-orb state="warning" size="24"></ihui-orb><span>Copy 38 videos</span><span>3 skipped</span></li>
+          <li><ihui-orb state="working" size="24"></ihui-orb><span>Check every file</span><span>Working</span></li>
+        </ul></div><div class="cap"><p><b>Warning</b>Task row, 24 px</p><code>state="warning"</code></div></section>
+        <section class="tile w6"><div class="show"><div class="ui note"><ihui-orb state="info" size="40"></ihui-orb><p><b>Short break on Sunday</b>Reports are off from 02:00 to 03:00.</p></div></div><div class="cap"><p><b>Info</b>Notice, 40 px</p><code>state="info"</code></div></section>
+      </div>
+      <div class="table" style="margin-top:14px" tabindex="0" role="region" aria-label="Which status to use"><table>
+        <thead><tr><th>Status</th><th>Value</th><th>Symbol</th><th>Use it when</th></tr></thead>
+        <tbody>
+          <tr><td>Success</td><td><code>success</code></td><td>Green tick</td><td>It worked, and there is nothing left to do</td></tr>
+          <tr><td>Danger</td><td><code>error</code></td><td>Red exclamation mark in a ring</td><td>It failed, or something will be lost</td></tr>
+          <tr><td>Warning</td><td><code>warning</code></td><td>Amber triangle</td><td>It still works, but somebody should look</td></tr>
+          <tr><td>Info</td><td><code>info</code></td><td>Blue letter i in a ring</td><td>It is good to know, and nothing is wrong</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="sizes">Sizes</h2>
+      <p>Each size is drawn for itself. Small orbs use fewer dots and simpler shapes, so they stay clear.</p>
+      <div class="sizes" id="size-row"></div>
+
+      <h2 id="playground">Playground</h2>
+      <p>Change anything. The code follows, and so does the page address, so you can share what you made.</p>
+      <div class="play">
+        <section class="stage orb-stage" aria-label="Preview"><ihui-orb id="big" size="280"></ihui-orb><div class="tools"><button type="button" class="btn" id="pause">Pause</button><button type="button" class="btn" id="task">Play a task</button></div></section>
+        <div class="code" id="code"></div>
+        <div class="panel" id="panel">
+          <div role="group" aria-label="Look"><h3>Look</h3><div class="opts" data-key="variant"></div></div>
+          <div role="group" aria-label="State"><h3>State</h3><div class="opts" data-key="state"></div></div>
+          <div role="group" aria-label="Voice" id="voice-row" hidden><h3>Voice</h3><div class="opts" id="source"></div><label class="slide" id="level-row" style="margin-top:10px" hidden>Level<input type="range" id="level" min="0" max="1" step=".01" value=".6"><output>0.6</output></label><div class="meter"><i></i></div><p class="dim" id="mic-note" role="status" style="margin-top:10px;font-size:14px"></p></div>
+          <div role="group" aria-label="Colour"><h3>Colour</h3><div class="swatches" data-key="palette"></div></div>
+          <label class="slide">Size<input type="range" id="size" min="16" max="360" step="2"><output></output></label>
+          <button type="button" class="btn" id="reset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="guide">
+      <h2 id="install">Install</h2>
+      <div class="code" id="npm"></div>
+      <div class="prose"><p>Put the orb next to your status text and tell it what is happening.</p></div>
+      <div class="code" id="usage"></div>
+      <div class="prose"><p class="dim" id="note"></p></div>
+
+      <h2 id="options">Options</h2>
+      <div class="table" tabindex="0" role="region" aria-label="Attributes"><table>
+        <thead><tr><th>Attribute</th><th>Values</th><th>Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>variant</code></td><td>gyro, meridian</td><td>gyro</td></tr>
+          <tr><td><code>state</code></td><td>idle, listening, thinking, speaking, searching, working, connecting, solving, success, error, warning, info</td><td>idle</td></tr>
+          <tr><td><code>palette</code></td><td>iris, cobalt, teal, rose, graphite, spectrum. Success, error, warning and info keep their own colours.</td><td>iris</td></tr>
+          <tr><td><code>size</code></td><td>Width and height in px, at most 512</td><td>64</td></tr>
+          <tr><td><code>label</code></td><td>Text for screen readers</td><td>none</td></tr>
+          <tr><td><code>paused</code></td><td>Present or absent. Stops the movement.</td><td>absent</td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose"><p>There is one more property, <code>level</code>, for the <a href="#voice">voice</a>. The orb reads the text colour around it to suit light and dark pages.</p></div>
+
+      <h2 id="states">Connect your app</h2>
+      <p>Set the state from what your app is really doing. It stays until you change it.</p>
+      <div class="code" id="state-code"></div>
+
+      <h2 id="voice">Voice</h2>
+      <p>Listening and speaking move with a voice. Give the orb one number from 0 to 1, as often as you like. Your app owns the microphone; the orb never opens it.</p>
+      <div class="code" id="voice-code"></div>
+
+      <h2 id="accessibility">Accessibility</h2>
+      <div class="prose"><ul>
+        <li>Show the status as text in an element with <code>role="status"</code>. The orb does not announce changes.</li>
+        <li>Without a <code>label</code> the orb is hidden from screen readers, which is right next to visible text. If the orb stands alone, give it one.</li>
+        <li>With reduced motion turned on, the orb is a still picture that changes with the state.</li>
+        <li>Use <code>paused</code> if you offer a button that stops movement.</li>
+      </ul></div>
+
+      <h2 id="speed">Speed and support</h2>
+      <p>Frames per second in Chrome on an Apple M1 Pro with a 120 Hz display, with 64 px orbs that all move at once. Other machines will differ.</p>
+      <div class="table" tabindex="0" role="region" aria-label="Frames per second"><table>
+        <thead><tr><th>Look</th><th>1 orb</th><th>10 orbs</th><th>50 orbs</th><th>100 orbs</th></tr></thead>
+        <tbody>
+          <tr><td>Gyro</td><td>120</td><td>120</td><td>120</td><td>82 to 86</td></tr>
+          <tr><td>Meridian</td><td>120</td><td>120</td><td>115 to 118</td><td>56 to 59</td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose"><ul>
+        <li>Orbs stop drawing when they are out of view, paused or in a hidden tab.</li>
+        <li>In a long list, let only the active row move and set <code>paused</code> on the others.</li>
+        <li>Tested with Chromium 160, Firefox 162 and WebKit 27.2, the engine behind Safari.</li>
+      </ul><p><a id="full" href="">Read the full guide on GitHub</a></p></div>
+    </div>
+  </main>
+</div>
+<script type="module">
+  import { $, $$, REPO, cap, choices, copy, frameworks, indent, install, showCode, views } from './site.js';
+
+  const IDEAS = { // gyro, meridian
+    idle: ['Lights drift in a floating ball', 'A resting globe'], listening: ['The voice as a waveform', 'Waves rise with the voice'],
+    thinking: ['A light weighs each path', 'A light circles the globe'], speaking: ['The voice pushes the ball out', 'Ripples from the front'],
+    searching: ['Lights look around, then meet', 'A band of light scans'], working: ['A round puzzle, turn by turn', 'Rows slide past each other'],
+    connecting: ['Two cores, one message', 'Two globes, one message'], solving: ['A cube, solved turn by turn', 'A cube, solved turn by turn'],
+    success: ['It worked', 'It worked'], error: ['Something went wrong', 'Something went wrong'],
+    warning: ['Somebody should look', 'Somebody should look'], info: ['Good to know', 'Good to know'],
+  };
+  const LOOKS = { gyro: 'Depth, soft light and its own movement for each state.', meridian: 'Only dots. The plain one.' };
+  const SWATCH = { iris: '#9cc9ff,#5b66f5 45%,#b58cf5', cobalt: '#8db8ff,#2458e6', teal: '#8ff0de,#17818f', rose: '#ffc2d2,#d9466f', graphite: '#f4f4f5,#5d5d66', spectrum: '#ff965a,#ff50aa 40%,#7c5cff 70%,#3c84ff' };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Code for each framework ---------- */
+  const PASCAL = (fw) => fw === 'React' || fw === 'Vue';
+  const tag = (fw, a) => {
+    const all = Object.entries(a).map(([k, v]) => (fw === 'React' && typeof v === 'number' ? ` ${k}={${v}}` : ` ${k}="${v}"`)).join('');
+    return PASCAL(fw) ? `<Orb${all} />` : `<ihui-orb${all}></ihui-orb>`;
+  };
+  const usage = (fw, code) => ({
+    React: `import { Orb } from '@ihateui/react';\n\nexport function Example() {\n  return (\n    <p role="status">\n${indent(code, 6)}\n      Thinking\n    </p>\n  );\n}`,
+    Vue: `<script setup>\nimport { Orb } from '@ihateui/vue';\n<\/script>\n\n<template>\n  <p role="status">\n${indent(code, 4)}\n    Thinking\n  </p>\n</template>`,
+    Angular: `import { Component } from '@angular/core';\nimport { Orb } from '@ihateui/angular';\n\n@Component({\n  selector: 'app-example',\n  standalone: true,\n  imports: [Orb],\n  template: \`\n    <p role="status">\n${indent(code, 6)}\n      Thinking\n    </p>\n  \`,\n})\nexport class Example {}`,
+  })[fw] ?? `<p role="status">\n${indent(code, 2)}\n  Thinking\n</p>\n\n<script type="module">\n  import { defineOrb } from '@ihateui/core';\n  defineOrb();\n<\/script>`;
+  const states = (fw) => ({
+    React: `const [state, setState] = useState('idle'); // TypeScript: useState<OrbState>('idle')\n\nasync function ask(question) {\n  setState('thinking');\n  try {\n    await answer(question);\n    setState('success');\n  } catch {\n    setState('error');\n  }\n}\n\nreturn <p role="status"><Orb state={state} size={24} /> {state}</p>;`,
+    Vue: `<script setup>\nimport { ref } from 'vue';\nimport { Orb } from '@ihateui/vue';\n\nconst props = defineProps(['answer']);\nconst state = ref('idle');\n\nasync function ask(question) {\n  state.value = 'thinking';\n  try {\n    await props.answer(question);\n    state.value = 'success';\n  } catch {\n    state.value = 'error';\n  }\n}\ndefineExpose({ ask });\n<\/script>\n\n<template>\n  <p role="status"><Orb :state="state" size="24" /> {{ state }}</p>\n</template>`,
+    Angular: `import { Component, signal } from '@angular/core';\nimport { Orb, type OrbState } from '@ihateui/angular';\n\n@Component({\n  selector: 'app-status',\n  standalone: true,\n  imports: [Orb],\n  template: \`<p role="status"><ihui-orb [state]="state()" size="24"></ihui-orb> {{ state() }}</p>\`,\n})\nexport class Status {\n  state = signal<OrbState>('idle');\n\n  async run(work: () => Promise<void>) {\n    this.state.set('thinking');\n    try {\n      await work();\n      this.state.set('success');\n    } catch {\n      this.state.set('error');\n    }\n  }\n}`,
+  })[fw] ?? `const orb = document.querySelector('ihui-orb');\n\norb.state = 'thinking';\ntry {\n  await answer();\n  orb.state = 'success';\n} catch {\n  orb.state = 'error';\n}`;
+  const VOICE = `// orb is the <ihui-orb> element
+const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+const audio = new AudioContext();
+const meter = audio.createAnalyser();
+audio.createMediaStreamSource(stream).connect(meter);
+
+const sound = new Float32Array(meter.fftSize);
+const timer = setInterval(() => {
+  meter.getFloatTimeDomainData(sound);
+  const loudness = Math.sqrt(sound.reduce((sum, v) => sum + v * v, 0) / sound.length);
+  orb.level = loudness * 7; // values above 1 count as 1
+}, 33);
+
+function stop() {
+  clearInterval(timer);
+  stream.getTracks().forEach((track) => track.stop());
+  audio.close();
+  orb.level = 0;
+}`;
+  const NOTES = {
+    HTML: 'This import needs a bundler such as Vite. Without one, copy dist/ihui-orb.min.js from the package and import that file instead.',
+    React: 'Works with React 16.14 to 19 and the Next.js App Router. Types are included. Every option is a prop, and ref gives you the element.',
+    Vue: 'Works with Vue 3.2.47 to 3.5. Types are included, and there is no compiler setting to change. Every option is a prop.',
+    Angular: 'Works with Angular 16.2 to 22. Add Orb to imports, with no schema needed. Every option is a typed input.',
+  };
+  const prompt = (fw, code) => `Add the Orb from I Hate UI to my ${fw} app. It is a small animated orb that shows what an AI is doing.
+
+Install:
+${install(fw)}
+
+Usage:
+${usage(fw, code)}
+
+${NOTES[fw]}
+
+Options (${{ HTML: 'attributes', Angular: 'inputs' }[fw] ?? 'props'} on <${PASCAL(fw) ? 'Orb' : 'ihui-orb'}>):
+- variant: gyro | meridian
+- state: ${Object.keys(IDEAS).join(' | ')}
+- palette: ${Object.keys(SWATCH).join(' | ')} (success, error, warning and info keep their own colours)
+- size: px, 20 to 360 looks best (default 64)
+- label: text for screen readers, only if there is no visible status text
+- paused: ${fw === 'HTML' ? 'present or absent' : 'true or false'}
+- level: 0 to 1, the loudness of the voice, for listening and speaking${fw === 'HTML' ? ' (a JavaScript property, not an attribute)' : ''}
+
+Rules:
+- Connect state to what my app is really doing, and set it back to idle when the result is no longer news.
+- The orb does not announce anything, so show the same status as text in an element with role="status".
+- In a long list, pause every orb except the active one.
+
+Full guide: ${REPO}/blob/main/docs/orb.md`;
+
+  /* ---------- Examples, states and sizes ---------- */
+  const orb = (a) => `<ihui-orb ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ')}></ihui-orb>`;
+  $('#kinds').innerHTML = Object.keys(LOOKS).map((v) => `<button type="button" data-v="${v}">${orb({ variant: v, state: 'thinking', size: 28, 'data-fixed': '' })}${cap(v)}</button>`).join('');
+  $('#grid').innerHTML = Object.keys(IDEAS).map((s) => `<button type="button" data-s="${s}">${orb({ state: s, size: 72 })}<b>${cap(s)}</b><span></span></button>`).join('');
+  $('#size-row').innerHTML = [[20, 'Beside text'], [32, 'Chat avatar'], [48, 'Status pill'], [64, 'Card'], [96, 'Panel'], [160, 'Voice screen']].map(([s, n]) => `<div>${orb({ state: 'thinking', size: s })}<span><b>${s} px</b>${n}</span></div>`).join('');
+
+  const TASK = [['listening', 3.4], ['thinking', 3], ['searching', 3.4], ['working', 3.4], ['speaking', 3.6], ['success', 2.2]];
+  let runTimer;
+  const runTask = (i = 0) => {
+    clearTimeout(runTimer);
+    const [s, secs] = TASK[i];
+    $('#run').state = s; $('#run-text').textContent = cap(s);
+    runTimer = setTimeout(() => runTask((i + 1) % TASK.length), secs * 1000);
+  };
+  $('#replay').addEventListener('click', () => runTask());
+  const CALL = [['speaking', 'Your flight is on time. It boards at gate 14.', 4.6], ['listening', 'Can you move me to a window seat?', 3.8], ['thinking', 'Checking the free seats', 2.8], ['speaking', 'Done. You are now in 12A, by the window.', 4.4]];
+  const call = (i) => { const [s, text, secs] = CALL[i]; $('#call').state = s; $('#call-text').textContent = text; setTimeout(call, secs * 1000, (i + 1) % CALL.length); };
+  if (!calm) { runTask(); call(0); }
+  $('#send').addEventListener('click', (e) => {
+    const b = e.currentTarget, o = $('ihui-orb', b), text = $('span', b);
+    if (o.state !== 'idle') return;
+    const step = (s, t) => { o.state = s; text.textContent = t; };
+    step('working', 'Creating report');
+    setTimeout(step, 2800, 'success', 'Report ready');
+    setTimeout(step, 5200, 'idle', 'Create report');
+  });
+  $('#talk').addEventListener('click', (e) => {
+    const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    $('ihui-orb', b).state = on ? 'listening' : 'idle';
+    $('#ask').placeholder = on ? 'Listening' : 'Ask anything';
+  });
+
+  /* ---------- Voice: a made-up sample, the slider or the visitor's microphone ---------- */
+  let source = 'sample', mic = null;
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const wave = (x, s) => { const h = (n) => { const v = Math.sin(n * 12.9898 + s * 78.233) * 43758.5453; return v - Math.floor(v); }, i = Math.floor(x), f = x - i; return h(i) + (h(i + 1) - h(i)) * f * f * (3 - 2 * f); };
+  const meter = $('.meter i'), orbs = $$('ihui-orb');
+  setInterval(() => {
+    const t = performance.now() / 1000;
+    let v = clamp(1.6 * clamp(1.5 * wave(t * .5, 3) - .22) * (.25 + .75 * wave(t * 4.4, 9)) * (.45 + .75 * wave(t * 8, 5)));
+    if (mic) { mic.node.getFloatTimeDomainData(mic.sound); v = clamp(Math.sqrt(mic.sound.reduce((a, b) => a + b * b, 0) / mic.sound.length) * 7); }
+    else if (source === 'slider') v = $('#level').value * (.55 + .6 * wave(t * 7, 5));
+    for (const o of orbs) o.level = v;
+    meter.style.transform = `scaleX(${clamp(v).toFixed(3)})`;
+  }, 33);
+  const closeMic = () => { if (mic) { mic.stream.getTracks().forEach((t) => t.stop()); mic.audio.close(); mic = null; } };
+  choices($('#source'), ['sample', 'slider', 'my mic'], source, async (v) => {
+    closeMic(); source = v;
+    $('#level-row').hidden = v !== 'slider'; $('#mic-note').textContent = '';
+    if (v !== 'my mic') return;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (source !== v) return stream.getTracks().forEach((t) => t.stop()); // changed their mind while the browser asked
+      const audio = new AudioContext(), node = audio.createAnalyser();
+      audio.createMediaStreamSource(stream).connect(node);
+      mic = { stream, audio, node, sound: new Float32Array(node.fftSize) };
+      $('#mic-note').textContent = 'Your voice stays on this device.';
+    } catch {
+      $('#source button').click();
+      $('#mic-note').textContent = 'The browser blocked the microphone, so the sample is playing.';
+    }
+  });
+  $('#level').addEventListener('input', (e) => { e.target.nextElementSibling.value = Number(e.target.value).toFixed(1); });
+
+  /* ---------- Playground ---------- */
+  const VALUES = { variant: Object.keys(LOOKS), state: Object.keys(IDEAS), palette: Object.keys(SWATCH) };
+  const FIRST = { variant: 'gyro', state: 'solving', palette: 'iris', size: 280 };
+  const set = { ...FIRST }, params = new URLSearchParams(location.search), big = $('#big');
+  for (const k in VALUES) if (VALUES[k].includes(params.get(k))) set[k] = params.get(k);
+  if (params.get('size') >= 16 && params.get('size') <= 360) set.size = Number(params.get('size'));
+  for (const box of $$('#panel [data-key]')) {
+    const key = box.dataset.key;
+    box.innerHTML = VALUES[key].map((v) => `<button type="button" data-value="${v}"${key === 'palette' ? ` style="background:linear-gradient(135deg,${SWATCH[v]})" aria-label="${cap(v)}" title="${cap(v)}"` : ''}>${key === 'palette' ? '' : cap(v)}</button>`).join('');
+  }
+  let fw = frameworks($('#fw'), (v) => { fw = v; codes(); }), snippet = '', timer = 0;
+  const codes = () => {
+    const a = set.variant === 'gyro' ? {} : { variant: set.variant };
+    a.state = set.state;
+    if (set.palette !== 'iris') a.palette = set.palette;
+    if (set.size !== 64) a.size = set.size;
+    snippet = tag(fw, a);
+    showCode($('#code'), snippet);
+    showCode($('#npm'), install(fw));
+    showCode($('#usage'), usage(fw, tag(fw, { state: 'thinking', size: 24 })));
+    showCode($('#state-code'), states(fw));
+    $('#note').textContent = NOTES[fw];
+  };
+  const render = () => {
+    for (const o of orbs) if (!('fixed' in o.dataset)) o.variant = set.variant;
+    big.state = set.state; big.palette = set.palette; big.size = Math.min(set.size, $('.orb-stage').clientWidth - 48);
+    $$('#kinds button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === set.variant)));
+    $('#kind-note').textContent = LOOKS[set.variant];
+    $$('#grid button').forEach((b) => { $('span', b).textContent = IDEAS[b.dataset.s][set.variant === 'meridian' ? 1 : 0]; });
+    $$('#panel [data-key] button').forEach((b) => b.setAttribute('aria-pressed', String(set[b.parentElement.dataset.key] === b.dataset.value)));
+    $('#size').value = set.size; $('#size').nextElementSibling.value = set.size;
+    $('#voice-row').hidden = set.state !== 'listening' && set.state !== 'speaking';
+    const q = new URLSearchParams(Object.entries(set).filter(([k, v]) => v !== FIRST[k])).toString();
+    try { history.replaceState(null, '', (q ? `?${q}` : location.pathname) + location.hash); } catch { /* Safari limits how often this may run; the next change catches up */ }
+    codes();
+  };
+  const pause = (on) => { big.paused = on; $('#pause').textContent = on ? 'Play' : 'Pause'; };
+  const stop = () => { clearTimeout(timer); timer = 0; $('#task').textContent = 'Play a task'; };
+  const pick = (change) => { stop(); pause(false); Object.assign(set, change); render(); };
+  $('#kinds').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { set.variant = b.dataset.v; render(); } });
+  $('#grid').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { pick({ state: b.dataset.s }); $('#playground').scrollIntoView(); } });
+  $('#panel').addEventListener('click', (e) => { const b = e.target.closest('[data-key] button'); if (b) pick({ [b.parentElement.dataset.key]: b.dataset.value }); });
+  $('#reset').addEventListener('click', () => pick(FIRST));
+  $('#size').addEventListener('input', (e) => { set.size = Number(e.target.value); render(); });
+  $('#pause').addEventListener('click', () => pause(!big.paused));
+  $('#task').addEventListener('click', () => {
+    if (timer) return stop();
+    pause(false);
+    const steps = [...TASK.slice(0, 4), ['solving', 9.6], ...TASK.slice(4)];
+    const next = (i) => { if (i === steps.length) return stop(); set.state = steps[i][0]; render(); timer = setTimeout(next, steps[i][1] * 1000, i + 1); };
+    next(0);
+    $('#task').textContent = 'Stop';
+  });
+
+  $('#copy-prompt').addEventListener('click', (e) => copy(e.target, prompt(fw, snippet)));
+  showCode($('#voice-code'), VOICE);
+  $('#full').href = `${REPO}/blob/main/docs/orb.md`;
+  render(); views();
+</script>
+</body>
+</html>

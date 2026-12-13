@@ -1,12 +1,14 @@
 // Shared by every page: the list of components, the page frame, example UI, and code for each framework.
 import { defineBeam } from './ihui.min.js';
+import { defineOrb } from './ihui-orb.min.js';
 defineBeam();
+defineOrb();
 
 export const REPO = 'https://github.com/kratos619/ihateui';
 export const install = (fw) => `npm install @ihateui/${fw === 'HTML' ? 'core' : fw.toLowerCase()}@alpha`;
 
 // Add a component here and it appears in the side menu and footer of every page.
-export const COMPONENTS = [{ name: 'Beam', page: 'beam.html', icon: 'icon.svg' }];
+export const COMPONENTS = [{ name: 'Beam', page: 'beam.html', icon: 'icon.svg' }, { name: 'Orb', page: 'orb.html', icon: 'icon-orb.svg' }];
 
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -18,7 +20,8 @@ const html = (markup) => { const t = document.createElement('template'); t.inner
 
 const root = document.documentElement;
 const here = location.pathname.split('/').pop() || 'index.html';
-const links = [['Components', 'index.html#components'], ['Playground', 'beam.html#playground'], ['Guide', 'beam.html#install']];
+const page = COMPONENTS.some((c) => c.page === here) ? here : 'beam.html';
+const links = [['Components', 'index.html#components'], ['Playground', `${page}#playground`], ['Guide', `${page}#install`]];
 
 document.body.prepend(html(`<header class="top"><div class="wrap">
   <a class="logo" href="index.html">i hate ui.</a>
@@ -79,7 +82,7 @@ export function tag(fw, attrs, vars = {}) {
   return `<${name}${all.map((a) => ' ' + a).join('')}>\n  <div>Your content</div>\n</${name}>`;
 }
 
-const indent = (t, n) => t.replace(/^/gm, ' '.repeat(n));
+export const indent = (t, n) => t.replace(/^/gm, ' '.repeat(n));
 /** A complete first use, per framework. */
 export function usage(fw, code) {
   if (fw === 'React') return `import { Beam } from '@ihateui/react';\n\nexport function Example() {\n  return (\n${indent(code, 4)}\n  );\n}`;
@@ -305,6 +308,19 @@ export function tile(kind, attrs, { name, note, size = '', scene = '', ...opts }
   const el = html(`<section class="tile ${size}${scene && ` scene ${scene}`}"><div class="show"></div><div class="cap"><p><b>${name}</b>${note}</p><a class="btn" href="beam.html?${new URLSearchParams({ ...attrs, content: kind })}#playground" aria-label="Try it: ${name} in the playground">Try it</a></div></section>`);
   $('.show', el).append(example(kind, attrs, opts));
   return el;
+}
+
+/** The Preview and Guide halves of a component page: the address decides which one shows. */
+export function views() {
+  const view = () => {
+    const to = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+    const guide = !!to?.closest('#guide');
+    $('#preview').hidden = guide; $('#guide').hidden = !guide;
+    $$('#views a').forEach((a, i) => (i === Number(guide) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    if (to && to.id !== 'main') to.scrollIntoView();
+  };
+  view();
+  addEventListener('hashchange', view);
 }
 
 /** A row of buttons where one is pressed. */

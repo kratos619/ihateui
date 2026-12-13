@@ -105,7 +105,8 @@ export class IhuiBeam extends Base {
     return v !== null && v !== 'false';
   }
   set drift(value: boolean) {
-    this.toggleAttribute('drift', value);
+    if (value) this.setAttribute('drift', ''); // not toggleAttribute: it would leave an existing "false" as it is
+    else this.removeAttribute('drift');
   }
 
   get state(): BeamState {

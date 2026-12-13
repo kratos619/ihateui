@@ -52,3 +52,4 @@ tests/
 scripts/
 # Copied from the core build by `pnpm site`
 site/ihui.min.js
+site/ihui-orb.min.js

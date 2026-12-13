@@ -1,6 +1,6 @@
 # @ihateui/react
 
-`<Beam>`: an animated border light for AI prompt boxes, cards and buttons. Works with React 16.14 to 19 and the Next.js App Router. Types are included.
+React components for AI apps: `<Beam>`, an animated border light for prompt boxes, cards and buttons, and `<Orb>`, a small sign of what your AI is doing. Works with React 16.14 to 19 and the Next.js App Router. Types are included.
 
 **Alpha:** names and defaults may still change between versions, so pin the exact one you use.
 
@@ -10,7 +10,7 @@
 npm install --save-exact @ihateui/react@alpha
 ```
 
-## Use
+## Beam
 
 ```jsx
 import { Beam } from '@ihateui/react';
@@ -48,6 +48,30 @@ ihui-beam:not(:defined) { display: block; }
 The light is hidden from screen readers, so always show the status in text as well.
 
 Opening a menu or tooltip inside a beam? It needs one line of CSS to stay on top. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/beam.md#menus-and-tooltips-inside-a-beam), which also covers custom colours and speed limits.
+
+## Orb
+
+A small orb of fine dots that shows what your AI is doing.
+
+```jsx
+import { Orb } from '@ihateui/react';
+
+export function Status({ busy }) {
+  return <p role="status"><Orb state={busy ? 'thinking' : 'success'} size={24} /> {busy ? 'Thinking' : 'Done'}</p>;
+}
+```
+
+| Prop | Values | Default |
+|---|---|---|
+| `variant` | `gyro`, `meridian` | `gyro` |
+| `state` | `idle`, `listening`, `thinking`, `speaking`, `searching`, `working`, `connecting`, `solving`, `success`, `error`, `warning`, `info` | `idle` |
+| `palette` | `iris`, `cobalt`, `teal`, `rose`, `graphite`, `spectrum` | `iris` |
+| `size` | px, at most 512 | `64` |
+| `label` | Text for screen readers, if no text next to the orb says the same | none |
+| `paused` | `true` stops the movement | `false` |
+| `level` | Loudness of the voice, 0 to 1, for `listening` and `speaking` | `0` |
+
+For a live microphone, set `ref.current.level` instead of the prop: it skips a render for every change. The orb does not announce anything to screen readers, so keep the text next to it. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/orb.md), which covers the microphone and server rendering.
 
 ## Licence
 

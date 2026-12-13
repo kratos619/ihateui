@@ -68,6 +68,17 @@ describe('attributes and properties', () => {
     expect(el.drift).toBe(true);
   });
 
+  test('the drift property always wins over the attribute that is there', () => {
+    const el = make();
+    el.setAttribute('drift', 'false'); // Vue writes this first, and sets the property later
+    el.drift = true;
+    expect(el.drift).toBe(true);
+    el.drift = false;
+    expect(el.hasAttribute('drift')).toBe(false);
+    el.drift = undefined as unknown as boolean; // React 19, a removed prop on the plain tag
+    expect(el.drift).toBe(false);
+  });
+
   test('unknown or removed values fall back to defaults', () => {
     const el = make();
     el.setAttribute('variant', 'rainbow');

@@ -1,6 +1,6 @@
 {
   "name": "@ihateui/vue",
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0-alpha.1",
   "description": "Vue components for AI apps: Beam, an animated border light, and Orb, a small sign of what your AI is doing.",
   "license": "MIT",
   "repository": {

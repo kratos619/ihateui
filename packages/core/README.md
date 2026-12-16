@@ -4,8 +4,9 @@ Native custom elements for AI apps, with no dependencies. They work in plain HTM
 
 - **Beam**, `<ihui-beam>`: an animated border light for prompt boxes, cards and buttons. About 4.5 KB gzipped.
 - **Orb**, `<ihui-orb>`: a small orb of fine dots that shows what your AI is doing. About 10 KB gzipped.
+- **Wave**, `<ihui-wave>`: carries one view into the next with a wave of glass and coloured light, from where it was pressed. About 15 KB gzipped.
 
-With a bundler you only ship the ones you use. Without one, each has its own file: `dist/ihui.min.js` is Beam and `dist/ihui-orb.min.js` is Orb.
+With a bundler you only ship the ones you use. Without one, each has its own file: `dist/ihui.min.js` is Beam, `dist/ihui-orb.min.js` is Orb and `dist/ihui-wave.min.js` is Wave.
 
 **Alpha:** names and defaults may still change between versions, so pin the exact one you use.
 
@@ -60,6 +61,29 @@ defineOrb();
 - **Six palettes:** `iris`, `cobalt`, `teal`, `rose`, `graphite`, `spectrum`. `success`, `error`, `warning` and `info` keep their own colours
 
 The orb does not announce anything to screen readers, so keep the text next to it. The [full guide](https://github.com/kratos619/ihateui/blob/main/docs/orb.md) covers voice, framework setup and accessibility.
+
+## Wave
+
+```js
+import { defineWave } from '@ihateui/core';
+
+defineWave();
+```
+
+```html
+<ihui-wave type="center" tone="success">
+  <button type="button">Save changes</button>
+  <button type="button" slot="revealed">Saved</button>
+</ihui-wave>
+```
+
+Set `revealed` when your work is done (`wave.revealed = true`). The wave carries the first child into the one with `slot="revealed"`, starting from where it was pressed.
+
+- **Four types:** `vertical`, `horizontal`, `center`, `diagonal`
+- **Four tones:** `success`, `info`, `warning`, `danger`
+- **Five palettes:** `spectrum`, `aurora`, `ember`, `iris`, `mono`
+
+The wave does not announce anything to screen readers, so put the outcome in a `role="status"` element outside it as well. Under a strict Content Security Policy it needs `img-src data:`, or the views crossfade instead. The [full guide](https://github.com/kratos619/ihateui/blob/main/docs/wave.md) covers framework setup, the policy and many waves on one page.
 
 ## Licence
 

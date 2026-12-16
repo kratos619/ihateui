@@ -6,8 +6,11 @@ import type { BeamPalette, BeamState, BeamVariant, IhuiBeam } from '@ihateui/cor
 
 export type { BeamPalette, BeamState, BeamVariant, IhuiBeam } from '@ihateui/core';
 export type { IhuiOrb, OrbPalette, OrbState, OrbVariant } from '@ihateui/core';
+export type { IhuiWave, WavePalette, WaveTone, WaveType } from '@ihateui/core';
 export { Orb } from './orb.js'; // named: Next.js refuses `export *` in a 'use client' file
 export type { OrbProps } from './orb.js';
+export { Wave } from './wave.js';
+export type { WaveProps } from './wave.js';
 
 export interface BeamProps extends Omit<HTMLAttributes<IhuiBeam>, 'style'> {
   /** The look of the light. Default `glow`. */

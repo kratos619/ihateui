@@ -33,6 +33,7 @@ playwright-report/
 playwright/.cache/
 test-results/
 benchmark-results/
+benchmarks/wave/results/
 # Editor and OS files
 .DS_Store
 .idea/
@@ -53,3 +54,5 @@ scripts/
 # Copied from the core build by `pnpm site`
 site/ihui.min.js
 site/ihui-orb.min.js
+site/ihui-wave.min.js
+graphify-out

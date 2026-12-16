@@ -1,7 +1,7 @@
 {
   "name": "@ihateui/core",
   "version": "0.1.0-alpha.1",
-  "description": "Animated UI for AI apps: Beam, a border light, and Orb, a small sign of what your AI is doing. Native custom elements with no dependencies.",
+  "description": "Animated UI for AI apps: Beam, a border light; Orb, a small sign of what your AI is doing; and Wave, which carries one view into the next. Native custom elements with no dependencies.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -16,6 +16,8 @@
     "glow",
     "orb",
     "ai-status",
+    "wave",
+    "view-transition",
     "voice",
     "ui",
     "ai"
@@ -39,7 +41,7 @@
     "tag": "alpha"
   },
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.json && esbuild src/ihui.ts src/ihui-orb.ts --bundle --format=esm --target=es2017 --minify --outdir=dist --out-extension:.js=.min.js",
+    "build": "rm -rf dist && tsc -p tsconfig.json && esbuild src/ihui.ts src/ihui-orb.ts src/ihui-wave.ts --bundle --format=esm --target=es2017 --minify --outdir=dist --out-extension:.js=.min.js",
     "prepack": "pnpm run build",
     "test": "vitest run"
   }

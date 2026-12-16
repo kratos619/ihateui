@@ -34,7 +34,7 @@ for m in react react-dom @types/react; do ln -s "$root/packages/react/node_modul
 # ponytail: ESM consumer only; the package is ESM-only (D-007). CJS require() under node16 resolution is unsupported, by design.
 echo '{ "type": "module" }' > "$app/package.json"
 cat > "$app/consumer.ts" <<'EOF'
-import { define, defineBeam, defineOrb, IhuiBeam, IhuiOrb, type BeamPalette, type BeamVariant, type OrbState } from '@ihateui/core';
+import { define, defineBeam, defineOrb, defineWave, IhuiBeam, IhuiOrb, IhuiWave, type BeamPalette, type BeamVariant, type OrbState, type WaveType } from '@ihateui/core';
 class X extends HTMLElement {}
 define('ihui-x', X);
 defineBeam();
@@ -66,10 +66,22 @@ void s;
 orb.variant = 'ultron';
 // @ts-expect-error: the old name of success
 orb.state = 'done';
+defineWave();
+const wave: IhuiWave = document.createElement('ihui-wave');
+wave.revealed = true;
+wave.tone = 'success';
+wave.palette = null;
+wave.speed = 1.5;
+wave.play(false);
+wave.reset();
+const t: WaveType = wave.type;
+void t;
+// @ts-expect-error: not a type
+wave.type = 'zigzag';
 EOF
 cat > "$app/consumer-react.tsx" <<'EOF'
 import { createRef } from 'react';
-import { Beam, Orb, type BeamProps, type IhuiBeam, type IhuiOrb } from '@ihateui/react';
+import { Beam, Orb, Wave, type BeamProps, type IhuiBeam, type IhuiOrb, type IhuiWave } from '@ihateui/react';
 const ref = createRef<IhuiBeam>();
 const props: BeamProps = { palette: 'aurora', drift: true };
 export const ok = <Beam ref={ref} {...props} variant="glow" state="working" className="x" style={{ '--ihui-beam-glow': 0.2 }}>Hi</Beam>;
@@ -78,6 +90,14 @@ export const bad = <Beam variant="rainbow" />;
 export const orb = <Orb ref={createRef<IhuiOrb>()} state="solving" size={20} label="Solving" level={0.4} className="x" />;
 // @ts-expect-error: the old name of success
 export const badOrb = <Orb state="done" />;
+export const wave = (
+  <Wave ref={createRef<IhuiWave>()} revealed={false} type="center" tone="info" speed={1.2} onEnd={(e) => e.detail.revealed}>
+    <p>first</p>
+    <p slot="revealed">next</p>
+  </Wave>
+);
+// @ts-expect-error: not a type
+export const badWave = <Wave type="zigzag" />;
 EOF
 
 tsc49="$root/node_modules/typescript-4.9/bin/tsc"
@@ -92,15 +112,15 @@ node "$tsc49" --noEmit --strict --skipLibCheck --jsx react-jsx --target es2017 -
 node "$tsc6"  --noEmit --strict --skipLibCheck --jsx react-jsx --target es2017 --module esnext --moduleResolution bundler --lib es2017,dom "$app/consumer-react.tsx"
 
 echo "== Node import without DOM (SSR-safe)"
-(cd "$app" && node --input-type=module -e "import { define, defineBeam, defineOrb, IhuiBeam, IhuiOrb } from '@ihateui/core'; define('ihui-x', class {}); defineBeam(); defineOrb(); console.log('ok', typeof IhuiBeam, typeof IhuiOrb)")
-(cd "$app" && node --input-type=module -e "import { createElement } from 'react'; import { renderToString } from 'react-dom/server'; import { Beam, Orb } from '@ihateui/react'; console.log('ok', renderToString(createElement(Beam, { state: 'working' }, 'Hi')), renderToString(createElement(Orb, { state: 'solving', level: 0.5 })))")
-(cd "$app" && node --input-type=module -e "import { createSSRApp, h } from 'vue'; import { renderToString } from 'vue/server-renderer'; import { Beam, Orb } from '@ihateui/vue'; console.log('ok', await renderToString(createSSRApp({ render: () => [h(Beam, { state: 'working' }, () => 'Hi'), h(Orb, { state: 'solving', level: 0.5 })] })))")
+(cd "$app" && node --input-type=module -e "import { define, defineBeam, defineOrb, defineWave, IhuiBeam, IhuiOrb, IhuiWave } from '@ihateui/core'; define('ihui-x', class {}); defineBeam(); defineOrb(); defineWave(); console.log('ok', typeof IhuiBeam, typeof IhuiOrb, typeof IhuiWave)")
+(cd "$app" && node --input-type=module -e "import { createElement } from 'react'; import { renderToString } from 'react-dom/server'; import { Beam, Orb, Wave } from '@ihateui/react'; console.log('ok', renderToString(createElement(Beam, { state: 'working' }, 'Hi')), renderToString(createElement(Orb, { state: 'solving', level: 0.5 })), renderToString(createElement(Wave, { revealed: false, tone: 'success' }, 'Hi')))")
+(cd "$app" && node --input-type=module -e "import { createSSRApp, h } from 'vue'; import { renderToString } from 'vue/server-renderer'; import { Beam, Orb, Wave } from '@ihateui/vue'; console.log('ok', await renderToString(createSSRApp({ render: () => [h(Beam, { state: 'working' }, () => 'Hi'), h(Orb, { state: 'solving', level: 0.5 }), h(Wave, { revealed: false, tone: 'success' }, () => 'Hi')] })))")
 
 echo "== sizes (bytes: raw / gzip)"
 for f in "$app"/node_modules/@ihateui/core/dist/*.js; do
   printf '%s %s / %s\n' "$(basename "$f")" "$(wc -c < "$f" | tr -d ' ')" "$(gzip -c "$f" | wc -c | tr -d ' ')"
 done
-for pair in ihui:5120 ihui-orb:10240; do
+for pair in ihui:5120 ihui-orb:10240 ihui-wave:16384; do
   f="${pair%:*}.min.js"; max=${pair#*:}
   gz=$(gzip -c "$app/node_modules/@ihateui/core/dist/$f" | wc -c | tr -d ' ')
   [ "$gz" -le "$max" ] || { echo "FAIL: $f is $gz B gzip, budget $max B"; exit 1; }
@@ -115,10 +135,13 @@ only() { # package, what to import, the tag that must be in the bundle, the tag 
   ! grep -q "$4" "$app/only.out.js" || { echo "FAIL: $2 from $1 also ships $4"; exit 1; }
   echo "ok $1 $2"
 }
-only core defineBeam ihui-beam ihui-orb
-only core defineOrb ihui-orb ihui-beam
-only react Beam ihui-beam ihui-orb
-only react Orb ihui-orb ihui-beam
-only vue Beam ihui-beam ihui-orb
-only vue Orb ihui-orb ihui-beam
+for pkg in core react vue; do
+  case $pkg in core) b=defineBeam o=defineOrb w=defineWave ;; *) b=Beam o=Orb w=Wave ;; esac
+  only $pkg $b ihui-beam ihui-orb
+  only $pkg $b ihui-beam ihui-wave
+  only $pkg $o ihui-orb ihui-beam
+  only $pkg $o ihui-orb ihui-wave
+  only $pkg $w ihui-wave ihui-beam
+  only $pkg $w ihui-wave ihui-orb
+done
 echo "SMOKE PASS"

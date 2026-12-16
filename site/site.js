@@ -8,7 +8,7 @@ export const REPO = 'https://github.com/kratos619/ihateui';
 export const install = (fw) => `npm install @ihateui/${fw === 'HTML' ? 'core' : fw.toLowerCase()}@alpha`;
 
 // Add a component here and it appears in the side menu and footer of every page.
-export const COMPONENTS = [{ name: 'Beam', page: 'beam.html', icon: 'icon.svg' }, { name: 'Orb', page: 'orb.html', icon: 'icon-orb.svg' }];
+export const COMPONENTS = [{ name: 'Beam', page: 'beam.html', icon: 'icon.svg' }, { name: 'Orb', page: 'orb.html', icon: 'icon-orb.svg' }, { name: 'Wave', page: 'wave.html', icon: 'icon-wave.svg' }];
 
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];

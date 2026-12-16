@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave: carries one view into the next | I Hate UI</title>
+<meta name="description" content="Wave changes one view into the next with a wave of glass and coloured light that starts where you pressed. Four types, four tones and a button mode, with a free playground.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap doc">
+  <nav class="side" aria-label="Components and sections">
+    <h3>Components</h3>
+    <ul id="side"></ul>
+    <h3>On this page</h3>
+    <ul>
+      <li><a href="#examples">Examples</a></li>
+      <li><a href="#tones">Tones</a></li>
+      <li><a href="#buttons">Buttons</a></li>
+      <li><a href="#playground">Playground</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#options">Options</a></li>
+      <li><a href="#states">Connect your app</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+      <li><a href="#policy">Security policy</a></li>
+      <li><a href="#speed">Speed and support</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <div class="intro">
+      <div><h1>Wave</h1><p>Carries one view into the next. A wave of glass and coloured light leaves the button you pressed, bends what it crosses and leaves the new view in place.</p></div>
+    </div>
+    <div class="bar2">
+      <nav class="opts" id="views" aria-label="View"><a class="btn" href="#examples">Preview</a><a class="btn" href="#install">Guide</a></nav>
+      <div class="opts"><div class="opts" id="fw" role="group" aria-label="Framework"></div><button type="button" class="btn main" id="copy-prompt">Copy prompt</button></div>
+    </div>
+
+    <div class="view" id="preview">
+      <h2 id="examples" class="sr">Examples</h2>
+      <div class="tiles w-tiles" id="type-tiles"></div>
+
+      <h2 id="tones">Tones</h2>
+      <p>The wave says how it went. Each tone has its own colours and its own feel: success celebrates, info stays calm, warning and danger drop the sparks. The new view still says it in words and with an icon; the colour only backs it up.</p>
+      <div class="tiles w-tiles" id="tone-tiles"></div>
+
+      <h2 id="buttons">Buttons</h2>
+      <p>Wrap a single button and the button itself changes. The wave starts where you pressed, stays inside the button and is over in about a second. Press each one: it goes back by itself after a moment.</p>
+      <div class="tiles" id="button-tiles"></div>
+
+      <h2 id="playground">Playground</h2>
+      <p>Change anything. The code follows, and so does the page address, so you can share what you made.</p>
+      <div class="play">
+        <section class="stage w-stage" aria-label="Preview" id="stage"></section>
+        <div class="code" id="code"></div>
+        <div class="panel" id="panel">
+          <div role="group" aria-label="Wraps"><h3>Wraps</h3><div class="opts" data-key="wraps"></div><p class="dim w-note" id="wraps-note"></p></div>
+          <div role="group" aria-label="Type"><h3>Type</h3><div class="opts" data-key="type"></div><p class="dim w-note" id="type-note"></p></div>
+          <div role="group" aria-label="Tone"><h3>Tone</h3><div class="opts" data-key="tone"></div><p class="dim w-note" id="tone-note"></p></div>
+          <div role="group" aria-label="Colour"><h3>Colour</h3><div class="swatches" data-key="palette"></div><p class="dim w-note" id="palette-note"></p></div>
+          <div role="group" aria-label="Lean toward the press" id="lean-row"><h3>Lean toward the press</h3><div class="opts" data-key="lean"></div><p class="dim w-note">The wave starts a little nearer to where you pressed and tilts that way.</p></div>
+          <label class="slide">Speed<input type="range" id="pace" min="0.5" max="2" step="0.1"><output></output></label>
+          <button type="button" class="btn" id="reset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="guide">
+      <h2 id="install">Install</h2>
+      <div class="code" id="npm"></div>
+      <div class="prose"><p>Put the first view inside the wave, and the view it carries in next to it with <code>slot="revealed"</code>. Set <code>revealed</code> when your work is done.</p></div>
+      <div class="code" id="usage"></div>
+      <div class="prose"><p class="dim" id="note"></p></div>
+
+      <h2 id="options">Options</h2>
+      <div class="table" tabindex="0" role="region" aria-label="Attributes"><table>
+        <thead><tr><th>Attribute</th><th>Values</th><th>Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>revealed</code></td><td>Present or absent. Changing it runs the wave there or back.</td><td>absent</td></tr>
+          <tr><td><code>type</code></td><td>vertical, horizontal, center, diagonal</td><td>vertical</td></tr>
+          <tr><td><code>tone</code></td><td>success, info, warning, danger. Sets the colours and the feel.</td><td>none</td></tr>
+          <tr><td><code>palette</code></td><td>spectrum, aurora, ember, iris, mono. Replaces the tone's colours.</td><td>the tone's, otherwise spectrum</td></tr>
+          <tr><td><code>speed</code></td><td>0.3 to 3</td><td>1</td></tr>
+          <tr><td><code>lean</code></td><td>0 to 1: how far the start moves and tilts toward the press</td><td>0.6</td></tr>
+          <tr><td><code>source</code></td><td>A CSS selector for the element inside to start from</td><td>none</td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose"><p>Each one is also a property. <code>play()</code> runs to the revealed view, <code>reset()</code> goes straight back with no wave, and the <code>ihui-wave-end</code> event tells you where a run ended.</p></div>
+
+      <h2 id="states">Connect your app</h2>
+      <p>Set the tone for how it went, then reveal the new view. Put the outcome in a status message outside the wave too, so screen readers hear it.</p>
+      <div class="code" id="state-code"></div>
+
+      <h2 id="accessibility">Accessibility</h2>
+      <div class="prose"><ul>
+        <li>Put the outcome in text in an element with <code>role="status"</code> outside the wave. The wave does not announce anything.</li>
+        <li>Say the outcome in words in the new view. The colour backs it up and is never the only sign.</li>
+        <li>The view that is not showing is <code>inert</code>. If focus was in the old view, it moves into the new one.</li>
+        <li>With reduced motion turned on, the views crossfade in a third of a second.</li>
+      </ul></div>
+
+      <h2 id="policy">Security policy</h2>
+      <p>The wave paints each view as a picture from a <code>data:</code> URL and reads the views' fonts and images again. Under a strict Content Security Policy, allow both. Add the hosts your fonts and images come from. Without these lines the views crossfade instead.</p>
+      <div class="code" id="csp"></div>
+
+      <h2 id="speed">Speed and support</h2>
+      <p>Chrome on an Apple M1 Pro with a 120 Hz display, over 72 runs of every type, colour and the button. Other machines will differ.</p>
+      <div class="table" tabindex="0" role="region" aria-label="Speed"><table>
+        <thead><tr><th>Measure</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Frame interval, median</td><td>8.4 ms: every frame on time</td></tr>
+          <tr><td>Late frames</td><td>6 of 18,918</td></tr>
+          <tr><td>The wave's own work per frame</td><td>0.4 ms</td></tr>
+          <tr><td>Pictures of both views</td><td>about 8 ms, before the run</td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose"><ul>
+        <li>The wave needs WebGL 2. Without it, the views crossfade.</li>
+        <li>Up to 8 waves on a page draw at once. Any more take turns, and you will not see it.</li>
+        <li>Tested with Chromium 160, Firefox 162 and WebKit 27.2, the engine behind Safari.</li>
+      </ul><p><a id="full" href="">Read the full guide on GitHub</a></p></div>
+    </div>
+  </main>
+</div>
+<script type="module">
+  import { defineWave } from './ihui-wave.min.js';
+  import { $, $$, REPO, cap, copy, frameworks, indent, install, showCode, views } from './site.js';
+  defineWave();
+
+  const TYPES = ['vertical', 'horizontal', 'center', 'diagonal'];
+  const TONES = ['success', 'info', 'warning', 'danger'];
+  const PALETTES = {
+    spectrum: ['ff5c8a', '9b6bff', '3ec6ff', '3fdcae', 'ffb057'], aurora: ['2ee6c5', '3e8bff', '9d6bff', '35d0ff', '5ef0a0'],
+    ember: ['ff4d3d', 'ff8a2a', 'ffc94a', 'ff5f7e', 'ff7a45'], iris: ['9a83f7', '4f9dff', 'c9a6f5', '8b6cf7', '86a4ff'], mono: ['ffffff', 'b9bdc8', 'eceef3', '8e93a0', 'd6d9e1'],
+  };
+
+  /* ---------- The example views the wave carries ---------- */
+  const svg = (attrs, d) => `<svg viewBox="0 0 24 24" ${attrs} aria-hidden="true">${d}</svg>`;
+  const line = (w, d) => svg(`fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`, d);
+  const CHECK = line(2.6, '<path d="m5 12.5 4.5 4.5L19 7.5"/>');
+  const SPARK = svg('fill="currentColor"', '<path d="M12 2.5c.5 4.8 2.7 7 7.5 7.5-4.8.5-7 2.7-7.5 7.5-.5-4.8-2.7-7-7.5-7.5 4.8-.5 7-2.7 7.5-7.5Z"/><path d="M19 15c.2 1.9 1.1 2.8 3 3-1.9.2-2.8 1.1-3 3-.2-1.9-1.1-2.8-3-3 1.9-.2 2.8-1.1 3-3Z"/>');
+  const CAL = line(1.8, '<rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1" fill="currentColor"/><circle cx="12" cy="14.5" r="1" fill="currentColor"/><circle cx="15.5" cy="14.5" r="1" fill="currentColor"/>');
+  const INFO = line(2.4, '<path d="M12 11v6"/><circle cx="12" cy="7.3" r="1.3" fill="currentColor" stroke="none"/>');
+  const WARN = line(2.4, '<path d="M12 6.5v7"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor" stroke="none"/>');
+  const CROSS = line(2.4, '<path d="m7.5 7.5 9 9m0-9-9 9"/>');
+  const CARD = line(1.8, '<rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/>');
+  const UP = line(1.9, '<path d="M12 16V5m-4.5 4.5L12 5l4.5 4.5M5 19h14"/>');
+  const SYNC = line(1.9, '<path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1M17.5 3.5v3.4h-3.4M6.5 20.5v-3.4h3.4"/>');
+  const LINK = line(2, '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>');
+
+  // One example per type. source: where its wave starts. note: what to press, for the playground.
+  const VIEWS = {
+    vertical: {
+      name: 'Agent plan', note: 'Press Run plan: the wave rises from the button and leaves the finished plan behind it.', source: '.w-go',
+      first: `<div class="w-card"><div class="w-hd"><span class="w-ic">${SPARK}</span><div><b>Move billing to v2</b><small>4 steps, about 2 minutes</small></div></div>
+        <ol class="w-stp"><li><i></i><span>Copy 1,204 customers</span></li><li><i></i><span>Point webhooks at v2</span></li><li><i></i><span>Run 3 test payments</span></li><li><i></i><span>Switch off v1</span></li></ol>
+        <button type="button" class="w-go">Run plan</button></div>`,
+      second: `<div class="w-card" slot="revealed"><div class="w-hd"><span class="w-ic w-ok">${CHECK}</span><div><b>Billing is on v2</b><small>Done in 1 min 48 s</small></div></div>
+        <ol class="w-stp on"><li><i>${CHECK}</i><span>Copied 1,204 customers</span><em>34 s</em></li><li><i>${CHECK}</i><span>Webhooks point at v2</span><em>9 s</em></li><li><i>${CHECK}</i><span>3 test payments passed</span><em>51 s</em></li><li><i>${CHECK}</i><span>v1 is off</span><em>14 s</em></li></ol>
+        <button type="button" class="w-go alt">Back to the plan</button></div>`,
+    },
+    horizontal: {
+      name: 'Upload message', note: 'The upload finishes by itself: the wave crosses the message from its edge.', source: '', wide: true,
+      first: `<div class="w-card w-toast"><span class="w-tk w-spin"></span><div><b>Uploading 3 files</b><small>contract.pdf and 2 more</small></div><span></span><div class="w-prog"><i></i></div></div>`,
+      second: `<div class="w-card w-toast" slot="revealed"><span class="w-tk w-ok">${CHECK}</span><div><b>3 files uploaded</b><small>Ready to share</small></div><button type="button" class="w-go sm alt">Share</button><div class="w-prog"><i class="full"></i></div></div>`,
+    },
+    center: {
+      name: 'Connect', note: 'Press Connect: a ring grows out of the calendar and turns it into a tick.', source: '.w-mark',
+      first: `<div class="w-card w-hook"><span class="w-mark">${CAL}</span><b>Connect your calendar</b><p>The assistant sees when you are free. It never books anything without asking.</p><button type="button" class="w-go">Connect</button></div>`,
+      second: `<div class="w-card w-hook" slot="revealed"><span class="w-mark w-ok">${CHECK}</span><b>Calendar connected</b><p>3 calendars and 41 events this week. Disconnect at any time.</p><button type="button" class="w-go alt">Done</button></div>`,
+    },
+    diagonal: {
+      name: 'Rewrite', note: 'Press Rewrite: a sheet of light brings the new text in from the top left corner.', source: '',
+      first: `<div class="w-card w-rw"><div class="w-row"><b>Reply to Priya</b><span class="w-tag">Draft</span></div><p>hey sorry for the late reply. <span class="bad">numbers looks fine</span> i think but can we check march again before it goes to finance?? thx</p><button type="button" class="w-go">Rewrite</button></div>`,
+      second: `<div class="w-card w-rw" slot="revealed"><div class="w-row"><b>Reply to Priya</b><span class="w-tag on">Rewritten</span></div><p>Hi Priya, sorry for the slow reply. <span class="new">The numbers look right to me.</span> Could we check March once more before it goes to finance? Thanks.</p><button type="button" class="w-go alt">Undo</button></div>`,
+    },
+  };
+  const hd = (icon, cls, b, s) => `<div class="w-hd"><span class="w-ic ${cls}">${icon}</span><div><b>${b}</b><small>${s}</small></div></div>`;
+  // One outcome per tone, all rising from the button, so only the tone changes.
+  const TONE_VIEWS = {
+    success: { name: 'Payment sent',
+      first: `<div class="w-card">${hd(CARD, '', 'Pay invoice 1042', 'Northwind Studio, due today')}<div class="w-amt"><b>$240.00</b><span>Visa ending 4821</span></div><button type="button" class="w-go">Pay $240</button></div>`,
+      second: `<div class="w-card" slot="revealed">${hd(CHECK, 't-ok', 'Paid', 'The receipt is on its way to Northwind')}<div class="w-amt"><b>$240.00</b><span>Visa ending 4821</span></div><button type="button" class="w-go alt">Done</button></div>` },
+    info: { name: 'Update ready',
+      first: `<div class="w-card">${hd(SYNC, '', 'Check for updates', 'Last checked 3 days ago')}<div class="w-amt"><b>2.3.1</b><span>Installed</span></div><button type="button" class="w-go">Check now</button></div>`,
+      second: `<div class="w-card" slot="revealed">${hd(INFO, 't-info', 'Version 2.4 is ready', 'Restart when it suits you')}<div class="w-amt"><b>2.4.0</b><span>14 fixes, faster start</span></div><button type="button" class="w-go alt">Later</button></div>` },
+    warning: { name: 'Storage almost full',
+      first: `<div class="w-card">${hd(UP, '', 'Upload 12 photos', 'Lisbon trip, 84 MB')}<div class="w-amt"><b>12</b><span>photos chosen</span></div><button type="button" class="w-go">Upload</button></div>`,
+      second: `<div class="w-card" slot="revealed">${hd(WARN, 't-warn', 'Storage almost full', '11 of 12 photos uploaded')}<div class="w-use"><div class="w-prog"><i></i></div>14.7 of 15 GB used</div><button type="button" class="w-go alt">Manage storage</button></div>` },
+    danger: { name: 'Card declined',
+      first: `<div class="w-card">${hd(CARD, '', 'Pay Northwind $240', 'Visa ending 4821')}<div class="w-amt"><b>$240.00</b><span>One payment</span></div><button type="button" class="w-go">Pay $240</button></div>`,
+      second: `<div class="w-card" slot="revealed">${hd(CROSS, 't-bad', 'Card declined', 'Your bank said no. Nothing was charged.')}<div class="w-amt"><b>$240.00</b><span>Not paid</span></div><button type="button" class="w-go alt">Try another card</button></div>` },
+  };
+  // A button before and after: [class, icon, label]. The key is the tone.
+  const BUTTONS = {
+    '': { type: 'vertical', name: 'Save, then saved', a: ['', '', 'Save changes'], b: ['alt', CHECK, 'Saved'] },
+    success: { type: 'center', name: 'Save, then saved', a: ['', '', 'Save changes'], b: ['t-ok', CHECK, 'Saved'] },
+    info: { type: 'horizontal', name: 'Copy, then copied', a: ['alt', LINK, 'Copy link'], b: ['t-info', CHECK, 'Link copied'] },
+    warning: { type: 'vertical', name: 'Publish, with a catch', a: ['', '', 'Publish'], b: ['t-warn', WARN, '2 fields need a look'] },
+    danger: { type: 'center', name: 'Delete, then confirm', a: ['alt', '', 'Delete project'], b: ['t-bad', CROSS, 'Press again to delete'] },
+  };
+  const pill = ([cls, icon, label], slot) => `<button type="button" class="w-pill ${cls}"${slot ? ' slot="revealed"' : ''}>${icon}${label}</button>`;
+  const attr = (a) => Object.entries(a).filter(([, v]) => v !== '' && v != null).map(([k, v]) => ` ${k}="${v}"`).join('');
+  const viewWave = (type, a = {}, v = VIEWS[type]) => `<ihui-wave class="w-view${v.wide ? ' w-wide' : ''}" type="${type}"${attr({ source: v.source, ...a })}>${v.first}${v.second}</ihui-wave>`;
+  const buttonWave = (tone, a = {}) => `<ihui-wave class="w-btn"${attr(a)}>${pill(BUTTONS[tone].a)}${pill(BUTTONS[tone].b, true)}</ihui-wave>`;
+
+  /** Its buttons run the wave there and back. A button wave goes back by itself; the upload finishes by itself. */
+  function wire(wave, play) {
+    const button = wave.matches('.w-btn'), upload = wave.matches('.w-wide');
+    let timer = 0;
+    const later = (to, ms) => { clearTimeout(timer); timer = setTimeout(() => { if (wave.isConnected) wave.revealed = to; }, ms); };
+    const flip = () => { clearTimeout(timer); wave.revealed = !wave.revealed; };
+    wave.addEventListener('click', (e) => { if (e.target.closest(button ? 'button' : '.w-go')) flip(); });
+    if (play) play.addEventListener('click', flip);
+    wave.addEventListener('ihui-wave-end', (e) => {
+      if (play) play.textContent = e.detail.revealed ? 'Back' : 'Play';
+      if (button && e.detail.revealed) later(false, 2400);
+      if (upload && !e.detail.revealed) later(true, 1300);
+    });
+    if (upload) later(true, 1300);
+  }
+  const tile = (show, name, note, size = 'w6') => {
+    const t = document.createElement('section');
+    t.className = `tile ${size}`;
+    t.innerHTML = `<div class="show">${show}</div><div class="cap"><p><b>${name}</b>${note}</p></div>`;
+    return t;
+  };
+  const withPlay = (t) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'Play'; $('.cap', t).append(b); wire($('ihui-wave', t), b); return t; };
+  const TYPE_PALETTE = { vertical: '', horizontal: 'iris', center: 'aurora', diagonal: 'mono' };
+  $('#type-tiles').append(...TYPES.map((type) => withPlay(tile(viewWave(type, { palette: TYPE_PALETTE[type] }), cap(type), VIEWS[type].name))));
+  $('#tone-tiles').append(...TONES.map((tone) => withPlay(tile(viewWave('vertical', { tone }, { ...TONE_VIEWS[tone], source: '.w-go' }), cap(tone), TONE_VIEWS[tone].name))));
+  $('#button-tiles').append(...TONES.map((tone) => {
+    const t = tile(buttonWave(tone, { type: BUTTONS[tone].type, tone }), cap(tone), BUTTONS[tone].name);
+    $('.cap', t).insertAdjacentHTML('beforeend', `<code>type="${BUTTONS[tone].type}"</code>`);
+    wire($('ihui-wave', t));
+    return t;
+  }));
+
+  /* ---------- Code for each framework ---------- */
+  const PASCAL = (fw) => fw === 'React' || fw === 'Vue';
+  /** The tag with its children: a button pair from BUTTONS, or two cards. */
+  const tag = (fw, a, btn) => {
+    const name = PASCAL(fw) ? 'Wave' : 'ihui-wave', cls = fw === 'React' ? 'className' : 'class';
+    const one = (k, v) => (typeof v !== 'number' ? ` ${k}="${v}"` : fw === 'React' ? ` ${k}={${v}}` : fw === 'Vue' ? ` :${k}="${v}"` : ` ${k}="${v}"`);
+    const bind = { React: ' revealed={done}', Vue: ' :revealed="done"', Angular: ' [revealed]="done()"' }[fw] ?? '';
+    const kids = btn
+      ? [`<button type="button">${btn.a[2]}</button>`, `<button type="button" slot="revealed">${btn.b[2]}</button>`]
+      : [`<div ${cls}="card">The first view</div>`, `<div ${cls}="card" slot="revealed">The view it carries in</div>`];
+    return `<${name}${Object.entries(a).map(([k, v]) => one(k, v)).join('')}${bind}>\n${kids.map((k) => '  ' + k).join('\n')}\n</${name}>`;
+  };
+  const usage = (fw, code) => ({
+    React: `import { useState } from 'react';\nimport { Wave } from '@ihateui/react';\n\nexport function Example() {\n  const [done, setDone] = useState(false); // true when your work is done\n  return (\n${indent(code, 4)}\n  );\n}`,
+    Vue: `<script setup>\nimport { ref } from 'vue';\nimport { Wave } from '@ihateui/vue';\n\nconst done = ref(false); // true when your work is done\n<\/script>\n\n<template>\n${indent(code, 2)}\n</template>`,
+    Angular: `import { Component, signal } from '@angular/core';\nimport { Wave } from '@ihateui/angular';\n\n@Component({\n  selector: 'app-example',\n  standalone: true,\n  imports: [Wave],\n  template: \`\n${indent(code, 4)}\n  \`,\n})\nexport class Example {\n  done = signal(false); // true when your work is done\n}`,
+  })[fw] ?? `${code}\n\n<script type="module">\n  import { defineWave } from '@ihateui/core';\n  defineWave();\n\n  // When your work is done:\n  document.querySelector('ihui-wave').revealed = true;\n<\/script>`;
+  const STATES = {
+    React: `import { useState } from 'react';
+import { Wave } from '@ihateui/react';
+
+export function Pay({ pay }) {
+  const [tone, setTone] = useState('success'); // TypeScript: useState<WaveTone>('success')
+  const [result, setResult] = useState('');
+  const [done, setDone] = useState(false);
+
+  async function submit() {
+    try {
+      await pay();
+      setTone('success');
+      setResult('Paid. The receipt is on its way.');
+    } catch {
+      setTone('danger');
+      setResult('Your bank said no. Nothing was charged.');
+    }
+    setDone(true);
+  }
+
+  return (
+    <>
+      <Wave tone={tone} revealed={done} source=".pay">
+        <div className="card">
+          <button type="button" className="pay" onClick={submit}>Pay $240</button>
+        </div>
+        <div className="card" slot="revealed">
+          <p>{result}</p>
+          <button type="button" onClick={() => setDone(false)}>Back</button>
+        </div>
+      </Wave>
+      <p role="status" className="visually-hidden">{result}</p>
+    </>
+  );
+}`,
+    Vue: `<script setup>
+import { ref } from 'vue';
+import { Wave } from '@ihateui/vue';
+
+const props = defineProps(['pay']);
+const tone = ref('success');
+const result = ref('');
+const done = ref(false);
+
+async function submit() {
+  try {
+    await props.pay();
+    tone.value = 'success';
+    result.value = 'Paid. The receipt is on its way.';
+  } catch {
+    tone.value = 'danger';
+    result.value = 'Your bank said no. Nothing was charged.';
+  }
+  done.value = true;
+}
+<\/script>
+
+<template>
+  <Wave :tone="tone" :revealed="done" source=".pay">
+    <div class="card">
+      <button type="button" class="pay" @click="submit">Pay $240</button>
+    </div>
+    <div class="card" slot="revealed">
+      <p>{{ result }}</p>
+      <button type="button" @click="done = false">Back</button>
+    </div>
+  </Wave>
+  <p role="status" class="visually-hidden">{{ result }}</p>
+</template>`,
+    Angular: `import { Component, signal } from '@angular/core';
+import { Wave, type WaveTone } from '@ihateui/angular';
+
+@Component({
+  selector: 'app-pay',
+  standalone: true,
+  imports: [Wave],
+  template: \`
+    <ihui-wave [tone]="tone()" [revealed]="done()" source=".pay">
+      <div class="card">
+        <button type="button" class="pay" (click)="submit()">Pay $240</button>
+      </div>
+      <div class="card" slot="revealed">
+        <p>{{ result() }}</p>
+        <button type="button" (click)="done.set(false)">Back</button>
+      </div>
+    </ihui-wave>
+    <p role="status" class="visually-hidden">{{ result() }}</p>
+  \`,
+})
+export class Pay {
+  tone = signal<WaveTone>('success');
+  result = signal('');
+  done = signal(false);
+
+  async submit() {
+    try {
+      await this.pay();
+      this.tone.set('success');
+      this.result.set('Paid. The receipt is on its way.');
+    } catch {
+      this.tone.set('danger');
+      this.result.set('Your bank said no. Nothing was charged.');
+    }
+    this.done.set(true);
+  }
+
+  async pay() {
+    // Your own request goes here
+  }
+}`,
+    HTML: `const wave = document.querySelector('ihui-wave');
+const status = document.getElementById('pay-status'); // <p role="status">, outside the wave
+
+try {
+  await pay();
+  wave.tone = 'success';
+  status.textContent = 'Paid. The receipt is on its way.';
+} catch {
+  wave.tone = 'danger';
+  status.textContent = 'Your bank said no. Nothing was charged.';
+}
+wave.revealed = true;`,
+  };
+  const NOTES = {
+    HTML: 'This import needs a bundler such as Vite. Without one, copy dist/ihui-wave.min.js from the package and import that file instead.',
+    React: 'Works with React 16.14 to 19 and the Next.js App Router. Types are included. Every option is a prop, onEnd gets the end event, and ref gives you the element.',
+    Vue: 'Works with Vue 3.2.47 to 3.5. Types are included, and there is no compiler setting to change. Every option is a prop, and @end gets the end event.',
+    Angular: 'Works with Angular 16.2 to 22. Add Wave to imports, with no schema needed. Every option is a typed input, and (end) gets the end event.',
+  };
+  const prompt = (fw, code) => `Add the Wave from I Hate UI to my ${fw} app. It changes one view into the next with a wave of light that starts where the user pressed.
+
+Install:
+${install(fw)}
+
+Usage:
+${usage(fw, code)}
+
+${NOTES[fw]}
+
+Options (${{ HTML: 'attributes', Angular: 'inputs' }[fw] ?? 'props'} on <${PASCAL(fw) ? 'Wave' : 'ihui-wave'}>):
+- revealed: ${fw === 'HTML' ? 'present or absent' : 'true or false'}; changing it runs the wave there or back
+- type: ${TYPES.join(' | ')}
+- tone: ${TONES.join(' | ')}
+- palette: ${Object.keys(PALETTES).join(' | ')} (replaces the tone's colours)
+- speed: 0.3 to 3 (default 1)
+- lean: 0 to 1, how far the start leans toward the press (default 0.6)
+- source: a CSS selector for the element inside to start from
+Event: ihui-wave-end with detail.revealed, after every run${{ React: ' (onEnd)', Vue: ' (@end)', Angular: ' ((end))' }[fw] ?? ''}
+
+Rules:
+- The first child is the first view. The child with slot="revealed" is the view the wave carries in.
+- Set revealed when the work is really done, and set tone for how it went.
+- If the work takes more than a moment, set source to the button that started it.
+- The wave does not announce anything. Say the outcome in words in the new view, and also in an element with role="status" outside the wave. Colour is never the only sign.
+- Under a strict Content Security Policy, allow img-src data: and connect-src for the hosts of the fonts and images, or the views crossfade instead.
+
+Full guide: ${REPO}/blob/main/docs/wave.md`;
+
+  /* ---------- Playground ---------- */
+  const FIRST = { wraps: 'card', type: 'vertical', tone: '', palette: '', lean: 'on', speed: 1 };
+  const VALUES = { wraps: ['card', 'button'], type: TYPES, tone: ['', ...TONES], palette: Object.keys(PALETTES), lean: ['on', 'off'] };
+  const WRAPS = { card: 'A card: the wave carries the whole view.', button: 'One button inside: the button itself changes, in about a second.' };
+  const BUTTON_NOTES = { vertical: 'Press the button: a dome rises from where you pressed.', horizontal: 'Press the button: a sweep crosses it from where you pressed.', center: 'Press the button: a ring grows from where you pressed.', diagonal: 'Press the button: a sheet comes in from the corner nearest the press.' };
+  const TONE_NOTES = { '': 'No tone: the colours you pick below.', success: 'Greens with sparks: it worked.', info: 'Calm blues, fewer sparks: worth knowing.', warning: 'Amber, no sparks, a little quicker: it worked, with a catch.', danger: 'Reds, no sparks, quicker: it did not work.' };
+  const PALETTE_NOTES = { spectrum: 'The colours of Beam.', aurora: 'Cool greens and blues.', ember: 'Warm reds and gold.', iris: 'The violet of Orb.', mono: 'Silver, for quiet places.' };
+  const set = { ...FIRST }, params = new URLSearchParams(location.search), stage = $('#stage');
+  for (const k in VALUES) if (params.has(k) && VALUES[k].includes(params.get(k))) set[k] = params.get(k);
+  if (params.get('speed') >= 0.5 && params.get('speed') <= 2) set.speed = Number(params.get('speed'));
+  for (const box of $$('#panel [data-key]')) {
+    const key = box.dataset.key;
+    box.innerHTML = VALUES[key].map((v) => key === 'palette'
+      ? `<button type="button" data-value="${v}" style="background:conic-gradient(${PALETTES[v].map((h) => '#' + h).join(',')},#${PALETTES[v][0]})" aria-label="${cap(v)}" title="${cap(v)}"></button>`
+      : `<button type="button" data-value="${v}">${v ? cap(v) : 'None'}</button>`).join('');
+  }
+  /** The attributes the playground's wave has beyond its content and type, as the code shows them. */
+  const options = () => {
+    const a = {}, button = set.wraps === 'button';
+    if (set.type !== 'vertical') a.type = set.type;
+    if (set.tone) a.tone = set.tone;
+    if (set.palette) a.palette = set.palette;
+    if (set.lean === 'off' && !button) a.lean = 0;
+    if (set.speed !== 1) a.speed = set.speed;
+    return a;
+  };
+  let fw = frameworks($('#fw'), (v) => { fw = v; codes(); }), snippet = '', mounted = '', wave = null;
+  const codes = () => {
+    snippet = tag(fw, options(), set.wraps === 'button' ? BUTTONS[set.tone] : null);
+    showCode($('#code'), snippet);
+    showCode($('#npm'), install(fw));
+    showCode($('#usage'), usage(fw, tag(fw, { tone: 'success' })));
+    showCode($('#state-code'), STATES[fw]);
+    $('#note').textContent = NOTES[fw];
+  };
+  const render = () => {
+    const button = set.wraps === 'button', content = button ? `button ${set.tone}` : `card ${set.type}`;
+    // A new wave only when what it carries changes; everything else is set on the one there.
+    if (content !== mounted) {
+      mounted = content;
+      stage.innerHTML = (button ? buttonWave(set.tone) : viewWave(set.type)) + '<div class="tools"><button type="button" class="btn" id="play">Play</button></div>';
+      wave = $('ihui-wave', stage);
+      wire(wave, $('#play', stage));
+    }
+    const a = { type: set.type, tone: set.tone, palette: set.palette, lean: !button && set.lean === 'off' ? 0 : '', speed: set.speed === 1 ? '' : set.speed };
+    for (const [k, v] of Object.entries(a)) v === '' ? wave.removeAttribute(k) : wave.setAttribute(k, v);
+    const shown = { ...set, palette: set.palette || (set.tone ? '' : 'spectrum') };
+    $$('#panel [data-key] button').forEach((b) => b.setAttribute('aria-pressed', String(shown[b.parentElement.dataset.key] === b.dataset.value)));
+    $('#lean-row').hidden = button;
+    $('#wraps-note').textContent = WRAPS[set.wraps];
+    $('#type-note').textContent = button ? BUTTON_NOTES[set.type] : VIEWS[set.type].note;
+    $('#tone-note').textContent = TONE_NOTES[set.tone];
+    $('#palette-note').textContent = set.palette || !set.tone ? PALETTE_NOTES[shown.palette] : 'The tone’s own colours. Pick one to replace them.';
+    $('#pace').value = set.speed; $('#pace').nextElementSibling.value = `${set.speed}×`;
+    const q = new URLSearchParams(Object.entries(set).filter(([k, v]) => v !== FIRST[k])).toString();
+    try { history.replaceState(null, '', (q ? `?${q}` : location.pathname) + location.hash); } catch { /* Safari limits how often this may run; the next change catches up */ }
+    codes();
+  };
+  $('#panel').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-key] button');
+    if (!b) return;
+    const key = b.parentElement.dataset.key;
+    set[key] = b.dataset.value;
+    if (key === 'tone') set.palette = ''; // a tone brings its own colours
+    render();
+  });
+  $('#pace').addEventListener('input', (e) => { set.speed = Number(e.target.value); render(); });
+  $('#reset').addEventListener('click', () => { Object.assign(set, FIRST); render(); });
+
+  $('#copy-prompt').addEventListener('click', (e) => copy(e.target, prompt(fw, snippet)));
+  showCode($('#csp'), `img-src 'self' data:;\nconnect-src 'self';`);
+  $('#full').href = `${REPO}/blob/main/docs/wave.md`;
+  render(); views();
+</script>
+</body>
+</html>

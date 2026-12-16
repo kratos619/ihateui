@@ -1,0 +1,13 @@
+body { margin: 0; padding: 24px; background: #0d0d11; color: #f4f4f6; font: 15px/1.5 system-ui, sans-serif; }
+body.light { background: #fff; color: #17171c; }
+main { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+ihui-wave.card-wave { width: 380px; border-radius: 16px; }
+.card { box-sizing: border-box; padding: 24px; border-radius: 16px; background: #1b1b22; border: 1px solid #2a2a33; }
+.light .card { background: #f6f6f8; border-color: #e2e2e8; }
+.card h2 { margin: 0 0 6px; font-size: 19px; }
+.card p { margin: 0 0 18px; color: #b8b8c4; }
+.light .card p { color: #55555f; }
+.btn { font: inherit; font-weight: 600; padding: 12px 22px; border-radius: 999px; border: 0; background: #f4f4f6; color: #0d0d11; cursor: pointer; }
+.light .btn { background: #17171c; color: #fff; }
+.btn.done { background: #17803f; color: #fff; }
+.hidden { display: none; }

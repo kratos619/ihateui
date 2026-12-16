@@ -1,6 +1,6 @@
 # @ihateui/react
 
-React components for AI apps: `<Beam>`, an animated border light for prompt boxes, cards and buttons, and `<Orb>`, a small sign of what your AI is doing. Works with React 16.14 to 19 and the Next.js App Router. Types are included.
+React components for AI apps: `<Beam>`, an animated border light for prompt boxes, cards and buttons, `<Orb>`, a small sign of what your AI is doing, and `<Wave>`, which carries one view into the next. Works with React 16.14 to 19 and the Next.js App Router. Types are included.
 
 **Alpha:** names and defaults may still change between versions, so pin the exact one you use.
 
@@ -72,6 +72,38 @@ export function Status({ busy }) {
 | `level` | Loudness of the voice, 0 to 1, for `listening` and `speaking` | `0` |
 
 For a live microphone, set `ref.current.level` instead of the prop: it skips a render for every change. The orb does not announce anything to screen readers, so keep the text next to it. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/orb.md), which covers the microphone and server rendering.
+
+## Wave
+
+Carries one view into the next with a wave of glass and coloured light, from where it was pressed.
+
+```jsx
+import { useState } from 'react';
+import { Wave } from '@ihateui/react';
+
+export function SaveButton({ save }) {
+  const [saved, setSaved] = useState(false);
+  return (
+    <Wave type="center" tone="success" revealed={saved}>
+      <button type="button" onClick={async () => { await save(); setSaved(true); }}>Save changes</button>
+      <button type="button" slot="revealed" onClick={() => setSaved(false)}>Saved</button>
+    </Wave>
+  );
+}
+```
+
+| Prop | Values | Default |
+|---|---|---|
+| `revealed` | `true` shows the child with `slot="revealed"`; changing it runs the wave | `false` |
+| `type` | `vertical`, `horizontal`, `center`, `diagonal` | `vertical` |
+| `tone` | `success`, `info`, `warning`, `danger` | none |
+| `palette` | `spectrum`, `aurora`, `ember`, `iris`, `mono` | the tone's colours, otherwise `spectrum` |
+| `speed` | 0.3 to 3 | `1` |
+| `lean` | 0 to 1: how far the start leans toward the press | `0.6` |
+| `source` | A CSS selector for the element inside to start from | none |
+| `onEnd` | After every run, with `event.detail.revealed` | none |
+
+The wave does not announce anything to screen readers, so put the outcome in a `role="status"` element outside it as well. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/wave.md), which covers the Content Security Policy and server rendering.
 
 ## Licence
 

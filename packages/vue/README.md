@@ -1,6 +1,6 @@
 # @ihateui/vue
 
-Vue components for AI apps: `<Beam>`, an animated border light for prompt boxes, cards and buttons, and `<Orb>`, a small sign of what your AI is doing. Works with Vue 3.2.47 to 3.5. Types are included.
+Vue components for AI apps: `<Beam>`, an animated border light for prompt boxes, cards and buttons, `<Orb>`, a small sign of what your AI is doing, and `<Wave>`, which carries one view into the next. Works with Vue 3.2.47 to 3.5. Types are included.
 
 **Alpha:** names and defaults may still change between versions, so pin the exact one you use.
 
@@ -74,6 +74,45 @@ defineProps({ busy: Boolean });
 | `level` | Loudness of the voice, 0 to 1, for `listening` and `speaking` | `0` |
 
 The orb does not announce anything to screen readers, so keep the text next to it. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/orb.md), which covers the microphone and server rendering.
+
+## Wave
+
+Carries one view into the next with a wave of glass and coloured light, from where it was pressed.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { Wave } from '@ihateui/vue';
+
+const props = defineProps(['save']);
+const saved = ref(false);
+
+async function onSave() {
+  await props.save();
+  saved.value = true;
+}
+</script>
+
+<template>
+  <Wave type="center" tone="success" :revealed="saved">
+    <button type="button" @click="onSave">Save changes</button>
+    <button type="button" slot="revealed" @click="saved = false">Saved</button>
+  </Wave>
+</template>
+```
+
+| Prop | Values | Default |
+|---|---|---|
+| `revealed` | `true` shows the child with `slot="revealed"`; changing it runs the wave | `false` |
+| `type` | `vertical`, `horizontal`, `center`, `diagonal` | `vertical` |
+| `tone` | `success`, `info`, `warning`, `danger` | none |
+| `palette` | `spectrum`, `aurora`, `ember`, `iris`, `mono` | the tone's colours, otherwise `spectrum` |
+| `speed` | 0.3 to 3 | `1` |
+| `lean` | 0 to 1: how far the start leans toward the press | `0.6` |
+| `source` | A CSS selector for the element inside to start from | none |
+| `@end` | After every run, with `event.detail.revealed` | none |
+
+The wave does not announce anything to screen readers, so put the outcome in a `role="status"` element outside it as well. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/wave.md), which covers the Content Security Policy and server rendering.
 
 ## Licence
 

@@ -4,7 +4,9 @@ import type { BeamPalette, BeamState, BeamVariant } from '@ihateui/core';
 
 export type { BeamPalette, BeamState, BeamVariant, IhuiBeam } from '@ihateui/core';
 export type { IhuiOrb, OrbPalette, OrbState, OrbVariant } from '@ihateui/core';
+export type { IhuiWave, WavePalette, WaveTone, WaveType } from '@ihateui/core';
 export { Orb } from './orb.js';
+export { Wave } from './wave.js';
 
 /** Typed `<ihui-beam>` for Angular templates: add `Beam` to `imports`. No schema and no registration needed. */
 @Component({

@@ -1,7 +1,7 @@
 {
   "name": "@ihateui/react",
   "version": "0.1.0-alpha.1",
-  "description": "React components for AI apps: Beam, an animated border light; Orb, a small sign of what your AI is doing; and Wave, which carries one view into the next.",
+  "description": "React components for AI apps: Beam, an animated border light; Orb, a small sign of what your AI is doing; Wave, which carries one view into the next; and Goo, liquid menus, cards and tabs.",
   "license": "MIT",
   "repository": {
     "type": "git",

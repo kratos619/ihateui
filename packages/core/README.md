@@ -5,8 +5,9 @@ Native custom elements for AI apps, with no dependencies. They work in plain HTM
 - **Beam**, `<ihui-beam>`: an animated border light for prompt boxes, cards and buttons. About 4.5 KB gzipped.
 - **Orb**, `<ihui-orb>`: a small orb of fine dots that shows what your AI is doing. About 10 KB gzipped.
 - **Wave**, `<ihui-wave>`: carries one view into the next with a wave of glass and coloured light, from where it was pressed. About 15 KB gzipped.
+- **Goo**, `<ihui-goo>`: liquid motion for a menu button, a status card or tabs, whose marker swallows unread badges. Under 10 KB gzipped.
 
-With a bundler you only ship the ones you use. Without one, each has its own file: `dist/ihui.min.js` is Beam, `dist/ihui-orb.min.js` is Orb and `dist/ihui-wave.min.js` is Wave.
+With a bundler you only ship the ones you use. Without one, each has its own file: `dist/ihui.min.js` is Beam, `dist/ihui-orb.min.js` is Orb, `dist/ihui-wave.min.js` is Wave and `dist/ihui-goo.min.js` is Goo.
 
 **Alpha:** names and defaults may still change between versions, so pin the exact one you use.
 
@@ -84,6 +85,30 @@ Set `revealed` when your work is done (`wave.revealed = true`). The wave carries
 - **Five palettes:** `spectrum`, `aurora`, `ember`, `iris`, `mono`
 
 The wave does not announce anything to screen readers, so put the outcome in a `role="status"` element outside it as well. Under a strict Content Security Policy it needs `img-src data:`, or the views crossfade instead. The [full guide](https://github.com/kratos619/ihateui/blob/main/docs/wave.md) covers framework setup, the policy and many waves on one page.
+
+## Goo
+
+```js
+import { defineGoo } from '@ihateui/core';
+
+defineGoo();
+```
+
+```html
+<ihui-goo type="slide" look="bar" aria-label="Main">
+  <button type="button" role="tab" aria-label="Home" aria-selected="true">…</button>
+  <button type="button" role="tab" aria-label="Chats, 3 unread" data-goo-badge="3">…</button>
+  <button type="button" role="tab" aria-label="You">…</button>
+</ihui-goo>
+```
+
+Your own buttons go inside, with any icon, and the liquid is drawn under them.
+
+- **Three types:** `split`, a button that splits into actions; `grow`, a pill that pours into a card; `slide`, tabs and a bottom bar
+- **Badges:** `data-goo-badge` for a dot, `data-goo-badge="3"` for a count. Open the tab and the liquid swallows it
+- **Your colours:** one colour or a gradient, through CSS variables. With no setup it follows the page
+
+Say a badge's count in the tab's `aria-label`, in your app's language. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/goo.md), which covers colours, badges and accessibility.
 
 ## Licence
 

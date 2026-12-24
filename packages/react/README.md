@@ -1,6 +1,6 @@
 # @ihateui/react
 
-React components for AI apps: `<Beam>`, an animated border light for prompt boxes, cards and buttons, `<Orb>`, a small sign of what your AI is doing, and `<Wave>`, which carries one view into the next. Works with React 16.14 to 19 and the Next.js App Router. Types are included.
+React components for AI apps: `<Beam>`, an animated border light for prompt boxes, cards and buttons, `<Orb>`, a small sign of what your AI is doing, `<Wave>`, which carries one view into the next, and `<Goo>`, liquid menus, cards and tabs. Works with React 16.14 to 19 and the Next.js App Router. Types are included.
 
 **Alpha:** names and defaults may still change between versions, so pin the exact one you use.
 
@@ -104,6 +104,43 @@ export function SaveButton({ save }) {
 | `onEnd` | After every run, with `event.detail.revealed` | none |
 
 The wave does not announce anything to screen readers, so put the outcome in a `role="status"` element outside it as well. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/wave.md), which covers the Content Security Policy and server rendering.
+
+## Goo
+
+Liquid motion for a menu button, a status card or tabs. The tab marker travels as a drop and swallows the unread badge of the tab you open.
+
+```jsx
+import { useState } from 'react';
+import { Goo } from '@ihateui/react';
+
+export function Sections() {
+  const [tab, setTab] = useState(0);
+  return (
+    <Goo type="slide" look="bar" aria-label="Main" selected={tab} onSelectedChange={(e) => setTab(e.detail.index)}>
+      <button type="button" role="tab" aria-label="Home">…</button>
+      <button type="button" role="tab" aria-label="Chats, 3 unread" data-goo-badge="3">…</button>
+      <button type="button" role="tab" aria-label="You">…</button>
+    </Goo>
+  );
+}
+```
+
+| Prop | Values | Default |
+|---|---|---|
+| `type` | `split`, `grow`, `slide` | `split` |
+| `look` | split: `arc`, `corner`, `right`, `left`, `up`, `down`; grow: `center`, `left`; slide: `pill`, `bar`, `dot` | `arc`, `center` or `pill` |
+| `open` | Split and grow: open | `false` |
+| `selected` | Slide: the chosen tab, by index | the tab with `aria-selected="true"`, else 0 |
+| `state` | `working` (grow, while your app waits) | none |
+| `gradient` | `true` fills with a gradient | `false` |
+| `gloss` | `false` turns off the top light and the shadow | on, except for `bar` |
+| `goo` | 0.4 to 2: how far pieces reach for each other | `1` |
+| `speed` | 0.25 to 3 | `1` |
+| `onOpenChange` | The person opens or closes it, with `event.detail.open`. `event.preventDefault()` keeps it as it is | none |
+| `onSelectedChange` | The person picks a tab, with `event.detail.index` | none |
+| `onRead` | A badge was swallowed, with `event.detail.index` and `event.detail.count` | none |
+
+For a dot, write `data-goo-badge=""`: a bare attribute in JSX becomes the text "true". Say a badge's count in the tab's `aria-label`, in your app's language. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/goo.md), which covers colours, badges and accessibility.
 
 ## Licence
 

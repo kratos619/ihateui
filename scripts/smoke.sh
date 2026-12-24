@@ -34,7 +34,7 @@ for m in react react-dom @types/react; do ln -s "$root/packages/react/node_modul
 # ponytail: ESM consumer only; the package is ESM-only (D-007). CJS require() under node16 resolution is unsupported, by design.
 echo '{ "type": "module" }' > "$app/package.json"
 cat > "$app/consumer.ts" <<'EOF'
-import { define, defineBeam, defineOrb, defineWave, IhuiBeam, IhuiOrb, IhuiWave, type BeamPalette, type BeamVariant, type OrbState, type WaveType } from '@ihateui/core';
+import { define, defineBeam, defineGoo, defineOrb, defineWave, IhuiBeam, IhuiGoo, IhuiOrb, IhuiWave, type BeamPalette, type BeamVariant, type GooLook, type GooReadDetail, type GooType, type OrbState, type WaveType } from '@ihateui/core';
 class X extends HTMLElement {}
 define('ihui-x', X);
 defineBeam();
@@ -78,10 +78,32 @@ const t: WaveType = wave.type;
 void t;
 // @ts-expect-error: not a type
 wave.type = 'zigzag';
+defineGoo();
+const goo: IhuiGoo = document.createElement('ihui-goo');
+goo.type = 'slide';
+goo.look = 'bar';
+goo.selected = 2;
+goo.open = true;
+goo.state = 'working';
+goo.gradient = true;
+goo.gloss = false;
+goo.goo = 1.4;
+goo.speed = 2;
+goo.kick();
+goo.addEventListener('ihui-goo-read', (e) => {
+  const d: GooReadDetail = (e as CustomEvent<GooReadDetail>).detail;
+  void d;
+});
+const gt: GooType = goo.type;
+const gl: GooLook = goo.look;
+void gt;
+void gl;
+// @ts-expect-error: not a type
+goo.type = 'zigzag';
 EOF
 cat > "$app/consumer-react.tsx" <<'EOF'
 import { createRef } from 'react';
-import { Beam, Orb, Wave, type BeamProps, type IhuiBeam, type IhuiOrb, type IhuiWave } from '@ihateui/react';
+import { Beam, Goo, Orb, Wave, type BeamProps, type IhuiBeam, type IhuiGoo, type IhuiOrb, type IhuiWave } from '@ihateui/react';
 const ref = createRef<IhuiBeam>();
 const props: BeamProps = { palette: 'aurora', drift: true };
 export const ok = <Beam ref={ref} {...props} variant="glow" state="working" className="x" style={{ '--ihui-beam-glow': 0.2 }}>Hi</Beam>;
@@ -98,6 +120,13 @@ export const wave = (
 );
 // @ts-expect-error: not a type
 export const badWave = <Wave type="zigzag" />;
+export const goo = (
+  <Goo ref={createRef<IhuiGoo>()} type="slide" look="bar" selected={1} gloss={false} onSelectedChange={(e) => e.detail.index} onRead={(e) => e.detail.count} onOpenChange={(e) => e.detail.open}>
+    <button role="tab" aria-label="Home">H</button>
+  </Goo>
+);
+// @ts-expect-error: not a type
+export const badGoo = <Goo type="zigzag" />;
 EOF
 
 tsc49="$root/node_modules/typescript-4.9/bin/tsc"
@@ -112,15 +141,15 @@ node "$tsc49" --noEmit --strict --skipLibCheck --jsx react-jsx --target es2017 -
 node "$tsc6"  --noEmit --strict --skipLibCheck --jsx react-jsx --target es2017 --module esnext --moduleResolution bundler --lib es2017,dom "$app/consumer-react.tsx"
 
 echo "== Node import without DOM (SSR-safe)"
-(cd "$app" && node --input-type=module -e "import { define, defineBeam, defineOrb, defineWave, IhuiBeam, IhuiOrb, IhuiWave } from '@ihateui/core'; define('ihui-x', class {}); defineBeam(); defineOrb(); defineWave(); console.log('ok', typeof IhuiBeam, typeof IhuiOrb, typeof IhuiWave)")
-(cd "$app" && node --input-type=module -e "import { createElement } from 'react'; import { renderToString } from 'react-dom/server'; import { Beam, Orb, Wave } from '@ihateui/react'; console.log('ok', renderToString(createElement(Beam, { state: 'working' }, 'Hi')), renderToString(createElement(Orb, { state: 'solving', level: 0.5 })), renderToString(createElement(Wave, { revealed: false, tone: 'success' }, 'Hi')))")
-(cd "$app" && node --input-type=module -e "import { createSSRApp, h } from 'vue'; import { renderToString } from 'vue/server-renderer'; import { Beam, Orb, Wave } from '@ihateui/vue'; console.log('ok', await renderToString(createSSRApp({ render: () => [h(Beam, { state: 'working' }, () => 'Hi'), h(Orb, { state: 'solving', level: 0.5 }), h(Wave, { revealed: false, tone: 'success' }, () => 'Hi')] })))")
+(cd "$app" && node --input-type=module -e "import { define, defineBeam, defineGoo, defineOrb, defineWave, IhuiBeam, IhuiGoo, IhuiOrb, IhuiWave } from '@ihateui/core'; define('ihui-x', class {}); defineBeam(); defineOrb(); defineWave(); defineGoo(); console.log('ok', typeof IhuiBeam, typeof IhuiOrb, typeof IhuiWave, typeof IhuiGoo)")
+(cd "$app" && node --input-type=module -e "import { createElement } from 'react'; import { renderToString } from 'react-dom/server'; import { Beam, Goo, Orb, Wave } from '@ihateui/react'; console.log('ok', renderToString(createElement(Beam, { state: 'working' }, 'Hi')), renderToString(createElement(Orb, { state: 'solving', level: 0.5 })), renderToString(createElement(Wave, { revealed: false, tone: 'success' }, 'Hi')), renderToString(createElement(Goo, { type: 'slide', gloss: false }, 'Hi')))")
+(cd "$app" && node --input-type=module -e "import { createSSRApp, h } from 'vue'; import { renderToString } from 'vue/server-renderer'; import { Beam, Goo, Orb, Wave } from '@ihateui/vue'; console.log('ok', await renderToString(createSSRApp({ render: () => [h(Beam, { state: 'working' }, () => 'Hi'), h(Orb, { state: 'solving', level: 0.5 }), h(Wave, { revealed: false, tone: 'success' }, () => 'Hi'), h(Goo, { type: 'slide', gloss: false }, () => 'Hi')] })))")
 
 echo "== sizes (bytes: raw / gzip)"
 for f in "$app"/node_modules/@ihateui/core/dist/*.js; do
   printf '%s %s / %s\n' "$(basename "$f")" "$(wc -c < "$f" | tr -d ' ')" "$(gzip -c "$f" | wc -c | tr -d ' ')"
 done
-for pair in ihui:5120 ihui-orb:10240 ihui-wave:16384; do
+for pair in ihui:5120 ihui-orb:10240 ihui-wave:16384 ihui-goo:10240; do
   f="${pair%:*}.min.js"; max=${pair#*:}
   gz=$(gzip -c "$app/node_modules/@ihateui/core/dist/$f" | wc -c | tr -d ' ')
   [ "$gz" -le "$max" ] || { echo "FAIL: $f is $gz B gzip, budget $max B"; exit 1; }
@@ -136,12 +165,16 @@ only() { # package, what to import, the tag that must be in the bundle, the tag 
   echo "ok $1 $2"
 }
 for pkg in core react vue; do
-  case $pkg in core) b=defineBeam o=defineOrb w=defineWave ;; *) b=Beam o=Orb w=Wave ;; esac
+  case $pkg in core) b=defineBeam o=defineOrb w=defineWave g=defineGoo ;; *) b=Beam o=Orb w=Wave g=Goo ;; esac
   only $pkg $b ihui-beam ihui-orb
   only $pkg $b ihui-beam ihui-wave
   only $pkg $o ihui-orb ihui-beam
   only $pkg $o ihui-orb ihui-wave
   only $pkg $w ihui-wave ihui-beam
   only $pkg $w ihui-wave ihui-orb
+  for other in "$b ihui-beam" "$o ihui-orb" "$w ihui-wave"; do
+    only $pkg ${other% *} ${other#* } ihui-goo
+    only $pkg $g ihui-goo ${other#* }
+  done
 done
 echo "SMOKE PASS"

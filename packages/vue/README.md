@@ -1,6 +1,6 @@
 # @ihateui/vue
 
-Vue components for AI apps: `<Beam>`, an animated border light for prompt boxes, cards and buttons, `<Orb>`, a small sign of what your AI is doing, and `<Wave>`, which carries one view into the next. Works with Vue 3.2.47 to 3.5. Types are included.
+Vue components for AI apps: `<Beam>`, an animated border light for prompt boxes, cards and buttons, `<Orb>`, a small sign of what your AI is doing, `<Wave>`, which carries one view into the next, and `<Goo>`, liquid menus, cards and tabs. Works with Vue 3.2.47 to 3.5. Types are included.
 
 **Alpha:** names and defaults may still change between versions, so pin the exact one you use.
 
@@ -113,6 +113,44 @@ async function onSave() {
 | `@end` | After every run, with `event.detail.revealed` | none |
 
 The wave does not announce anything to screen readers, so put the outcome in a `role="status"` element outside it as well. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/wave.md), which covers the Content Security Policy and server rendering.
+
+## Goo
+
+Liquid motion for a menu button, a status card or tabs. The tab marker travels as a drop and swallows the unread badge of the tab you open.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+import { Goo } from '@ihateui/vue';
+
+const tab = ref(0);
+</script>
+
+<template>
+  <Goo type="slide" look="bar" aria-label="Main" v-model:selected="tab">
+    <button type="button" role="tab" aria-label="Home">…</button>
+    <button type="button" role="tab" aria-label="Chats, 3 unread" data-goo-badge="3">…</button>
+    <button type="button" role="tab" aria-label="You">…</button>
+  </Goo>
+</template>
+```
+
+| Prop | Values | Default |
+|---|---|---|
+| `type` | `split`, `grow`, `slide` | `split` |
+| `look` | split: `arc`, `corner`, `right`, `left`, `up`, `down`; grow: `center`, `left`; slide: `pill`, `bar`, `dot` | `arc`, `center` or `pill` |
+| `open` | Split and grow: open | `false` |
+| `selected` | Slide: the chosen tab, by index | the tab with `aria-selected="true"`, else 0 |
+| `state` | `working` (grow, while your app waits) | none |
+| `gradient` | `true` fills with a gradient | `false` |
+| `gloss` | `false` turns off the top light and the shadow | on, except for `bar` |
+| `goo` | 0.4 to 2: how far pieces reach for each other | `1` |
+| `speed` | 0.25 to 3 | `1` |
+| `v-model:open` | Follows the person opening or closing it | none |
+| `v-model:selected` | Follows the person picking a tab | none |
+| `@read` | A badge was swallowed, with `event.detail.index` and `event.detail.count` | none |
+
+To keep it closed while your app works, bind `:open` one way and call `event.preventDefault()` in `@ihui-goo-toggle`. Say a badge's count in the tab's `aria-label`, in your app's language. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/goo.md), which covers colours, badges and accessibility.
 
 ## Licence
 

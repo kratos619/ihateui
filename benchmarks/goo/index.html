@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ihui-goo test page</title>
+<link rel="icon" href="data:,">
+<style>
+  html { color-scheme: dark; }
+  body { margin: 0; padding: 24px; font: 15px/1.4 system-ui, sans-serif; background: #14121a; color: #f3eef5; }
+  body.light { background: #faf8fb; color: #1d1820; }
+  html:has(body.light) { color-scheme: light; }
+  main { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .cell { width: min(520px, 100%); min-height: 300px; display: grid; place-items: center; }
+  .cell.wide { width: min(380px, 100%); }
+  .card { width: 300px; padding: 16px; box-sizing: border-box; }
+  .card p { margin: 0 0 12px; }
+  .card button { font: inherit; padding: 6px 14px; border-radius: 999px; border: 1px solid currentColor; background: none; color: inherit; }
+  [data-goo=trigger] { width: 56px; height: 56px; }
+  [data-goo=item] { width: 44px; height: 44px; }
+  [data-goo=pill] { height: 40px; padding: 0 18px; }
+  svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  [role=tab] svg { width: 24px; height: 24px; }
+  [role=tab] img { width: 26px; height: 26px; border-radius: 50%; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main id="host"></main>
+<script type="module">
+// ?type=&look=&gradient&gloss=&goo=&theme=dark|light&dir=rtl&n=<count>&badge=both|dot|number|none&hidden
+import { defineGoo } from '/packages/core/dist/ihui-goo.min.js';
+
+const q = new URLSearchParams(location.search), host = document.getElementById('host');
+if (q.get('theme') === 'light') document.body.className = 'light';
+if (q.get('dir')) document.documentElement.dir = q.get('dir');
+const icon = (d) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const solid = (d) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor"><path d="${d}"/></svg>`;
+const P = { plus: 'M12 5v14M5 12h14', photo: 'M4 6h16v12H4zM8 14l3-3 5 5', file: 'M7 3h7l4 4v14H7z', mic: 'M12 4v10M8 10a4 4 0 0 0 8 0',
+  home: 'M4 11 12 4l8 7v9h-5v-6H9v6H4z', chats: 'M4 5h16v11H9l-5 4z', library: 'M5 4h4v16H5zM11 4h4v16h-4zM17 5l3 15' };
+const pair = (d) => `<span data-goo="off">${icon(d)}</span><span data-goo="on">${solid(d)}</span>`;
+const avatar = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26"><rect width="26" height="26" fill="#c06"/><circle cx="13" cy="10" r="5" fill="#fff"/></svg>');
+const badge = q.get('badge') || 'both';
+const MARKUP = {
+  split: () => `<button type="button" data-goo="trigger" aria-label="Add">${icon(P.plus).replace('class="i"', 'class="i" data-goo="icon"')}</button>` +
+    [['Photo', P.photo], ['File', P.file], ['Voice', P.mic]].slice(0, +(q.get('items') || 3)).map(([l, d]) => `<button type="button" data-goo="item" aria-label="${l}">${icon(d)}</button>`).join(''),
+  grow: () => '<button type="button" data-goo="pill">Ask about flights</button><div data-goo="body" class="card"><p>Three flights leave before 9. The 07:40 has seats.</p><button type="button" class="book">Book</button></div>',
+  slide: () => `<button role="tab" aria-label="Home">${pair(P.home)}</button>` +
+    `<button role="tab" aria-label="Chats, 3 unread"${badge === 'both' || badge === 'number' ? ' data-goo-badge="3"' : ''}>${pair(P.chats)}</button>` +
+    `<button role="tab" aria-label="Library, unread"${badge === 'both' || badge === 'dot' ? ' data-goo-badge' : ''}>${pair(P.library)}</button>` +
+    `<button role="tab" aria-label="You"><img src="${avatar}" alt=""></button>`,
+};
+const log = [];
+const add = (type) => {
+  const cell = document.createElement('div');
+  cell.className = 'cell' + (type === 'slide' ? ' wide' : '') + (q.has('hidden') ? ' hidden' : '');
+  const el = document.createElement('ihui-goo');
+  el.setAttribute('type', type);
+  if (q.get('look') && (q.get('type') || 'split') === type) el.setAttribute('look', q.get('look'));
+  if (type === 'slide' && !q.get('look')) el.setAttribute('look', 'bar');
+  for (const k of ['gloss', 'goo', 'speed']) if (q.get(k)) el.setAttribute(k, q.get(k));
+  if (q.has('gradient')) el.setAttribute('gradient', '');
+  if (type === 'slide') el.setAttribute('aria-label', 'Main');
+  el.innerHTML = MARKUP[type]();
+  const i = host.children.length;
+  for (const name of ['toggle', 'change', 'read']) el.addEventListener('ihui-goo-' + name, (e) => log.push({ i, type, name, detail: e.detail }));
+  cell.append(el);
+  host.append(cell);
+  return el;
+};
+const types = q.get('type') ? [q.get('type')] : ['split', 'grow', 'slide'];
+for (let n = 0; n < +(q.get('n') || 1); n++) for (const t of types) add(t);
+host.addEventListener('click', (e) => {
+  const b = e.target.closest('.book'), g = b && b.closest('ihui-goo');
+  if (g) g.open = false;
+});
+defineGoo();
+Object.assign(window, { add, log, ready: true });
+</script>
+</body>
+</html>

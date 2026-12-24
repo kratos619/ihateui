@@ -244,3 +244,43 @@ ihui-wave.w-view { width: min(380px, 100%); border-radius: 28px; } ihui-wave.w-w
 .t-warn { background: #f5a524 !important; color: #2e1d00 !important; } .t-bad { background: #c42b36 !important; color: #fff !important; }
 @media (prefers-reduced-motion: reduce) { .w-spin::after { animation: none; } }
 @media (max-width: 640px) { .w-stage { min-height: 540px; padding: 40px 14px 84px; } .w-card { padding: 20px; } .w-hook { padding: 28px 20px 20px; } .w-tiles .tile { min-height: 0; } .w-pill { white-space: normal; } }
+
+/* ---------- Goo page: the example UI that rides on the liquid (g- keeps it apart from the rest) ---------- */
+.g-tiles .tile.tall { min-height: 440px; } .g-tiles .show.bottom { align-items: end; } .g-tiles .show.corner { place-items: end; padding: 24px; }
+.g-stage { min-height: 560px; padding: 56px 24px; }
+.panel .g-note { margin-top: 8px; font-size: 14px; line-height: 1.45; }
+.g-trig { width: 60px; height: 60px; } .g-trig svg { width: 26px; height: 26px; }
+.g-item { width: 48px; height: 48px; } .g-item svg { width: 21px; height: 21px; }
+.g-sm .g-trig { width: 44px; height: 44px; } .g-sm .g-trig svg { width: 21px; height: 21px; }
+.g-sm .g-item { width: 40px; height: 40px; } .g-sm .g-item svg { width: 18px; height: 18px; }
+.g-pill { gap: 9px; height: 40px; padding: 0 18px 0 12px; font: 600 14px/1 "Instrument Sans", sans-serif; }
+.g-pill .g-lbl { transition: opacity .18s, filter .18s; } .g-pill .g-lbl.swap { opacity: 0; filter: blur(4px); }
+.g-pill .g-ico { display: grid; place-items: center; width: 20px; height: 20px; } .g-pill .g-ico svg { width: 14px; height: 14px; }
+.g-spin { width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 2.2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; animation: w-spin .8s linear infinite; }
+.g-body { width: 340px; max-width: calc(100vw - 80px); box-sizing: border-box; padding: 18px 18px 16px; display: grid; gap: 12px; font-size: 14.5px; line-height: 1.45; text-align: left; }
+.g-body small { font-size: 13px; }
+.g-body .g-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, currentColor 7%, transparent); }
+.g-body .g-row b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.g-body .g-act { display: flex; gap: 8px; }
+.g-body button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 11px; background: color-mix(in srgb, currentColor 12%, transparent); color: inherit; font: 600 13.5px "Instrument Sans", sans-serif; cursor: pointer; }
+.g-body button.main { background: var(--pink); color: var(--on-pink); }
+.g-msg { display: flex; align-items: center; gap: 10px; width: min(420px, 100%); box-sizing: border-box; padding: 8px; border-radius: 22px; background: var(--card); }
+.g-msg:focus-within { box-shadow: 0 0 0 2px var(--edge); }
+.g-msg input { flex: 1; min-width: 0; height: 40px; border: 0; background: none; color: var(--text); font: 15px "Instrument Sans", sans-serif; outline: none; transition: opacity .2s; }
+.g-msg input::placeholder { color: var(--dim); opacity: 1; }
+.g-msg:has(ihui-goo[open][look=right]) input { opacity: 0; } /* the actions cover it */
+.g-send { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--pink); color: var(--on-pink); cursor: pointer; } .g-send svg { width: 18px; height: 18px; }
+ihui-goo.g-icons [role=tab] { display: inline-flex; align-items: center; gap: 7px; } ihui-goo.g-icons [role=tab] svg { width: 18px; height: 18px; flex: none; }
+ihui-goo[look=bar] [role=tab] svg { width: 24px; height: 24px; }
+.g-stack { display: grid; gap: 34px; justify-items: center; }
+.g-bar { width: min(100%, 340px); }
+.g-phone { display: grid; grid-template-rows: auto 1fr auto auto; gap: 10px; width: 312px; max-width: 100%; height: 520px; box-sizing: border-box; padding: 12px 12px 8px; border-radius: 40px; background: var(--page); box-shadow: inset 0 0 0 1.5px var(--chip); }
+.g-phone .g-top { display: flex; justify-content: space-between; padding: 4px 4px 0; }
+.g-round { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--card); color: var(--text); } .g-round svg { width: 20px; height: 20px; }
+.g-hello { display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; font: 600 19px/1.25 "Instrument Sans", sans-serif; } .g-hello svg { width: 30px; height: 30px; color: var(--pink); }
+.g-phone .g-msg { width: 100%; }
+.g-face { display: block; width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(140deg, #ffb26b, #e2477d 55%, #6b3fd1); transition: box-shadow .2s; }
+ihui-goo [data-lit] .g-face { box-shadow: 0 0 0 2px var(--page), 0 0 0 3.5px currentColor; }
+@media (prefers-reduced-motion: reduce) { .g-spin { animation: none; } }
+@media (max-width: 640px) { .g-stage { min-height: 520px; padding: 40px 14px; } }
+@media (max-width: 520px) { ihui-goo.g-icons .g-t { display: none; } }

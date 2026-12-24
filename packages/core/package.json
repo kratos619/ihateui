@@ -1,6 +1,6 @@
 {
   "name": "@ihateui/core",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "description": "Animated UI for AI apps: Beam, a border light; Orb, a small sign of what your AI is doing; Wave, which carries one view into the next; and Goo, liquid menus, cards and tabs. Native custom elements with no dependencies.",
   "license": "MIT",
   "repository": {

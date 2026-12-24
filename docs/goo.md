@@ -240,7 +240,7 @@ With no setup, the liquid is your page's text colour at about 12% over the backg
 | Variable | What it sets |
 |---|---|
 | `--ihui-goo-fill` | The liquid's colour |
-| `--ihui-goo-ink` | The colour of the content on the liquid: the trigger, the pill and card, the chosen tab |
+| `--ihui-goo-ink` | The colour of the content on the liquid: the trigger, the pill and card, the chosen tab. Not for `dot`, whose label is not on the liquid |
 | `--ihui-goo-from`, `--ihui-goo-via`, `--ihui-goo-to` | The gradient's colours, with `gradient` |
 | `--ihui-goo-track` | The track behind a Slide `pill` |
 | `--ihui-goo-badge`, `--ihui-goo-badge-ink` | A badge and its digits. Default `#e11d48` with white, about 4.7:1 |

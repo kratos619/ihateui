@@ -32,6 +32,8 @@ export class Split extends Ctrl {
     super(host, layer, look);
     this.trigger = host.querySelector('[data-goo=trigger]');
     this.icon = this.trigger && this.trigger.querySelector('[data-goo=icon]');
+    // a wrapped icon would sit on a text baseline, off centre, and turn about the wrong point (::slotted cannot reach it)
+    if (this.icon) this.icon.style.display = 'grid';
     this.items = Array.prototype.slice.call(host.querySelectorAll('[data-goo=item]'));
     this.tShape = shape(layer.g, 'circle');
     this.iShapes = this.items.map(() => shape(layer.g, 'ellipse'));
@@ -56,6 +58,7 @@ export class Split extends Ctrl {
     this.host.removeEventListener('click', this.onClick);
     this.host.removeEventListener('keydown', this.onKey);
     for (const el of [this.trigger, this.icon, ...this.items]) if (el) el.style.transform = el.style.opacity = el.style.filter = '';
+    if (this.icon) this.icon.style.display = '';
   }
   measure(): void {
     const t = this.trigger;

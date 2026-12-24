@@ -268,7 +268,7 @@ ihui-wave.w-view { width: min(380px, 100%); border-radius: 28px; } ihui-wave.w-w
 .g-msg:focus-within { box-shadow: 0 0 0 2px var(--edge); }
 .g-msg input { flex: 1; min-width: 0; height: 40px; border: 0; background: none; color: var(--text); font: 15px "Instrument Sans", sans-serif; outline: none; transition: opacity .2s; }
 .g-msg input::placeholder { color: var(--dim); opacity: 1; }
-.g-msg:has(ihui-goo[open][look=right]) input { opacity: 0; } /* the actions cover it */
+.g-msg:has(ihui-goo[open][look=right]) input { opacity: 0; pointer-events: none; } /* the actions cover it; a faded input is painted above them, so it must let presses through */
 .g-send { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--pink); color: var(--on-pink); cursor: pointer; } .g-send svg { width: 18px; height: 18px; }
 ihui-goo.g-icons [role=tab] { display: inline-flex; align-items: center; gap: 7px; } ihui-goo.g-icons [role=tab] svg { width: 18px; height: 18px; flex: none; }
 ihui-goo[look=bar] [role=tab] svg { width: 24px; height: 24px; }

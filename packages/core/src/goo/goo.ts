@@ -31,7 +31,8 @@ const styles =
   `${GROW}::slotted([data-goo=body]){margin-top:-2px;opacity:0}` +
   ':host([type=slide]){display:inline-flex;gap:2px;padding:4px;border-radius:14px}' +
   `${SLIDE}::slotted([role=tab]){min-height:36px;margin:0;padding:0 16px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;font-size:14px;font-weight:500;line-height:1;cursor:pointer;opacity:.64;transition:opacity .14s,color .14s}` +
-  `${SLIDE}::slotted([role=tab][data-lit]){opacity:1;color:var(--ihui-goo-ink,var(--ihui-goo-auto-ink))}` +
+  // a dot sits below its label, so there the label keeps the text colour
+  `${SLIDE}::slotted([role=tab][data-lit]){opacity:1}:host([type=slide]:not([look=dot])) ::slotted([role=tab][data-lit]){color:var(--ihui-goo-ink,var(--ihui-goo-auto-ink))}` +
   ':host([type=slide]:not([look=bar]):not([look=dot])) .layer{background:var(--ihui-goo-track,var(--ihui-goo-auto-track));border-radius:inherit}' +
   ':host([type=slide][look=bar]){display:flex;justify-content:space-around;padding:6px 0;border-radius:0}' +
   `${BAR}::slotted([role=tab]){display:grid;place-items:center;width:64px;height:42px;padding:0;border-radius:21px}` +

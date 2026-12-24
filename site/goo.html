@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goo: liquid motion for menus, cards and tabs | I Hate UI</title>
+<meta name="description" content="Goo is liquid motion for everyday controls: a button that splits into actions, a pill that pours into its answer, and tabs whose marker travels as a drop and swallows unread badges. With a free playground.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap doc">
+  <nav class="side" aria-label="Components and sections">
+    <h3>Components</h3>
+    <ul id="side"></ul>
+    <h3>On this page</h3>
+    <ul>
+      <li><a href="#examples">Examples</a></li>
+      <li><a href="#playground">Playground</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#options">Options</a></li>
+      <li><a href="#events">Connect your app</a></li>
+      <li><a href="#colours">Colours</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+      <li><a href="#speed">Speed and support</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <div class="intro">
+      <div><h1>Goo</h1><p>Liquid motion for everyday controls. A button splits into actions, a pill pours into its answer, and the marker under your tabs travels as a drop. The text and buttons on top stay sharp and clickable.</p></div>
+    </div>
+    <div class="bar2">
+      <nav class="opts" id="views" aria-label="View"><a class="btn" href="#examples">Preview</a><a class="btn" href="#install">Guide</a></nav>
+      <div class="opts"><div class="opts" id="fw" role="group" aria-label="Framework"></div><button type="button" class="btn main" id="copy-prompt">Copy prompt</button></div>
+    </div>
+
+    <div class="view" id="preview">
+      <h2 id="examples" class="sr">Examples</h2>
+      <div class="tiles g-tiles" id="example-tiles"></div>
+
+      <h2 id="playground">Playground</h2>
+      <p>Change anything. The code follows, and so does the page address, so you can share what you made.</p>
+      <div class="play">
+        <section class="stage g-stage" aria-label="Preview" id="stage"></section>
+        <div class="code" id="code"></div>
+        <div class="panel" id="panel">
+          <div role="group" aria-label="Type"><h3>Type</h3><div class="opts" data-key="type"></div><p class="dim g-note" id="type-note"></p></div>
+          <div role="group" aria-label="Look"><h3>Look</h3><div class="opts" data-key="look"></div><p class="dim g-note" id="look-note"></p></div>
+          <div role="group" aria-label="Fill"><h3>Fill</h3><div class="opts" data-key="fill"></div><p class="dim g-note" id="fill-note"></p></div>
+          <div role="group" aria-label="Gloss"><h3>Gloss</h3><div class="opts" data-key="gloss"></div><p class="dim g-note">A thin light on top and a soft shadow under the liquid. Both follow every merge.</p></div>
+          <div><label class="slide">Goo<input type="range" id="amount" min="0.5" max="2" step="0.1"><output></output></label><p class="dim g-note">How far the pieces reach for each other. Higher joins from farther away and rounds more.</p></div>
+          <label class="slide">Speed<input type="range" id="pace" min="0.5" max="2" step="0.1"><output></output></label>
+          <button type="button" class="btn" id="reset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="guide">
+      <h2 id="install">Install</h2>
+      <div class="code" id="npm"></div>
+      <div class="prose"><p>Put your own buttons inside and mark them: <code>data-goo="trigger"</code> and <code>data-goo="item"</code> for a split, <code>data-goo="pill"</code> and <code>data-goo="body"</code> for a grow, <code>role="tab"</code> for a slide.</p></div>
+      <div class="code" id="usage"></div>
+      <div class="prose"><p class="dim" id="note"></p></div>
+
+      <h2 id="options">Options</h2>
+      <div class="table" tabindex="0" role="region" aria-label="Attributes"><table>
+        <thead><tr><th>Attribute</th><th>Values</th><th>Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>type</code></td><td>split, grow, slide</td><td>split</td></tr>
+          <tr><td><code>look</code></td><td>split: arc, corner, right, left, up, down. grow: center, left. slide: pill, bar, dot</td><td>arc, center or pill</td></tr>
+          <tr><td><code>open</code></td><td>Present or absent (split and grow)</td><td>absent</td></tr>
+          <tr><td><code>selected</code></td><td>The index of the chosen tab (slide)</td><td>the tab with <code>aria-selected="true"</code>, else 0</td></tr>
+          <tr><td><code>state</code></td><td>working (grow): a drop keeps slipping out of the pill while your app waits</td><td>none</td></tr>
+          <tr><td><code>gradient</code></td><td>Present: fill with a gradient set in space</td><td>absent: one colour</td></tr>
+          <tr><td><code>gloss</code></td><td><code>false</code> turns off the light on top and the shadow under the liquid</td><td>on, except for bar</td></tr>
+          <tr><td><code>goo</code></td><td>0.4 to 2: how far pieces reach for each other</td><td>1</td></tr>
+          <tr><td><code>speed</code></td><td>0.25 to 3</td><td>1</td></tr>
+        </tbody>
+      </table></div>
+      <div class="table" tabindex="0" role="region" aria-label="Child markers"><table>
+        <thead><tr><th>Type</th><th>Mark the children with</th></tr></thead>
+        <tbody>
+          <tr><td>split</td><td><code>data-goo="trigger"</code> on the button, <code>data-goo="icon"</code> on its icon (it turns, so a plus becomes a cross), <code>data-goo="item"</code> on each action</td></tr>
+          <tr><td>grow</td><td><code>data-goo="pill"</code> on the pill, <code>data-goo="body"</code> on the card</td></tr>
+          <tr><td>slide</td><td><code>role="tab"</code> on each tab. An outline icon with <code>data-goo="off"</code> and a filled one with <code>data-goo="on"</code> swap while the liquid is under the tab. <code>data-goo-badge</code> adds a dot, <code>data-goo-badge="3"</code> a count: open the tab and the liquid swallows it</td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose"><p>Each attribute is also a property: <code>goo.open = true</code>. Any icon works: inline SVG, an icon font, an <code>&lt;img&gt;</code> or an avatar. The liquid is drawn under it and never touches it.</p></div>
+
+      <h2 id="events">Connect your app</h2>
+      <p>To do some work before a grow opens, stop the change and open it yourself when the work is done. While your app waits, <code>state="working"</code> makes a drop keep slipping out of the pill.</p>
+      <div class="code" id="events-code"></div>
+      <div class="table" tabindex="0" role="region" aria-label="Events"><table>
+        <thead><tr><th>Event</th><th>When</th><th><code>detail</code></th></tr></thead>
+        <tbody>
+          <tr><td><code>ihui-goo-toggle</code></td><td>The person opens or closes a split or grow. It fires before the change and can be cancelled</td><td><code>{ open }</code></td></tr>
+          <tr><td><code>ihui-goo-change</code></td><td>The person picks a tab</td><td><code>{ index }</code></td></tr>
+          <tr><td><code>ihui-goo-read</code></td><td>A badge was swallowed and its attribute removed</td><td><code>{ index, count }</code></td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose"><p>All three bubble. Like the native <code>change</code> event, toggle and change fire only for the person, never when your code sets <code>open</code> or <code>selected</code>.</p></div>
+
+      <h2 id="colours">Colours</h2>
+      <p>With no setup the liquid is your text colour at about 12% over the background, so it follows light and dark by itself. To use your own, set the variables. A gradient is set in space across everything the liquid can reach, so a drop changes colour as it travels.</p>
+      <div class="code" id="colour-code"></div>
+      <div class="table" tabindex="0" role="region" aria-label="CSS variables"><table>
+        <thead><tr><th>Variable</th><th>What it sets</th></tr></thead>
+        <tbody>
+          <tr><td><code>--ihui-goo-fill</code></td><td>The liquid's colour</td></tr>
+          <tr><td><code>--ihui-goo-ink</code></td><td>The content on the liquid: the trigger, the pill and card, the chosen tab. Not for <code>dot</code>, whose label is not on the liquid</td></tr>
+          <tr><td><code>--ihui-goo-from</code>, <code>-via</code>, <code>-to</code></td><td>The gradient's colours, with <code>gradient</code>. Leave out <code>-via</code> for two colours</td></tr>
+          <tr><td><code>--ihui-goo-track</code></td><td>The track behind a slide pill</td></tr>
+          <tr><td><code>--ihui-goo-badge</code>, <code>--ihui-goo-badge-ink</code></td><td>A badge and its digits</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="accessibility">Accessibility</h2>
+      <div class="prose"><ul>
+        <li>Split: the trigger gets <code>aria-expanded</code>, and closed actions are <code>inert</code>. Escape closes them, and so does picking one; focus goes back to the trigger.</li>
+        <li>Grow: the pill gets <code>aria-expanded</code>, and the card is <code>inert</code> while it is closed.</li>
+        <li>Slide: <code>role="tablist"</code> if it is missing, and one tab in the tab order. The arrow keys move between tabs and follow the reading order under <code>dir="rtl"</code>.</li>
+        <li>Give icon-only buttons and tabs an <code>aria-label</code>, and say a badge's count in it in your own language: "Chats, 3 unread". Change it when <code>ihui-goo-read</code> fires.</li>
+        <li>The liquid and a badge's digits are hidden from screen readers. With reduced motion, every shape goes straight to its end.</li>
+        <li>In forced colours (Windows High Contrast), the liquid hides and the open and chosen parts get a system outline.</li>
+      </ul></div>
+
+      <h2 id="speed">Speed and support</h2>
+      <p>Chrome on an Apple M1 Pro with a 120 Hz display. Other machines will differ.</p>
+      <div class="table" tabindex="0" role="region" aria-label="Speed"><table>
+        <thead><tr><th>Measure</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>One element of any type and look, moving</td><td>8.3 ms median frame interval: every frame on time</td></tr>
+          <tr><td>20 bottom bars, or 20 splits without gloss, moving at once</td><td>every frame on time</td></tr>
+          <tr><td>The element's own work per frame</td><td>0.3 ms or less</td></tr>
+          <tr><td>About 5 glossy elements moving at once</td><td>60 frames a second</td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose"><ul>
+        <li>The liquid is an SVG filter, and gloss adds a second blur. If many glossy elements move at once, set <code>gloss="false"</code> on some. Nothing runs while every piece is still.</li>
+        <li>It works under a strict Content Security Policy and loads nothing.</li>
+        <li>Tested with Chromium 160, Firefox 162 and WebKit 27.2, the engine behind Safari.</li>
+      </ul><p><a id="full" href="">Read the full guide on GitHub</a></p></div>
+    </div>
+  </main>
+</div>
+<script type="module">
+  import { defineGoo } from './ihui-goo.min.js';
+  import { $, $$, REPO, cap, copy, frameworks, indent, install, showCode, views } from './site.js';
+  defineGoo();
+
+  const LOOKS = { split: ['arc', 'corner', 'right', 'left', 'up', 'down'], grow: ['center', 'left'], slide: ['pill', 'bar', 'dot'] };
+  const TYPES = Object.keys(LOOKS);
+  // The same colours on the stage and in the code, so what you copy is what you saw.
+  const FILLS = {
+    plain: {},
+    brand: { '--ihui-goo-fill': '#c2255c', '--ihui-goo-ink': '#fff' },
+    aurora: { '--ihui-goo-from': '#4f35d9', '--ihui-goo-via': '#b0246e', '--ihui-goo-to': '#d1462a', '--ihui-goo-ink': '#fff' },
+    lagoon: { '--ihui-goo-from': '#0b7a83', '--ihui-goo-via': '#2f56d9', '--ihui-goo-to': '#6b3ad6', '--ihui-goo-ink': '#fff' },
+  };
+  const isGradient = (fill) => fill === 'aurora' || fill === 'lagoon';
+  const styleOf = (vars) => Object.entries(vars).map(([k, v]) => `${k}: ${v}`).join('; ');
+
+  /* ---------- Icons ---------- */
+  const svg = (d, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const solid = (d) => `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I = {
+    plus: svg('<path d="M12 5v14M5 12h14"/>', 2.4),
+    image: svg('<rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17.5 5-5 3.5 3.5 2.5-2.5 4 4"/>', 1.8),
+    file: svg('<path d="M6.5 3.5h7l4 4v11.5a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5Z"/><path d="M13.5 3.5V8h4"/>', 1.8),
+    mic: svg('<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/>', 1.8),
+    camera: svg('<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2.5h6L16.5 7h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5Z"/><circle cx="12" cy="12.5" r="3.2"/>', 1.8),
+    spark: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.5 4.8 2.7 7 7.5 7.5-4.8.5-7 2.7-7.5 7.5-.5-4.8-2.7-7-7.5-7.5 4.8-.5 7-2.7 7.5-7.5Z"/></svg>',
+    pen: svg('<path d="M4.5 19.5 5.5 15 15.5 5a2.1 2.1 0 0 1 3 3l-10 10Z"/>', 1.8),
+    globe: svg('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.6 5.3 3.6 8.5s-1.1 6.1-3.6 8.5c-2.5-2.4-3.6-5.3-3.6-8.5S9.5 5.9 12 3.5Z"/>', 1.6),
+    check: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 2.8),
+    send: svg('<path d="M12 19V5m-6 6 6-6 6 6"/>', 2.4),
+    chat: svg('<path d="M5 18.5V7a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 7v6.5a2.5 2.5 0 0 1-2.5 2.5H8.5Z"/>', 1.8),
+    tune: svg('<path d="M4 7h9M18 7h2M4 17h4M13 17h7"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="10.5" cy="17" r="2.3"/>', 1.8),
+    menu: svg('<path d="M5 8h14M5 16h9"/>', 1.9),
+    compose: svg('<path d="M12.5 4.5H7A2.5 2.5 0 0 0 4.5 7v10A2.5 2.5 0 0 0 7 19.5h10a2.5 2.5 0 0 0 2.5-2.5v-5.5"/><path d="m10 14 .6-2.8 7.4-7.4a1.6 1.6 0 0 1 2.2 2.2l-7.4 7.4Z"/>', 1.8),
+  };
+  // Bar icons come in pairs: the outline shows at rest, the filled one while the liquid is under the tab. The last tab is an avatar.
+  const pair = (off, on) => off.replace('<svg ', '<svg data-goo="off" ') + on.replace('<svg ', '<svg data-goo="on" ');
+  const HOME = '<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19Z"/>';
+  const BUBBLE = '<path d="M5 18.5V7a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 7v6.5a2.5 2.5 0 0 1-2.5 2.5H8.5Z"/>';
+  const LENS = '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>';
+  const TAB = {
+    home: pair(svg(HOME, 1.8), solid(HOME)),
+    search: pair(svg(LENS, 1.8), svg(LENS, 2.7)),
+    chats: pair(svg(BUBBLE, 1.8), solid(BUBBLE)),
+    library: pair(svg('<rect x="4" y="9.5" width="16" height="10.5" rx="2.5"/><path d="M6.5 6.5h11M9 3.5h6"/>', 1.8),
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="9.5" width="16" height="10.5" rx="2.5" fill="currentColor"/><path d="M6.5 6.5h11M9 3.5h6"/></svg>'),
+    you: '<span class="g-face"></span>',
+  };
+
+  /* ---------- Markup for each type ---------- */
+  // '' writes a bare attribute; null leaves it out.
+  const attrs = (o) => Object.entries(o).filter(([, v]) => v != null).map(([k, v]) => (v === '' ? ` ${k}` : ` ${k}="${v}"`)).join('');
+  const ACTIONS = [['image', 'Photo'], ['file', 'File'], ['mic', 'Voice note']];
+  const split = (a, items = ACTIONS) => `<ihui-goo${attrs(a)}><button type="button" data-goo="trigger" class="g-trig" aria-label="Add"><span data-goo="icon">${I.plus}</span></button>${items.map(([ic, l]) => `<button type="button" data-goo="item" class="g-item" aria-label="${l}">${I[ic]}</button>`).join('')}</ihui-goo>`;
+  const FLIGHTS = `<div><b>3 flights to Lisbon</b><br><small>Fri 14 Mar, 1 adult, cheapest first</small></div>
+    <div class="g-row"><span>TAP 1351, 07:40</span><b>$212</b></div>
+    <div class="g-row"><span>easyJet 7623, 11:05</span><b>$248</b></div>
+    <div class="g-act"><button type="button" class="main">Book 07:40</button><button type="button">See all</button></div>`;
+  const grow = (a) => `<ihui-goo type="grow"${attrs(a)}><button type="button" data-goo="pill" class="g-pill"><span class="g-ico">${I.spark}</span><span class="g-lbl">Ask about flights</span></button><div data-goo="body" class="g-body">${FLIGHTS}</div></ihui-goo>`;
+  // A tab is a plain label, or [icon, label]: then the label hides on a phone and stays in aria-label.
+  const ICON_TABS = [['chat', 'Chat'], ['file', 'Files'], ['spark', 'Agents'], ['tune', 'Settings']];
+  const slide = (a, tabs, label) => `<ihui-goo type="slide"${attrs(a)} aria-label="${label}">${tabs.map((t, i) => `<button type="button" role="tab"${i ? '' : ' aria-selected="true"'}${Array.isArray(t) ? ` aria-label="${t[1]}">${I[t[0]]}<span class="g-t">${t[1]}</span>` : `>${t}`}</button>`).join('')}</ihui-goo>`;
+  // A bottom bar: icon-only tabs named in aria-label. A badge is '' for a dot or a count.
+  const BAR = [['home', 'Home'], ['chats', 'Chats', '3'], ['library', 'Library', ''], ['you', 'You']];
+  const unread = (name, badge) => (badge == null ? name : badge ? `${name}, ${badge} unread` : `${name}, unread`);
+  const bar = (a) => `<ihui-goo type="slide"${attrs(a)} aria-label="Main">${BAR.map(([k, l, b], i) => `<button type="button" role="tab" aria-label="${unread(l, b)}"${i ? '' : ' aria-selected="true"'}${b == null ? '' : ` data-goo-badge${b ? `="${b}"` : ''}`}>${TAB[k]}</button>`).join('')}</ihui-goo>`;
+  const composer = () => `<form class="g-msg">${split({ look: 'right', goo: 0.9, class: 'g-sm' }, [['image', 'Photo'], ['camera', 'Camera'], ['file', 'File']])}<input placeholder="Ask anything" aria-label="Message" autocomplete="off"><button type="submit" class="g-send" aria-label="Send">${I.send}</button></form>`;
+
+  /* ---------- What the examples do ---------- */
+  // A message box: the actions open beside the button while it is empty, and above it once there is text.
+  function wireComposer(form) {
+    const goo = $('ihui-goo', form), text = $('input', form);
+    const aim = () => { goo.look = text.value.trim() ? 'up' : 'right'; };
+    text.addEventListener('input', () => { if (goo.open && goo.look === 'right') goo.open = false; aim(); });
+    form.addEventListener('submit', (e) => { e.preventDefault(); text.value = ''; goo.open = false; aim(); text.focus(); });
+  }
+  function relabel(goo, text, icon) {
+    const label = $('.g-lbl', goo);
+    label.classList.add('swap');
+    setTimeout(() => { label.textContent = text; $('.g-ico', goo).innerHTML = icon; label.classList.remove('swap'); }, 160);
+  }
+  // The pill looks for flights first: the page stops the opening, works, then opens it.
+  function wireGrow(goo) {
+    goo.addEventListener('ihui-goo-toggle', (e) => {
+      if (!e.detail.open) return setTimeout(() => relabel(goo, 'Ask about flights', I.spark), 420);
+      e.preventDefault();
+      if (goo.state === 'working') return;
+      goo.state = 'working';
+      relabel(goo, 'Searching flights', '<span class="g-spin"></span>');
+      setTimeout(() => {
+        goo.state = '';
+        relabel(goo, 'Found 3 flights', I.check);
+        setTimeout(() => { goo.open = true; }, 180);
+      }, 1700);
+    });
+    goo.addEventListener('click', (e) => {
+      if (!e.target.closest('.g-body .main')) return;
+      goo.open = false;
+      setTimeout(() => relabel(goo, 'Booked: TAP 07:40', I.check), 420);
+      $('[data-goo=pill]', goo).focus();
+    });
+  }
+  // The page keeps the words: a read badge leaves the tab's name. Demo only: new messages land on another tab later.
+  function wireBar(goo) {
+    const tabs = () => $$('[role=tab]', goo), name = (t) => t.getAttribute('aria-label').split(',')[0];
+    const mark = (t, n) => { t.setAttribute('data-goo-badge', n); t.setAttribute('aria-label', unread(name(t), n)); };
+    goo.addEventListener('ihui-goo-read', (e) => {
+      const read = tabs()[e.detail.index];
+      read.setAttribute('aria-label', name(read));
+      setTimeout(() => {
+        const t = tabs().find((t) => t !== read && t.getAttribute('aria-selected') !== 'true' && !t.hasAttribute('data-goo-badge') && !$('.g-face', t));
+        if (!t || !goo.isConnected) return;
+        mark(t, '2');
+        setTimeout(() => { if (t.getAttribute('data-goo-badge') === '2') mark(t, '3'); }, 2500);
+      }, 4000);
+    });
+  }
+  const HELLO = { Home: 'What shall we make today?', Chats: 'Pick up where you left off', Library: 'Everything you saved', You: 'Your profile' };
+
+  const TILES = [
+    { size: 'w7 tall', at: 'bottom', name: 'Message box', note: 'Split: to the right while empty, up once you type', html: composer(), wire: (t) => wireComposer($('form', t)) },
+    { size: 'w5 tall', at: 'corner', name: 'Quick actions', note: 'Split: corner, with a gradient',
+      html: split({ look: 'corner', gradient: '', style: styleOf(FILLS.aurora) }, [['pen', 'Write'], ['image', 'Make an image'], ['globe', 'Search the web'], ['mic', 'Talk']]) },
+    { size: 'w7 tall', name: 'Agent answer', note: 'Grow: click the pill', html: grow({}), wire: (t) => wireGrow($('ihui-goo', t)) },
+    { size: 'w5 tall', name: 'App screen', note: 'A message box above a bottom bar',
+      html: `<div class="g-phone"><div class="g-top"><span class="g-round">${I.menu}</span><span class="g-round">${I.compose}</span></div><div class="g-hello">${I.spark}<span>${HELLO.Home}</span></div>${composer()}${bar({ look: 'bar' })}</div>`,
+      wire: (t) => {
+        wireComposer($('form', t));
+        const goo = $('ihui-goo[look=bar]', t);
+        wireBar(goo);
+        goo.addEventListener('ihui-goo-change', (e) => { $('.g-hello span', t).textContent = HELLO[$$('[role=tab]', goo)[e.detail.index].getAttribute('aria-label').split(',')[0]]; });
+      } },
+    { size: 'w12', name: 'Tabs', note: 'Slide: a dot, and a pill whose tabs keep only their icons on a phone',
+      html: `<div class="g-stack">${slide({ look: 'dot' }, ['Fast', 'Balanced', 'Deep'], 'Model')}${slide({ class: 'g-icons' }, ICON_TABS, 'Sections')}</div>` },
+  ];
+  for (const { size, at, name, note, html, wire } of TILES) {
+    const t = document.createElement('section');
+    t.className = `tile ${size}`;
+    t.innerHTML = `<div class="show${at ? ' ' + at : ''}">${html}</div><div class="cap"><p><b>${name}</b>${note}</p></div>`;
+    $('#example-tiles').append(t);
+    wire?.(t);
+  }
+
+  /* ---------- Code for each framework ---------- */
+  const PASCAL = (fw) => fw === 'React' || fw === 'Vue';
+  const KIDS = {
+    split: () => ['<button type="button" data-goo="trigger" aria-label="Add">+</button>', '<button type="button" data-goo="item" aria-label="Photo">📷</button>', '<button type="button" data-goo="item" aria-label="File">📄</button>', '<button type="button" data-goo="item" aria-label="Voice note">🎙️</button>'],
+    grow: () => ['<button type="button" data-goo="pill">Ask about flights</button>', '<div data-goo="body">Your answer</div>'],
+    slide: () => ['Chat', 'Files', 'Agents', 'Settings'].map((t, i) => `<button type="button" role="tab"${i ? '' : ' aria-selected="true"'}>${t}</button>`),
+    // In JSX a bare attribute becomes the text "true", so a dot is written data-goo-badge="".
+    bar: (fw) => [['Home', '🏠'], ['Chats, 3 unread', '💬', '3'], ['Library, unread', '📚', ''], ['You', '🙂']].map(([l, e, b], i) => `<button type="button" role="tab" aria-label="${l}"${i ? '' : ' aria-selected="true"'}${b == null ? '' : b || fw === 'React' ? ` data-goo-badge="${b}"` : ' data-goo-badge'}>${e}</button>`),
+  };
+  /** The tag: opts in order as [name, value], where '' is a bare attribute, and numbers and booleans are bound the framework's way. */
+  const tag = (fw, opts, vars, kids) => {
+    const name = PASCAL(fw) ? 'Goo' : 'ihui-goo', css = Object.entries(vars);
+    const one = ([k, v]) => (v === '' ? ` ${k}` : typeof v === 'string' ? ` ${k}="${v}"` : fw === 'React' ? ` ${k}={${v}}` : fw === 'Vue' ? ` :${k}="${v}"` : fw === 'Angular' && typeof v === 'boolean' ? ` [${k}]="${v}"` : ` ${k}="${v}"`);
+    const style = !css.length ? '' : fw === 'React' ? ` style={{ ${css.map(([k, v]) => `'${k}': '${v}'`).join(', ')} }}` : ` style="${styleOf(vars)}"`;
+    return `<${name}${opts.map(one).join('')}${style}>\n${kids.map((k) => '  ' + k).join('\n')}\n</${name}>`;
+  };
+  const usage = (fw, code) => ({
+    React: `import { Goo } from '@ihateui/react';\n\nexport function Example() {\n  return (\n${indent(code, 4)}\n  );\n}`,
+    Vue: `<script setup>\nimport { Goo } from '@ihateui/vue';\n<\/script>\n\n<template>\n${indent(code, 2)}\n</template>`,
+    Angular: `import { Component } from '@angular/core';\nimport { Goo } from '@ihateui/angular';\n\n@Component({\n  selector: 'app-example',\n  standalone: true,\n  imports: [Goo],\n  template: \`\n${indent(code, 4)}\n  \`,\n})\nexport class Example {}`,
+  })[fw] ?? `${code}\n\n<script type="module">\n  import { defineGoo } from '@ihateui/core';\n  defineGoo();\n<\/script>`;
+  const EVENTS = {
+    React: `import { useState } from 'react';
+import { Goo } from '@ihateui/react';
+
+export function Flights({ findFlights }) {
+  const [open, setOpen] = useState(false);
+  const [state, setState] = useState('');
+  const [answer, setAnswer] = useState('');
+
+  async function onOpenChange(event) {
+    if (!event.detail.open) return setOpen(false); // closing goes ahead
+    event.preventDefault(); // not yet: find the flights first
+    if (state === 'working') return;
+    setState('working');
+    setAnswer(await findFlights());
+    setState('');
+    setOpen(true);
+  }
+
+  return (
+    <Goo type="grow" open={open} state={state} onOpenChange={onOpenChange}>
+      <button type="button" data-goo="pill">Ask about flights</button>
+      <div data-goo="body">
+        <p>{answer}</p>
+        <button type="button" onClick={() => setOpen(false)}>Book</button>
+      </div>
+    </Goo>
+  );
+}`,
+    Vue: `<script setup>
+import { ref } from 'vue';
+import { Goo } from '@ihateui/vue';
+
+const props = defineProps(['findFlights']);
+const open = ref(false);
+const state = ref('');
+const answer = ref('');
+
+async function toggle(event) {
+  if (!event.detail.open) return (open.value = false); // closing goes ahead
+  event.preventDefault(); // not yet: find the flights first
+  if (state.value === 'working') return;
+  state.value = 'working';
+  answer.value = await props.findFlights();
+  state.value = '';
+  open.value = true;
+}
+<\/script>
+
+<template>
+  <Goo type="grow" :open="open" :state="state" @ihui-goo-toggle="toggle">
+    <button type="button" data-goo="pill">Ask about flights</button>
+    <div data-goo="body">
+      <p>{{ answer }}</p>
+      <button type="button" @click="open = false">Book</button>
+    </div>
+  </Goo>
+</template>`,
+    Angular: `import { Component, signal } from '@angular/core';
+import { Goo } from '@ihateui/angular';
+
+@Component({
+  selector: 'app-flights',
+  standalone: true,
+  imports: [Goo],
+  template: \`
+    <ihui-goo type="grow" [open]="open()" [state]="state()" (ihui-goo-toggle)="toggle($event)">
+      <button type="button" data-goo="pill">Ask about flights</button>
+      <div data-goo="body">
+        <p>{{ answer() }}</p>
+        <button type="button" (click)="open.set(false)">Book</button>
+      </div>
+    </ihui-goo>
+  \`,
+})
+export class Flights {
+  open = signal(false);
+  state = signal<'working' | undefined>(undefined);
+  answer = signal('');
+
+  async toggle(event: Event) {
+    const { detail } = event as CustomEvent<{ open: boolean }>;
+    if (!detail.open) return this.open.set(false); // closing goes ahead
+    event.preventDefault(); // not yet: find the flights first
+    if (this.state()) return;
+    this.state.set('working');
+    this.answer.set(await this.findFlights());
+    this.state.set(undefined);
+    this.open.set(true);
+  }
+
+  async findFlights() {
+    return ''; // your own request goes here
+  }
+}`,
+    HTML: `const grow = document.querySelector('ihui-goo[type=grow]');
+
+grow.addEventListener('ihui-goo-toggle', async (event) => {
+  if (!event.detail.open) return; // closing goes ahead
+  event.preventDefault(); // not yet: find the flights first
+  if (grow.state === 'working') return;
+  grow.state = 'working';
+  grow.querySelector('[data-goo=body] p').textContent = await findFlights();
+  grow.state = '';
+  grow.open = true;
+});`,
+  };
+  const NOTES = {
+    HTML: 'This import needs a bundler such as Vite. Without one, copy dist/ihui-goo.min.js from the package and import that file instead.',
+    React: 'Works with React 16.14 to 19 and the Next.js App Router, in a Client Component. Types are included. Every option is a prop; onOpenChange, onSelectedChange and onRead get the event, and ref gives you the element.',
+    Vue: 'Works with Vue 3.2.47 to 3.5. Types are included, and there is no compiler setting to change. Every option is a prop, with v-model:open, v-model:selected and @read.',
+    Angular: 'Works with Angular 16.2 to 22. Add Goo to imports, with no schema needed. Every option is a typed input, with [(open)], [(selected)] and (read).',
+  };
+  const BINDINGS = {
+    React: 'In React: open with onOpenChange (it gets the event, so it can call preventDefault), selected with onSelectedChange, and onRead.',
+    Vue: 'In Vue: v-model:open, v-model:selected and @read. To stop a change, listen to @ihui-goo-toggle and bind :open one way.',
+    Angular: 'In Angular: [(open)], [(selected)] and (read). To stop a change, listen to (ihui-goo-toggle) and bind [open] one way.',
+    HTML: '',
+  };
+  const prompt = (fw, code) => `Add Goo from I Hate UI to my ${fw} app. It is liquid motion for everyday controls: a button that splits into actions, a pill that pours into a card, and tabs whose marker travels as a drop.
+
+Install:
+${install(fw)}
+
+Usage:
+${usage(fw, code)}
+
+${NOTES[fw]}
+
+Options (${{ HTML: 'attributes', Angular: 'inputs' }[fw] ?? 'props'} on <${PASCAL(fw) ? 'Goo' : 'ihui-goo'}>):
+- type: ${TYPES.join(' | ')}
+- look: split: ${LOOKS.split.join(' | ')}; grow: ${LOOKS.grow.join(' | ')}; slide: ${LOOKS.slide.join(' | ')}
+- open: ${fw === 'HTML' ? 'present or absent' : 'true or false'} (split and grow)
+- selected: the index of the chosen tab (slide)
+- state: working (grow), while the app waits
+- gradient: ${fw === 'HTML' ? 'present or absent' : 'true or false'}, a gradient set in space instead of one colour
+- gloss: ${fw === 'HTML' ? '"false" turns it off' : 'true or false'}; on by default, except for the bar look
+- goo: 0.4 to 2, how far pieces reach for each other (default 1)
+- speed: 0.25 to 3 (default 1)
+Children: split: data-goo="trigger" on the button and data-goo="item" on each action; grow: data-goo="pill" and data-goo="body"; slide: role="tab" on each tab, data-goo="off" and data-goo="on" on an outline and a filled icon, data-goo-badge${fw === 'React' ? '=""' : ''} for a dot or data-goo-badge="3" for a count.
+Events: ihui-goo-toggle (detail.open) before a person opens or closes it, and it can be cancelled; ihui-goo-change (detail.index) when a person picks a tab; ihui-goo-read (detail.index, detail.count) when a badge was swallowed. ${BINDINGS[fw]}
+CSS variables: --ihui-goo-fill, --ihui-goo-ink, --ihui-goo-from, --ihui-goo-via, --ihui-goo-to, --ihui-goo-track, --ihui-goo-badge, --ihui-goo-badge-ink
+
+Rules:
+- Give icon-only buttons and tabs an aria-label, and say a badge's count in it, such as "Chats, 3 unread". Change it when ihui-goo-read fires.
+- The actions overflow the element and never push other content, so leave room on the side the look opens to.
+- To do work before a grow opens, cancel ihui-goo-toggle, set state to working, then set open when the work is done.
+- If many glossy elements move at once, set gloss to false on some of them.
+
+Full guide: ${REPO}/blob/main/docs/goo.md`;
+
+  /* ---------- Playground ---------- */
+  const FIRST = { type: 'split', look: 'arc', fill: 'plain', gloss: '', goo: 1, speed: 1 };
+  const TYPE_NOTES = {
+    split: 'Press the button: it splits into drops that pinch off and fly out. At rest each drop stands alone; they join only while they travel. Press again, press Escape or pick one to bring them home.',
+    grow: 'Click the pill: it works for a moment, with a drop slipping out of its end, then pours into the answer card. Click it again, or Book, to drain it back.',
+    slide: 'Pick a tab, or use the arrow keys: the front of the drop runs ahead and the back follows, so it thins as it stretches.',
+  };
+  const LOOK_NOTES = {
+    'split:arc': 'A fan above the button, for a floating button in the middle of the screen.',
+    'split:corner': 'A quarter fan up and to the left, for a floating button in a bottom-right corner.',
+    'split:right': 'A line to the right, for an attach button at the start of an empty message box.',
+    'split:left': 'A line to the left, for a button at the end of a toolbar.',
+    'split:up': 'A stack above the button, for when the space beside it is taken.',
+    'split:down': 'A stack below the button, for a menu in a top bar.',
+    'grow:center': 'The pill sits in the middle of the card.',
+    'grow:left': 'The pill sits on the left, like a folder tab.',
+    'slide:pill': 'A filled marker behind the label, on a soft track.',
+    'slide:bar': 'A bottom bar with any icons. Open Chats or Library: the liquid swallows the badge.',
+    'slide:dot': 'A small drop under the label. On long jumps it can split in two and join again.',
+  };
+  const FILL_NOTES = {
+    plain: 'Your text colour at about 12%, so it follows light and dark by itself. Quiet, for things inside other UI.',
+    brand: 'One accent colour: set --ihui-goo-fill and --ihui-goo-ink.',
+    aurora: 'A gradient set in space, not on each drop, so a drop changes colour as it travels.',
+    lagoon: 'The same idea, cooler. The colours stay put and the liquid moves through them.',
+  };
+  // The stage centres the button; a look that opens to one side needs room on that side.
+  const SHIFT = { right: '-110px 0', left: '110px 0', up: '0 110px', down: '0 -110px', corner: '70px 70px' };
+
+  const set = { ...FIRST }, params = new URLSearchParams(location.search), stage = $('#stage');
+  const range = (v) => (v >= 0.5 && v <= 2 ? Number(v) : null);
+  if (TYPES.includes(params.get('type'))) set.type = params.get('type');
+  set.look = LOOKS[set.type].includes(params.get('look')) ? params.get('look') : LOOKS[set.type][0];
+  if (Object.keys(FILLS).includes(params.get('fill'))) set.fill = params.get('fill');
+  if (['on', 'off'].includes(params.get('gloss'))) set.gloss = params.get('gloss');
+  set.goo = range(params.get('goo')) ?? 1;
+  set.speed = range(params.get('speed')) ?? 1;
+
+  const glossDefault = () => set.look !== 'bar';
+  const glossOn = () => (set.gloss ? set.gloss === 'on' : glossDefault());
+  /** The options beyond the children, in the order the code shows them. */
+  const options = () => [
+    set.type !== 'split' && ['type', set.type],
+    set.look !== LOOKS[set.type][0] && ['look', set.look],
+    isGradient(set.fill) && ['gradient', ''],
+    glossOn() !== glossDefault() && ['gloss', glossOn()],
+    set.goo !== 1 && ['goo', set.goo],
+    set.speed !== 1 && ['speed', set.speed],
+    set.type === 'slide' && ['aria-label', set.look === 'bar' ? 'Main' : 'Sections'],
+  ].filter(Boolean);
+  const kids = (fw) => (set.type === 'slide' ? KIDS[set.look === 'bar' ? 'bar' : 'slide'](fw) : KIDS[set.type](fw));
+
+  const looks = () => { $('#panel [data-key=look]').innerHTML = LOOKS[set.type].map((v) => `<button type="button" data-value="${v}">${cap(v)}</button>`).join(''); };
+  for (const key of ['type', 'fill', 'gloss']) $(`#panel [data-key=${key}]`).innerHTML = { type: TYPES, fill: Object.keys(FILLS), gloss: ['on', 'off'] }[key].map((v) => `<button type="button" data-value="${v}">${cap(v)}</button>`).join('');
+  looks();
+
+  let fw = frameworks($('#fw'), (v) => { fw = v; codes(); }), snippet = '', mounted = '', goo = null;
+  const codes = () => {
+    snippet = tag(fw, options(), FILLS[set.fill], kids(fw));
+    showCode($('#code'), snippet);
+    showCode($('#npm'), install(fw));
+    showCode($('#usage'), usage(fw, tag(fw, [['look', 'up']], {}, KIDS.split(fw))));
+    showCode($('#events-code'), EVENTS[fw]);
+    $('#note').textContent = NOTES[fw];
+  };
+  const render = () => {
+    // A new element only when what it shows changes; goo and speed are set on the one there, so the sliders feel live.
+    const key = `${set.type} ${set.look} ${set.fill} ${glossOn()}`;
+    if (key !== mounted) {
+      mounted = key;
+      const a = { look: set.look, gradient: isGradient(set.fill) ? '' : null, gloss: glossOn() === glossDefault() ? null : String(glossOn()), style: styleOf(FILLS[set.fill]) || null };
+      stage.innerHTML = set.type === 'split' ? split(a) : set.type === 'grow' ? grow(a) : set.look === 'bar' ? `<div class="g-bar">${bar(a)}</div>` : slide({ ...a, class: 'g-icons' }, ICON_TABS, 'Sections');
+      goo = $('ihui-goo', stage);
+      if (set.type === 'split') goo.style.translate = SHIFT[set.look] ?? '';
+      if (set.type === 'grow') wireGrow(goo);
+      if (set.look === 'bar') wireBar(goo);
+    }
+    for (const k of ['goo', 'speed']) set[k] === 1 ? goo.removeAttribute(k) : goo.setAttribute(k, set[k]);
+    const shown = { type: set.type, look: set.look, fill: set.fill, gloss: glossOn() ? 'on' : 'off' };
+    $$('#panel [data-key] button').forEach((b) => b.setAttribute('aria-pressed', String(shown[b.parentElement.dataset.key] === b.dataset.value)));
+    $('#type-note').textContent = TYPE_NOTES[set.type];
+    $('#look-note').textContent = LOOK_NOTES[`${set.type}:${set.look}`];
+    $('#fill-note').textContent = FILL_NOTES[set.fill];
+    $('#amount').value = set.goo; $('#amount').nextElementSibling.value = `${set.goo}×`;
+    $('#pace').value = set.speed; $('#pace').nextElementSibling.value = `${set.speed}×`;
+    const q = new URLSearchParams(Object.entries({ ...set, look: set.look === LOOKS[set.type][0] ? FIRST.look : set.look }).filter(([k, v]) => v !== FIRST[k])).toString();
+    try { history.replaceState(null, '', (q ? `?${q}` : location.pathname) + location.hash); } catch { /* Safari limits how often this may run; the next change catches up */ }
+    codes();
+  };
+  $('#panel').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-key] button');
+    if (!b) return;
+    const key = b.parentElement.dataset.key, v = b.dataset.value;
+    if (key !== 'type') set[key] = v;
+    else if (v !== set.type) { set.type = v; set.look = LOOKS[v][0]; looks(); }
+    render();
+  });
+  $('#amount').addEventListener('input', (e) => { set.goo = Number(e.target.value); render(); });
+  $('#pace').addEventListener('input', (e) => { set.speed = Number(e.target.value); render(); });
+  $('#reset').addEventListener('click', () => { Object.assign(set, FIRST); looks(); render(); });
+
+  $('#copy-prompt').addEventListener('click', (e) => copy(e.target, prompt(fw, snippet)));
+  showCode($('#colour-code'), `/* Your brand colour */
+ihui-goo.brand { --ihui-goo-fill: #c2255c; --ihui-goo-ink: #fff; }
+
+/* Aurora: add the gradient attribute */
+ihui-goo.aurora { --ihui-goo-from: #4f35d9; --ihui-goo-via: #b0246e; --ihui-goo-to: #d1462a; --ihui-goo-ink: #fff; }
+
+/* Lagoon: cooler */
+ihui-goo.lagoon { --ihui-goo-from: #0b7a83; --ihui-goo-via: #2f56d9; --ihui-goo-to: #6b3ad6; --ihui-goo-ink: #fff; }`);
+  $('#full').href = `${REPO}/blob/main/docs/goo.md`;
+  render(); views();
+</script>
+</body>
+</html>

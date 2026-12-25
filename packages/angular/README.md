@@ -1,6 +1,6 @@
 # @ihateui/angular
 
-Angular components for AI apps: `<ihui-beam>`, an animated border light for prompt boxes, cards and buttons, `<ihui-orb>`, a small sign of what your AI is doing, `<ihui-wave>`, which carries one view into the next, and `<ihui-goo>`, liquid menus, cards and tabs. Works with Angular 16.2 to 22. Types are included.
+Angular components for AI apps: `<ihui-beam>`, an animated border light for prompt boxes, cards and buttons, `<ihui-orb>`, a small sign of what your AI is doing, `<ihui-wave>`, which carries one view into the next, `<ihui-goo>`, liquid menus, cards and tabs, and `<ihui-vox>`, light that rises with a voice. Works with Angular 16.2 to 22. Types are included.
 
 **Alpha:** names and defaults may still change between versions, so pin the exact one you use.
 
@@ -166,6 +166,44 @@ export class Sections {
 | `(read)` | A badge was swallowed, with `event.detail.index` and `event.detail.count` | none |
 
 To keep it closed while your app works, bind `[open]` one way and call `event.preventDefault()` in `(ihui-goo-toggle)`. Say a badge's count in the tab's `aria-label`, in your app's language. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/goo.md), which covers colours, badges and accessibility.
+
+## Vox
+
+Light for voice interfaces. It rises from the edge of the surface while someone talks, runs along it while the AI thinks, and ripples outward when the AI answers.
+
+```ts
+import { Component, Input } from '@angular/core';
+import { Vox } from '@ihateui/angular';
+
+@Component({
+  selector: 'app-composer',
+  standalone: true,
+  imports: [Vox],
+  template: `
+    <ihui-vox [stream]="mic" [state]="busy ? 'thinking' : mic ? 'listening' : 'idle'">
+      <p data-vox="clear">Ask anything</p>
+    </ihui-vox>
+  `,
+})
+export class Composer {
+  @Input() mic: MediaStream | null = null;
+  @Input() busy = false;
+}
+```
+
+| Input | Values | Default |
+|---|---|---|
+| `look` | `glow`, `ridge`, `dots` | `glow` |
+| `state` | `idle`, `listening`, `thinking`, `speaking`, `off` | `idle` |
+| `palette` | `spectrum`, `aurora`, `ember`, `iris`, `mono` | `spectrum` |
+| `theme` | `dark`, `light` | read from the background |
+| `strength` | 0.2 to 2: how bright | `1` |
+| `rise` | 0.3 to 2.5: how high | `1` |
+| `sensitivity` | 0.2 to 4: raise it for a quiet source | `1` |
+| `stream` | A `MediaStream` with sound, such as a microphone or a call | none |
+| `level` | 0 to 1, or a function that returns it, read once per frame | `0` |
+
+Vox never asks for the microphone and never stops it: your app does both. Put `data-vox="clear"` on text the light can reach, so it stays readable, and say the state in words too. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/vox.md), which covers calls, colours and accessibility.
 
 ## Licence
 

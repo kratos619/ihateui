@@ -284,3 +284,32 @@ ihui-goo [data-lit] .g-face { box-shadow: 0 0 0 2px var(--page), 0 0 0 3.5px cur
 @media (prefers-reduced-motion: reduce) { .g-spin { animation: none; } }
 @media (max-width: 640px) { .g-stage { min-height: 520px; padding: 40px 14px; } }
 @media (max-width: 520px) { ihui-goo.g-icons .g-t { display: none; } }
+
+/* ---------- Vox page: the surfaces. Each one is an <ihui-vox>: it carries the background, and the light sits between that and the content (v- keeps it apart) ---------- */
+.v-tiles .show { padding: 48px 24px 32px; } .v-tiles .tall2 { grid-row: span 2; }
+.v-stage { min-height: 660px; padding: 40px 24px; }
+.panel .v-note { margin-top: 8px; font-size: 14px; line-height: 1.45; } .panel .v-note.err { color: var(--danger); }
+.v-sliders { display: grid; gap: 14px; } .v-sliders .slide { grid-template-columns: 74px 1fr 42px; }
+.v-input, .v-phone, .v-card, .v-pill { box-sizing: border-box; background: var(--card); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 9%, transparent); font-size: 15px; text-align: left; }
+.v-round, .v-chip { background: color-mix(in srgb, var(--chip) 74%, transparent); color: var(--text); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.v-round { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; transition: background .2s, color .2s; } .v-round svg { width: 19px; height: 19px; }
+.v-round:hover { background: color-mix(in srgb, var(--text) 18%, transparent); } .v-round.on { background: var(--text); color: var(--card); } .v-round.end { background: #d92d3f; color: #fff; }
+.v-chip { display: inline-flex; align-items: center; height: 40px; margin-left: auto; padding: 0 15px; border-radius: 99px; font: 500 14px/1 "Instrument Sans", sans-serif; white-space: nowrap; }
+.v-row { display: flex; align-items: center; gap: 8px; }
+.v-said { text-wrap: pretty; } .v-said span { display: inline-block; white-space: pre; animation: v-said .38s cubic-bezier(.2, .7, .3, 1) both; } .v-said.off { color: var(--dim); }
+@keyframes v-said { from { opacity: 0; filter: blur(5px); translate: 0 4px; } }
+.v-input { display: grid; grid-template-rows: 1fr auto; gap: 14px; width: min(460px, 100%); min-height: 124px; padding: 18px 12px 12px; border-radius: 26px; } .v-input .v-said { padding: 0 8px; min-height: 24px; }
+.v-phone { display: grid; grid-template-rows: auto 1fr auto; width: 300px; max-width: 100%; height: 580px; padding: 18px 16px 22px; border-radius: 46px; background: var(--page); }
+.v-phone .v-top { display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: var(--dim); } .v-phone .v-top b { color: var(--text); font-weight: 600; }
+.v-phone .v-said { align-self: center; margin-bottom: 40px; padding: 0 6px; text-align: center; font-size: 21px; font-weight: 500; line-height: 1.32; }
+.v-phone .v-row { justify-content: center; gap: 16px; } .v-phone .v-round { width: 54px; height: 54px; } .v-phone .v-round svg { width: 23px; height: 23px; }
+.v-card { display: grid; justify-items: center; gap: 4px; width: min(400px, 100%); padding: 30px 24px 26px; border-radius: 30px; text-align: center; }
+.v-card .v-face { display: grid; place-items: center; width: 68px; height: 68px; margin-bottom: 10px; border-radius: 50%; background: var(--chip); font: 600 23px/1 "Instrument Sans", sans-serif; }
+.v-card b { font-size: 18px; font-weight: 600; } .v-card .v-sub { color: var(--dim); font-size: 14px; font-variant-numeric: tabular-nums; }
+.v-card .v-said { min-height: 3em; margin: 14px 0 18px; max-width: 30ch; line-height: 1.5; } .v-card .v-row { gap: 14px; } .v-card .v-round { width: 48px; height: 48px; }
+.v-pill { display: inline-flex; align-items: center; gap: 12px; width: 248px; height: 56px; padding: 0 8px 0 20px; border-radius: 28px; font-weight: 500; } .v-pill .v-round { margin-left: auto; }
+.v-pill time { color: var(--dim); font-variant-numeric: tabular-nums; }
+.v-pill .v-rec { width: 9px; height: 9px; border-radius: 50%; background: #ff4d5e; animation: v-rec 1.6s ease-in-out infinite; } @keyframes v-rec { 50% { opacity: .3; } }
+@media (max-width: 960px) { .v-tiles .tall2 { grid-row: auto; } }
+@media (max-width: 640px) { .v-stage { min-height: 620px; padding: 24px 14px; } .v-tiles .show { padding: 32px 14px 24px; } }
+@media (prefers-reduced-motion: reduce) { .v-said span, .v-pill .v-rec { animation: none; } }

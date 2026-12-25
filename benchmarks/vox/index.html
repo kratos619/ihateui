@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ihui-vox test page</title>
+<link rel="icon" href="data:,">
+<style>
+  html { color-scheme: dark; }
+  body { margin: 0; padding: 24px; font: 15px/1.4 system-ui, sans-serif; background: #14121a; color: #f3eef5; }
+  body.light { background: #f1edf3; color: #1d1820; }
+  html:has(body.light) { color-scheme: light; }
+  main { display: flex; flex-wrap: wrap; gap: 20px; }
+  ihui-vox { width: 460px; max-width: 100%; height: 124px; box-sizing: border-box; padding: 16px 20px; border-radius: 26px; background: #2b1e27; }
+  .light ihui-vox { background: #fff; }
+  ihui-vox.pill { width: 248px; height: 56px; padding: 18px; border-radius: 28px; line-height: 20px; }
+  ihui-vox.card { width: 400px; height: 330px; padding: 190px 60px 0; }
+  ihui-vox p { margin: 0; width: fit-content; }
+  .dim { opacity: .72; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main id="host"></main>
+<script type="module">
+// ?look=&state=&palette=&strength=&rise=&theme=dark|light&n=<count>&level=<0..1>&shape=pill|card&hidden
+import { defineVox } from '/packages/core/dist/ihui-vox.min.js';
+
+const q = new URLSearchParams(location.search), host = document.getElementById('host');
+if (q.get('theme') === 'light') document.body.className = 'light';
+const add = (over = {}) => {
+  const el = document.createElement('ihui-vox');
+  for (const k of ['look', 'state', 'palette', 'strength', 'rise']) if (over[k] || q.get(k)) el.setAttribute(k, over[k] || q.get(k));
+  el.className = [over.shape || q.get('shape') || '', q.has('hidden') ? 'hidden' : ''].join(' ').trim();
+  el.innerHTML = '<p data-vox="clear">Meet me by the north exit.</p>';
+  el.level = over.level ?? +(q.get('level') ?? 0.7);
+  host.append(el);
+  return el;
+};
+for (let i = 0; i < +(q.get('n') ?? 1); i++) add();
+defineVox();
+Object.assign(window, { add, ready: true });
+</script>
+</body>
+</html>

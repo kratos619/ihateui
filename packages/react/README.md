@@ -1,6 +1,6 @@
 # @ihateui/react
 
-React components for AI apps: `<Beam>`, an animated border light for prompt boxes, cards and buttons, `<Orb>`, a small sign of what your AI is doing, `<Wave>`, which carries one view into the next, and `<Goo>`, liquid menus, cards and tabs. Works with React 16.14 to 19 and the Next.js App Router. Types are included.
+React components for AI apps: `<Beam>`, an animated border light for prompt boxes, cards and buttons, `<Orb>`, a small sign of what your AI is doing, `<Wave>`, which carries one view into the next, `<Goo>`, liquid menus, cards and tabs, and `<Vox>`, light that rises with a voice. Works with React 16.14 to 19 and the Next.js App Router. Types are included.
 
 **Alpha:** names and defaults may still change between versions, so pin the exact one you use.
 
@@ -141,6 +141,36 @@ export function Sections() {
 | `onRead` | A badge was swallowed, with `event.detail.index` and `event.detail.count` | none |
 
 For a dot, write `data-goo-badge=""`: a bare attribute in JSX becomes the text "true". Say a badge's count in the tab's `aria-label`, in your app's language. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/goo.md), which covers colours, badges and accessibility.
+
+## Vox
+
+Light for voice interfaces. It rises from the edge of the surface while someone talks, runs along it while the AI thinks, and ripples outward when the AI answers.
+
+```jsx
+import { Vox } from '@ihateui/react';
+
+export function Composer({ mic, busy }) {
+  return (
+    <Vox stream={mic} state={busy ? 'thinking' : mic ? 'listening' : 'idle'}>
+      <p data-vox="clear">Ask anything</p>
+    </Vox>
+  );
+}
+```
+
+| Prop | Values | Default |
+|---|---|---|
+| `look` | `glow`, `ridge`, `dots` | `glow` |
+| `state` | `idle`, `listening`, `thinking`, `speaking`, `off` | `idle` |
+| `palette` | `spectrum`, `aurora`, `ember`, `iris`, `mono` | `spectrum` |
+| `theme` | `dark`, `light` | read from the background |
+| `strength` | 0.2 to 2: how bright | `1` |
+| `rise` | 0.3 to 2.5: how high | `1` |
+| `sensitivity` | 0.2 to 4: raise it for a quiet source | `1` |
+| `stream` | A `MediaStream` with sound, such as a microphone or a call | none |
+| `level` | 0 to 1, or a function that returns it, read once per frame | `0` |
+
+Vox never asks for the microphone and never stops it: your app does both. Put `data-vox="clear"` on text the light can reach, so it stays readable, and say the state in words too. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/vox.md), which covers calls, colours and accessibility.
 
 ## Licence
 

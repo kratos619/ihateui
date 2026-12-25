@@ -20,6 +20,7 @@ An independent, web-first component library for expressive, customizable UI moti
 - [`<ihui-orb>`](docs/orb.md): a small orb of fine dots that shows what your AI is doing. In the same packages.
 - [`<ihui-wave>`](docs/wave.md): carries one view into the next with a wave of glass and coloured light, from where it was pressed. In the same packages.
 - [`<ihui-goo>`](docs/goo.md): liquid motion for a menu button, a status card or tabs, whose marker swallows unread badges. In the same packages.
+- [`<ihui-vox>`](docs/vox.md): light that rises from the edge of a chat input, a call card or a screen with a voice. In the same packages.
 
 ## Status
 

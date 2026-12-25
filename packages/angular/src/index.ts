@@ -6,9 +6,11 @@ export type { BeamPalette, BeamState, BeamVariant, IhuiBeam } from '@ihateui/cor
 export type { IhuiOrb, OrbPalette, OrbState, OrbVariant } from '@ihateui/core';
 export type { IhuiWave, WavePalette, WaveTone, WaveType } from '@ihateui/core';
 export type { GooChangeDetail, GooLook, GooReadDetail, GooToggleDetail, GooType, GrowLook, IhuiGoo, SlideLook, SplitLook } from '@ihateui/core';
+export type { IhuiVox, VoxLevel, VoxLook, VoxPalette, VoxState, VoxTheme } from '@ihateui/core';
 export { Orb } from './orb.js';
 export { Wave } from './wave.js';
 export { Goo } from './goo.js';
+export { Vox } from './vox.js';
 
 /** Typed `<ihui-beam>` for Angular templates: add `Beam` to `imports`. No schema and no registration needed. */
 @Component({

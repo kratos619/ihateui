@@ -6,8 +6,9 @@ Native custom elements for AI apps, with no dependencies. They work in plain HTM
 - **Orb**, `<ihui-orb>`: a small orb of fine dots that shows what your AI is doing. About 10 KB gzipped.
 - **Wave**, `<ihui-wave>`: carries one view into the next with a wave of glass and coloured light, from where it was pressed. About 15 KB gzipped.
 - **Goo**, `<ihui-goo>`: liquid motion for a menu button, a status card or tabs, whose marker swallows unread badges. Under 10 KB gzipped.
+- **Vox**, `<ihui-vox>`: light that rises from the edge of a surface with a voice. Under 10 KB gzipped.
 
-With a bundler you only ship the ones you use. Without one, each has its own file: `dist/ihui.min.js` is Beam, `dist/ihui-orb.min.js` is Orb, `dist/ihui-wave.min.js` is Wave and `dist/ihui-goo.min.js` is Goo.
+With a bundler you only ship the ones you use. Without one, each has its own file: `dist/ihui.min.js` is Beam, `dist/ihui-orb.min.js` is Orb, `dist/ihui-wave.min.js` is Wave, `dist/ihui-goo.min.js` is Goo and `dist/ihui-vox.min.js` is Vox.
 
 **Alpha:** names and defaults may still change between versions, so pin the exact one you use.
 
@@ -109,6 +110,33 @@ Your own buttons go inside, with any icon, and the liquid is drawn under them.
 - **Your colours:** one colour or a gradient, through CSS variables. With no setup it follows the page
 
 Say a badge's count in the tab's `aria-label`, in your app's language. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/goo.md), which covers colours, badges and accessibility.
+
+## Vox
+
+```js
+import { defineVox } from '@ihateui/core';
+
+defineVox();
+```
+
+```html
+<ihui-vox state="listening">
+  <p data-vox="clear">Ask anything</p>
+</ihui-vox>
+```
+
+```js
+vox.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+```
+
+It is the surface itself: give it your background, corners and padding.
+
+- **Three looks:** `glow`, `ridge` and `dots`
+- **Five states:** `idle`, `listening`, `thinking`, `speaking` and `off`
+- **Any voice:** a microphone, a call, or a number you measure yourself
+- **Your colours:** five palettes, or your own through CSS variables
+
+Vox never asks for the microphone and never stops it: your app does both. Put `data-vox="clear"` on text the light can reach, so it stays readable, and say the state in words too. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/vox.md), which covers calls, colours and accessibility.
 
 ## Licence
 

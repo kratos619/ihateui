@@ -313,3 +313,18 @@ ihui-goo [data-lit] .g-face { box-shadow: 0 0 0 2px var(--page), 0 0 0 3.5px cur
 @media (max-width: 960px) { .v-tiles .tall2 { grid-row: auto; } }
 @media (max-width: 640px) { .v-stage { min-height: 620px; padding: 24px 14px; } .v-tiles .show { padding: 32px 14px 24px; } }
 @media (prefers-reduced-motion: reduce) { .v-said span, .v-pill .v-rec { animation: none; } }
+
+/* ---------- Halo page (h-); its phone, round buttons, spoken words, notes and sliders are the Vox page's ---------- */
+.h-tiles .show { padding: 48px 20px 32px; } .h-tiles .tall2 { grid-row: span 2; } .h-look .show { min-height: 300px; }
+/* the controls are taller than the screen: the ring stays in sight beside them (clip, because hidden would stop sticky) */
+.h-stage { min-height: 560px; padding: 160px 24px; overflow: clip; place-items: start center; } .h-stage ihui-halo { position: sticky; top: calc(50vh - 120px); } .h-stage[data-surface=dark] { background: #17121a; } .h-stage[data-surface=light] { background: #fff; }
+.h-stage ihui-halo .v-round { width: 56px; height: 56px; } .h-stage ihui-halo .v-round svg { width: 24px; height: 24px; } .h-stage .v-round[hidden] { display: none; }
+.v-sliders .slide[hidden] { display: none; }
+.h-fine summary { min-height: 34px; line-height: 34px; font-size: 14px; font-weight: 500; cursor: pointer; } .h-fine .v-sliders { margin-top: 10px; }
+.h-phone { grid-template-rows: auto 1fr auto auto; justify-items: center; overflow: hidden; } .h-phone .v-top { justify-self: stretch; } .h-phone ihui-halo { align-self: center; } .h-phone .v-said { min-height: 5.3em; margin-bottom: 12px; font-size: 19px; }
+.h-box { display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: min(440px, 100%); min-height: 76px; padding: 12px 16px 12px 24px; border-radius: 38px; background: var(--card); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 9%, transparent); font-size: 15px; } .h-box .v-said { flex: 1; } .h-box .v-round { width: 34px; height: 34px; } .h-box .v-round svg { width: 17px; height: 17px; }
+.h-call { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; width: 100%; max-width: 460px; } .h-who { display: grid; justify-items: center; gap: 8px; font-size: 14px; color: var(--dim); transition: color .3s; } .h-who.on { color: var(--text); }
+.h-face { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--chip); color: var(--text); font: 600 16px/1 "Instrument Sans", sans-serif; } .h-face.lg { width: 92px; height: 92px; font-size: 27px; }
+.h-lines { display: grid; gap: 26px; font-weight: 500; } .h-lines p { display: flex; align-items: center; gap: 16px; }
+@media (max-width: 960px) { .h-tiles .tall2 { grid-row: auto; } }
+@media (max-width: 640px) { .h-stage { min-height: 440px; padding: 100px 14px; } .h-tiles .show { padding: 40px 12px 28px; } .h-call { gap: 4px; } }

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:">
+<title>ihui-halo under a strict Content Security Policy</title>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<ihui-halo state="listening" theme="dark"><button type="button">Talk</button></ihui-halo>
+<script type="module" src="csp.js"></script>
+</body>
+</html>

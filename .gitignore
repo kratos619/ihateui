@@ -36,6 +36,7 @@ benchmark-results/
 benchmarks/wave/results/
 benchmarks/goo/results/
 benchmarks/vox/results/
+benchmarks/halo/results/
 # Editor and OS files
 .DS_Store
 .idea/
@@ -59,4 +60,5 @@ site/ihui-orb.min.js
 site/ihui-wave.min.js
 site/ihui-goo.min.js
 site/ihui-vox.min.js
+site/ihui-halo.min.js
 graphify-out

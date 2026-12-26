@@ -8,6 +8,7 @@ export type { IhuiOrb, OrbPalette, OrbState, OrbVariant } from '@ihateui/core';
 export type { IhuiWave, WavePalette, WaveTone, WaveType } from '@ihateui/core';
 export type { GooChangeDetail, GooLook, GooReadDetail, GooToggleDetail, GooType, GrowLook, IhuiGoo, SlideLook, SplitLook } from '@ihateui/core';
 export type { IhuiVox, VoxLevel, VoxLook, VoxPalette, VoxState, VoxTheme } from '@ihateui/core';
+export type { HaloLevel, HaloLook, HaloMood, HaloPalette, HaloState, HaloTheme, IhuiHalo } from '@ihateui/core';
 export { Orb } from './orb.js';
 export type { OrbProps } from './orb.js';
 export { Wave } from './wave.js';
@@ -16,6 +17,8 @@ export { Goo } from './goo.js';
 export type { GooProps } from './goo.js';
 export { Vox } from './vox.js';
 export type { VoxProps } from './vox.js';
+export { Halo } from './halo.js';
+export type { HaloProps } from './halo.js';
 
 export interface BeamProps {
   /** The look of the light. Default `glow`. */

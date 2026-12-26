@@ -34,7 +34,7 @@ for m in react react-dom @types/react; do ln -s "$root/packages/react/node_modul
 # ponytail: ESM consumer only; the package is ESM-only (D-007). CJS require() under node16 resolution is unsupported, by design.
 echo '{ "type": "module" }' > "$app/package.json"
 cat > "$app/consumer.ts" <<'EOF'
-import { define, defineBeam, defineGoo, defineOrb, defineVox, defineWave, IhuiBeam, IhuiGoo, IhuiOrb, IhuiVox, IhuiWave, type VoxLevel, type VoxState, type BeamPalette, type BeamVariant, type GooLook, type GooReadDetail, type GooType, type OrbState, type WaveType } from '@ihateui/core';
+import { define, defineBeam, defineGoo, defineHalo, defineOrb, defineVox, defineWave, IhuiBeam, IhuiGoo, IhuiHalo, IhuiOrb, IhuiVox, IhuiWave, type HaloLevel, type HaloMood, type HaloState, type VoxLevel, type VoxState, type BeamPalette, type BeamVariant, type GooLook, type GooReadDetail, type GooType, type OrbState, type WaveType } from '@ihateui/core';
 class X extends HTMLElement {}
 define('ihui-x', X);
 defineBeam();
@@ -118,10 +118,32 @@ void vs;
 void vl;
 // @ts-expect-error: not a look
 vox.look = 'veil';
+defineHalo();
+const halo: IhuiHalo = document.createElement('ihui-halo');
+halo.look = 'silk';
+halo.palette = 'mono';
+halo.mood = 'calm';
+halo.theme = null;
+halo.size = 200;
+halo.rings = 12;
+halo.twist = 2;
+halo.open = 1.4;
+halo.level = () => 0.5;
+halo.direction = -0.5;
+halo.stream = new MediaStream();
+halo.stream = null;
+const hs: HaloState = halo.state;
+const hl: HaloLevel = halo.level;
+const hm: HaloMood | null = halo.mood;
+void hs;
+void hl;
+void hm;
+// @ts-expect-error: not a look
+halo.look = 'veil';
 EOF
 cat > "$app/consumer-react.tsx" <<'EOF'
 import { createRef } from 'react';
-import { Beam, Goo, Orb, Vox, Wave, type BeamProps, type IhuiBeam, type IhuiGoo, type IhuiOrb, type IhuiVox, type IhuiWave } from '@ihateui/react';
+import { Beam, Goo, Halo, Orb, Vox, Wave, type BeamProps, type IhuiBeam, type IhuiGoo, type IhuiHalo, type IhuiOrb, type IhuiVox, type IhuiWave } from '@ihateui/react';
 const ref = createRef<IhuiBeam>();
 const props: BeamProps = { palette: 'aurora', drift: true };
 export const ok = <Beam ref={ref} {...props} variant="glow" state="working" className="x" style={{ '--ihui-beam-glow': 0.2 }}>Hi</Beam>;
@@ -152,6 +174,13 @@ export const vox = (
 );
 // @ts-expect-error: not a state
 export const badVox = <Vox state="busy" />;
+export const halo = (
+  <Halo ref={createRef<IhuiHalo>()} look="mono" state="listening" mood="calm" size={96} open={1.4} level={() => 0.5} direction={-0.5} stream={null} style={{ '--ihui-halo-from': '#0af' }}>
+    <button type="button">Talk</button>
+  </Halo>
+);
+// @ts-expect-error: not a mood
+export const badHalo = <Halo mood="angry" />;
 EOF
 
 tsc49="$root/node_modules/typescript-4.9/bin/tsc"
@@ -166,15 +195,15 @@ node "$tsc49" --noEmit --strict --skipLibCheck --jsx react-jsx --target es2017 -
 node "$tsc6"  --noEmit --strict --skipLibCheck --jsx react-jsx --target es2017 --module esnext --moduleResolution bundler --lib es2017,dom "$app/consumer-react.tsx"
 
 echo "== Node import without DOM (SSR-safe)"
-(cd "$app" && node --input-type=module -e "import { define, defineBeam, defineGoo, defineOrb, defineVox, defineWave, IhuiBeam, IhuiGoo, IhuiOrb, IhuiVox, IhuiWave } from '@ihateui/core'; define('ihui-x', class {}); defineBeam(); defineOrb(); defineWave(); defineGoo(); defineVox(); console.log('ok', typeof IhuiBeam, typeof IhuiOrb, typeof IhuiWave, typeof IhuiGoo, typeof IhuiVox)")
-(cd "$app" && node --input-type=module -e "import { createElement } from 'react'; import { renderToString } from 'react-dom/server'; import { Beam, Goo, Orb, Vox, Wave } from '@ihateui/react'; console.log('ok', renderToString(createElement(Beam, { state: 'working' }, 'Hi')), renderToString(createElement(Orb, { state: 'solving', level: 0.5 })), renderToString(createElement(Wave, { revealed: false, tone: 'success' }, 'Hi')), renderToString(createElement(Goo, { type: 'slide', gloss: false }, 'Hi')), renderToString(createElement(Vox, { state: 'listening', level: 0.5 }, 'Hi')))")
-(cd "$app" && node --input-type=module -e "import { createSSRApp, h } from 'vue'; import { renderToString } from 'vue/server-renderer'; import { Beam, Goo, Orb, Vox, Wave } from '@ihateui/vue'; console.log('ok', await renderToString(createSSRApp({ render: () => [h(Beam, { state: 'working' }, () => 'Hi'), h(Orb, { state: 'solving', level: 0.5 }), h(Wave, { revealed: false, tone: 'success' }, () => 'Hi'), h(Goo, { type: 'slide', gloss: false }, () => 'Hi'), h(Vox, { state: 'listening', level: 0.5 }, () => 'Hi')] })))")
+(cd "$app" && node --input-type=module -e "import { define, defineBeam, defineGoo, defineHalo, defineOrb, defineVox, defineWave, IhuiBeam, IhuiGoo, IhuiHalo, IhuiOrb, IhuiVox, IhuiWave } from '@ihateui/core'; define('ihui-x', class {}); defineBeam(); defineOrb(); defineWave(); defineGoo(); defineVox(); defineHalo(); console.log('ok', typeof IhuiBeam, typeof IhuiOrb, typeof IhuiWave, typeof IhuiGoo, typeof IhuiVox, typeof IhuiHalo)")
+(cd "$app" && node --input-type=module -e "import { createElement } from 'react'; import { renderToString } from 'react-dom/server'; import { Beam, Goo, Halo, Orb, Vox, Wave } from '@ihateui/react'; console.log('ok', renderToString(createElement(Beam, { state: 'working' }, 'Hi')), renderToString(createElement(Orb, { state: 'solving', level: 0.5 })), renderToString(createElement(Wave, { revealed: false, tone: 'success' }, 'Hi')), renderToString(createElement(Goo, { type: 'slide', gloss: false }, 'Hi')), renderToString(createElement(Vox, { state: 'listening', level: 0.5 }, 'Hi')), renderToString(createElement(Halo, { state: 'listening', open: 1.4, level: 0.5 }, 'Hi')))")
+(cd "$app" && node --input-type=module -e "import { createSSRApp, h } from 'vue'; import { renderToString } from 'vue/server-renderer'; import { Beam, Goo, Halo, Orb, Vox, Wave } from '@ihateui/vue'; console.log('ok', await renderToString(createSSRApp({ render: () => [h(Beam, { state: 'working' }, () => 'Hi'), h(Orb, { state: 'solving', level: 0.5 }), h(Wave, { revealed: false, tone: 'success' }, () => 'Hi'), h(Goo, { type: 'slide', gloss: false }, () => 'Hi'), h(Vox, { state: 'listening', level: 0.5 }, () => 'Hi'), h(Halo, { state: 'listening', open: 1.4, level: 0.5 }, () => 'Hi')] })))")
 
 echo "== sizes (bytes: raw / gzip)"
 for f in "$app"/node_modules/@ihateui/core/dist/*.js; do
   printf '%s %s / %s\n' "$(basename "$f")" "$(wc -c < "$f" | tr -d ' ')" "$(gzip -c "$f" | wc -c | tr -d ' ')"
 done
-for pair in ihui:5120 ihui-orb:10240 ihui-wave:16384 ihui-goo:10240 ihui-vox:10240; do
+for pair in ihui:5120 ihui-orb:10240 ihui-wave:16384 ihui-goo:10240 ihui-vox:10240 ihui-halo:12288; do
   f="${pair%:*}.min.js"; max=${pair#*:}
   gz=$(gzip -c "$app/node_modules/@ihateui/core/dist/$f" | wc -c | tr -d ' ')
   [ "$gz" -le "$max" ] || { echo "FAIL: $f is $gz B gzip, budget $max B"; exit 1; }
@@ -190,7 +219,7 @@ only() { # package, what to import, the tag that must be in the bundle, the tag 
   echo "ok $1 $2"
 }
 for pkg in core react vue; do
-  case $pkg in core) b=defineBeam o=defineOrb w=defineWave g=defineGoo v=defineVox ;; *) b=Beam o=Orb w=Wave g=Goo v=Vox ;; esac
+  case $pkg in core) b=defineBeam o=defineOrb w=defineWave g=defineGoo v=defineVox h=defineHalo ;; *) b=Beam o=Orb w=Wave g=Goo v=Vox h=Halo ;; esac
   only $pkg $b ihui-beam ihui-orb
   only $pkg $b ihui-beam ihui-wave
   only $pkg $o ihui-orb ihui-beam
@@ -204,6 +233,11 @@ for pkg in core react vue; do
   for other in "$b ihui-beam" "$o ihui-orb" "$w ihui-wave" "$g ihui-goo"; do
     only $pkg ${other% *} ${other#* } ihui-vox
     only $pkg $v ihui-vox ${other#* }
+  done
+  # Halo shares Vox's sound.ts, whose warning says `ihui-vox:`; the component itself is the tag in quotes
+  for other in "$b ihui-beam" "$o ihui-orb" "$w ihui-wave" "$g ihui-goo" "$v ihui-vox"; do
+    only $pkg ${other% *} ${other#* } ihui-halo
+    only $pkg $h ihui-halo "[\"'\`]${other#* }[\"'\`]"
   done
 done
 echo "SMOKE PASS"

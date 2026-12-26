@@ -1,7 +1,7 @@
 {
   "name": "@ihateui/vue",
-  "version": "0.1.0-alpha.3",
-  "description": "Vue components for AI apps: Beam, an animated border light; Orb, a small sign of what your AI is doing; Wave, which carries one view into the next; Goo, liquid menus, cards and tabs; and Vox, light that rises with a voice.",
+  "version": "0.1.0-alpha.4",
+  "description": "Vue components for AI apps: Beam, an animated border light; Orb, a small sign of what your AI is doing; Wave, which carries one view into the next; Goo, liquid menus, cards and tabs; Vox, light that rises with a voice; and Halo, a ring of light for voice.",
   "license": "MIT",
   "repository": {
     "type": "git",

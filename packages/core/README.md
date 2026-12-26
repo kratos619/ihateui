@@ -7,8 +7,9 @@ Native custom elements for AI apps, with no dependencies. They work in plain HTM
 - **Wave**, `<ihui-wave>`: carries one view into the next with a wave of glass and coloured light, from where it was pressed. About 15 KB gzipped.
 - **Goo**, `<ihui-goo>`: liquid motion for a menu button, a status card or tabs, whose marker swallows unread badges. Under 10 KB gzipped.
 - **Vox**, `<ihui-vox>`: light that rises from the edge of a surface with a voice. Under 10 KB gzipped.
+- **Halo**, `<ihui-halo>`: a ring of light for voice, with room for a button or a picture in the middle. Under 12 KB gzipped.
 
-With a bundler you only ship the ones you use. Without one, each has its own file: `dist/ihui.min.js` is Beam, `dist/ihui-orb.min.js` is Orb, `dist/ihui-wave.min.js` is Wave, `dist/ihui-goo.min.js` is Goo and `dist/ihui-vox.min.js` is Vox.
+With a bundler you only ship the ones you use. Without one, each has its own file: `dist/ihui.min.js` is Beam, `dist/ihui-orb.min.js` is Orb, `dist/ihui-wave.min.js` is Wave, `dist/ihui-goo.min.js` is Goo, `dist/ihui-vox.min.js` is Vox and `dist/ihui-halo.min.js` is Halo.
 
 **Alpha:** names and defaults may still change between versions, so pin the exact one you use.
 
@@ -137,6 +138,32 @@ It is the surface itself: give it your background, corners and padding.
 - **Your colours:** five palettes, or your own through CSS variables
 
 Vox never asks for the microphone and never stops it: your app does both. Put `data-vox="clear"` on text the light can reach, so it stays readable, and say the state in words too. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/vox.md), which covers calls, colours and accessibility.
+
+## Halo
+
+```js
+import { defineHalo } from '@ihateui/core';
+
+defineHalo();
+```
+
+```html
+<ihui-halo state="listening" size="200">
+  <button type="button">Stop</button>
+</ihui-halo>
+```
+
+```js
+halo.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+```
+
+- **Three looks:** `glass`, thin rings of light; `silk`, a ribbon that turns over; `mono`, two quiet lines
+- **Five states:** `idle`, `listening`, `thinking`, `speaking` and `off`
+- **Any size:** 24 to 480 px
+- **Your colours:** five palettes, or your own through CSS variables, and a `mood` that tints them
+- **Fine tuning:** ten more settings, such as `rings`, `glow` and `bend`
+
+Halo never asks for the microphone and never stops it: your app does both. The light reaches past the ring, to 1.8 times its size, so leave room round it. Say the state in words too. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/halo.md), which covers every setting, calls, colours and accessibility.
 
 ## Licence
 

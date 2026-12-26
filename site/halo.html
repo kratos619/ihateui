@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo: a ring of light for voice | I Hate UI</title>
+<meta name="description" content="Halo is a ring of light for voice interfaces. It bends with the person talking, sends a light round while the AI thinks, and opens outward when it answers. Three looks, 18 settings and a free playground.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap doc">
+  <nav class="side" aria-label="Components and sections">
+    <h3>Components</h3>
+    <ul id="side"></ul>
+    <h3>On this page</h3>
+    <ul>
+      <li><a href="#examples">Examples</a></li>
+      <li><a href="#playground">Playground</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#settings">Settings</a></li>
+      <li><a href="#sound">Connect a voice</a></li>
+      <li><a href="#colours">Colours</a></li>
+      <li><a href="#room">Room and content</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+      <li><a href="#speed">Speed and support</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <div class="intro">
+      <div><h1>Halo</h1><p>A ring of light for voice. It bends with the person talking, sends a light round while the AI thinks, and opens outward when it answers. Put your own button or picture in the middle.</p></div>
+    </div>
+    <div class="bar2">
+      <nav class="opts" id="views" aria-label="View"><a class="btn" href="#examples">Preview</a><a class="btn" href="#install">Guide</a></nav>
+      <div class="opts"><div class="opts" id="fw" role="group" aria-label="Framework"></div><button type="button" class="btn main" id="copy-prompt">Copy prompt</button></div>
+    </div>
+
+    <div class="view" id="preview">
+      <h2 id="examples" class="sr">Examples</h2>
+      <div class="tiles h-tiles" id="example-tiles"></div>
+
+      <h2 id="playground">Playground</h2>
+      <p>Change anything, or try it with your own voice. The code follows, and so does the page address, so you can share what you made. Copy prompt takes the code and every setting to the AI tool you use.</p>
+      <div class="play">
+        <section class="stage h-stage" aria-label="Preview" id="stage"></section>
+        <div class="code" id="code"></div>
+        <div class="panel" id="panel">
+          <div role="group" aria-label="Look"><h3>Look</h3><div class="opts" data-key="look"></div><p class="dim v-note" id="look-note"></p></div>
+          <div role="group" aria-label="State"><h3>State</h3><div class="opts" data-key="state"></div><p class="dim v-note" id="state-note"></p></div>
+          <div role="group" aria-label="Voice"><h3>Voice</h3><div class="opts" data-key="voice"></div><p class="dim v-note" id="voice-note" role="status"></p></div>
+          <div role="group" aria-label="Palette"><h3>Palette</h3><div class="opts" data-key="palette"></div></div>
+          <div role="group" aria-label="Mood"><h3>Mood</h3><div class="opts" data-key="mood"></div></div>
+          <div role="group" aria-label="Theme"><h3>Theme</h3><div class="opts" data-key="theme"></div></div>
+          <div class="v-sliders" id="basic"></div>
+          <details class="h-fine" id="more"><summary>Fine tuning</summary><div class="v-sliders" id="fine"></div></details>
+          <button type="button" class="btn" id="reset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="guide">
+      <h2 id="install">Install</h2>
+      <div class="code" id="npm"></div>
+      <div class="prose"><p>Halo is an object of its own. Give it a size, and put a button, a picture or nothing inside.</p></div>
+      <div class="code" id="usage"></div>
+      <div class="prose"><p class="dim" id="note"></p></div>
+
+      <h2 id="settings">Settings</h2>
+      <p>The defaults are ready to use. Everything here is optional.</p>
+      <div class="table" tabindex="0" role="region" aria-label="Attributes"><table>
+        <thead><tr><th>Attribute</th><th>Values</th><th>Default</th><th>What it does</th></tr></thead>
+        <tbody id="settings-rows"></tbody>
+      </table></div>
+      <div class="table" tabindex="0" role="region" aria-label="Properties"><table>
+        <thead><tr><th>Property</th><th>What it takes</th></tr></thead>
+        <tbody>
+          <tr><td><code>stream</code></td><td>A <code>MediaStream</code> with sound: a microphone, or the other side of a call</td></tr>
+          <tr><td><code>level</code></td><td>A number from 0 to 1, or a function that returns one, read once per frame. For sound you measure yourself. <code>stream</code> wins over it</td></tr>
+          <tr><td><code>direction</code></td><td>Who is talking: -1 left to 1 right, or a function. The ring leans that way</td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose"><p>All three are used only while <code>state</code> is <code>listening</code> or <code>speaking</code>.</p></div>
+
+      <h2 id="sound">Connect a voice</h2>
+      <p>Ask for the microphone when the person presses a button, hand the stream over, and say what is happening with <code>state</code>.</p>
+      <div class="code" id="sound-code"></div>
+      <div class="prose"><ul>
+        <li>Halo never asks for the microphone, never plays or keeps the sound, and never stops a track. Your app does the asking and the stopping.</li>
+        <li>For a call, give it the other side's stream while it speaks. Chrome hands over a call's sound only while the call also plays in an <code>&lt;audio&gt;</code> or <code>&lt;video&gt;</code> element, as it does in a real call.</li>
+        <li>If you play the answer yourself, set <code>level</code> to its loudness.</li>
+      </ul></div>
+
+      <h2 id="colours">Colours</h2>
+      <p>Set two colours of your own, and a third for the middle if you like. They replace the palette.</p>
+      <div class="code" id="colour-code"></div>
+      <div class="prose">
+        <p><code>mood</code> tints whichever colours are set. Your app supplies it: Halo does not guess how someone feels.</p>
+        <p>Halo reads your background and draws light on a dark surface and deeper colour on a light one. If the background is an image, set <code>theme</code> yourself.</p>
+      </div>
+
+      <h2 id="room">Room and content</h2>
+      <div class="prose"><ul>
+        <li>In your layout, Halo takes its <code>size</code> and no more. The light reaches past it, to 1.8 times as wide, and never takes a click. A parent with <code>overflow: hidden</code> cuts it off, so leave room.</li>
+        <li>At a full voice the rings bend inward. With default settings, a circle of 30% of the size stays free of light. Bigger content sits on top of the light, so give it a background.</li>
+        <li>Under 60 px it draws fewer rings, so it stays clear at 24 px.</li>
+      </ul></div>
+
+      <h2 id="accessibility">Accessibility</h2>
+      <div class="prose"><ul>
+        <li>The light is hidden from screen readers and takes no clicks. Say the state in words too, in an element with <code>role="status"</code>. Do the same for <code>mood</code>.</li>
+        <li>With reduced motion, the ring holds still and only its brightness follows the voice.</li>
+        <li>In forced colours (Windows High Contrast), a plain border takes the place of the light.</li>
+      </ul></div>
+
+      <h2 id="speed">Speed and support</h2>
+      <p>Chrome on an Apple M1 Pro with a 120 Hz display, at 160 px each. Other machines will differ.</p>
+      <div class="table" tabindex="0" role="region" aria-label="Speed"><table>
+        <thead><tr><th>Measure</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>1 or 8 of any look, moving</td><td>8.3 ms a frame on average: 120 frames a second</td></tr>
+          <tr><td>20 of any look, at 1 pixel per CSS pixel</td><td>8.3 ms a frame on average</td></tr>
+          <tr><td>20 on a retina screen</td><td>mono: 8.3 ms. glass: 9.7 ms. silk: 13.3 ms, between 60 and 120 frames a second</td></tr>
+        </tbody>
+      </table></div>
+      <div class="prose"><ul>
+        <li>Every Halo on the page shares one WebGL context and one frame loop, so there is no limit from the browser on how many you use.</li>
+        <li>It stops working while it is off, hidden or out of sight.</li>
+        <li>Without WebGL 2 it shows a plain ring that still follows the voice.</li>
+        <li>It works under a strict Content Security Policy and loads nothing.</li>
+        <li>Tested with Chromium 160, Firefox 162 and WebKit 27.2, the engine behind Safari.</li>
+      </ul><p><a id="full" href="">Read the full guide on GitHub</a></p></div>
+    </div>
+  </main>
+</div>
+<script type="module">
+  import { defineHalo } from './ihui-halo.min.js';
+  import { $, $$, REPO, cap, copy, frameworks, indent, install, showCode, views } from './site.js';
+  defineHalo();
+
+  /* ---------- Every setting, once. The controls, the table and the prompt are all made from this list ----------
+     values: the words it takes, or [lowest, highest, step]. looks: only for these. says, by: where a look has its own limits */
+  const SETTINGS = [
+    { name: 'state', group: 'basic', values: ['idle', 'listening', 'thinking', 'speaking', 'off'], fallback: 'idle', note: 'What the voice is doing' },
+    { name: 'look', group: 'basic', values: ['glass', 'silk', 'mono'], fallback: 'glass', note: 'Thin rings of light, a ribbon that turns over, or two quiet lines' },
+    { name: 'palette', group: 'basic', values: ['spectrum', 'aurora', 'ember', 'iris', 'mono'], fallback: 'spectrum', note: 'The colours of glass and silk' },
+    { name: 'mood', group: 'basic', values: ['positive', 'calm', 'negative'], fallback: 'none', note: 'Tints the colours to how the voice feels, if the app knows' },
+    { name: 'theme', group: 'basic', values: ['dark', 'light'], fallback: 'read from the background', note: 'The surface behind it. Set it only when the background is an image' },
+    { name: 'size', group: 'basic', values: [24, 480, 4], fallback: 160, note: 'Width and height in px' },
+    { name: 'strength', group: 'basic', values: [0.2, 2, 0.1], fallback: 1, note: 'How bright' },
+    { name: 'speed', group: 'basic', values: [0.2, 3, 0.1], fallback: 1, note: 'The pace of all movement' },
+    { name: 'sensitivity', group: 'basic', values: [0.2, 4, 0.1], fallback: 1, note: 'Raise it for a quiet source, lower it for a loud one' },
+    { name: 'rings', group: 'fine', values: [1, 16, 1], fallback: 6, by: { silk: [6, 16, 1, 14], mono: [2, 3, 1, 2] }, says: ['1 to 16 in glass, 6 to 16 in silk, 2 or 3 in mono', '6 in glass, 14 in silk, 2 in mono'], note: 'How many rings, or threads in the ribbon' },
+    { name: 'line', group: 'fine', values: [0.5, 2, 0.1], fallback: 1, note: 'How thick the lines are' },
+    { name: 'open', group: 'fine', values: [0, 2, 0.1], fallback: 1, note: 'How far the rings fan apart, or how wide the ribbon is' },
+    { name: 'bend', group: 'fine', values: [0, 1.5, 0.1], fallback: 1, note: 'How deep a voice bends the ring' },
+    { name: 'twist', group: 'fine', values: [1, 2, 1], fallback: 1, looks: ['silk'], note: 'How often the ribbon turns over. A whole number. Silk only' },
+    { name: 'glow', group: 'fine', values: [0, 2, 0.1], fallback: 1, note: 'The light round the lines' },
+    { name: 'spot', group: 'fine', values: [0, 2, 0.1], fallback: 1, note: 'How strong the white spot is' },
+    { name: 'tail', group: 'fine', values: [0.3, 2, 0.1], fallback: 1, note: 'How long the tail of the thinking light is' },
+    { name: 'ripples', group: 'fine', values: [0, 2, 0.1], fallback: 1, note: 'The soft rings sent out while speaking' },
+    { name: 'pull', group: 'fine', values: [0, 1, 0.1], fallback: 0, note: 'How much the ring bends to the pointer' },
+  ];
+  const isRange = (s) => typeof s.values[0] === 'number', named = (n) => SETTINGS.find((s) => s.name === n).values;
+  const says = (s) => s.says ?? [isRange(s) ? `${s.values[0]} to ${s.values[1]}` : s.values.join(', '), String(s.fallback)];
+  $('#settings-rows').innerHTML = SETTINGS.map((s) => `<tr><td><code>${s.name}</code></td><td>${says(s)[0]}</td><td>${says(s)[1]}</td><td>${s.note}</td></tr>`).join('');
+
+  // "brand" is this page's name for your own two colours
+  const BRAND = { '--ihui-halo-from': '#ff5c39', '--ihui-halo-to': '#7a5cff' };
+  const styleOf = (vars) => Object.entries(vars).map(([k, v]) => `${k}: ${v}`).join('; ');
+
+  const svg = (d, w = 1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I = {
+    mic: svg('<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/>'),
+    close: svg('<path d="m7 7 10 10M17 7 7 17"/>', 2.1),
+    stop: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.5"/></svg>',
+  };
+
+  /* ---------- A pretend voice: syllables with natural gaps, tied to the words on screen. Silent. ---------- */
+  // ponytail: Speech repeats vox.html, and Talk is close to it. Move both to a shared file when a third page needs them.
+  class Speech {
+    constructor(text) {
+      const rnd = (n) => { const x = Math.sin(n * 91.7 + text.length) * 4375.5; return x - Math.floor(x); };
+      let t = 0.25;
+      this.words = []; this.beats = [];
+      text.split(' ').forEach((w, i) => {
+        const syllables = Math.max(1, Math.round(w.replace(/\W/g, '').length / 3));
+        this.words.push([t, w]);
+        for (let k = 0; k < syllables; k++) { this.beats.push([t + 0.07, 0.055 + 0.04 * rnd(i + k), 0.42 + 0.58 * rnd(i * 7 + k * 3)]); t += 0.13 + 0.07 * rnd(i + k * 5); }
+        t += /[.,?!]$/.test(w) ? 0.34 : 0.045;
+      });
+      this.end = t + 0.15;
+    }
+    at(t) {
+      let v = 0;
+      for (const [c, w, a] of this.beats) { const d = (t - c) / w; if (d > -3 && d < 3) v += a * Math.exp(-d * d); }
+      return Math.min(1, v * (0.9 + 0.1 * Math.sin(t * 47)));
+    }
+  }
+  const TALKS = [
+    ['Move my dentist visit to Thursday morning.', 'Done. You are in at 9:30 on Thursday, and I pushed your standup to 11.'],
+    ['What should I cook with leeks and two eggs?', 'A leek frittata. It takes about twenty minutes, and you only need one pan.'],
+    ['Read me the last message from Priya.', 'She says the train is on time, and she will meet you by the north exit.'],
+  ];
+  const NOW = { idle: 'Ready', listening: 'Listening', thinking: 'Thinking', speaking: 'Speaking', off: 'Off' };
+  /** Runs listening, thinking, speaking, idle on one or more rings, and prints the words into `said`. `only` keeps it in one state. */
+  class Talk {
+    constructor(rings, { talks = TALKS, loop = true, only, said, onState } = {}) { Object.assign(this, { rings: [rings].flat(), talks, loop, only, said, onState, n: 0 }); }
+    set(state) { this.rings.forEach((r) => { r.state = state; }); this.onState?.(state, this.n); }
+    level(v) { this.rings.forEach((r) => { r.level = v; }); }
+    say(text, then) {
+      const s = new Speech(text), t0 = performance.now(), now = () => (performance.now() - t0) / 1000;
+      let shown = 0;
+      if (this.said) { this.said.classList.remove('off'); this.said.textContent = ''; }
+      this.level(() => s.at(now()));
+      this.words = setInterval(() => {
+        while (this.said && shown < s.words.length && s.words[shown][0] <= now()) { const w = document.createElement('span'); w.textContent = s.words[shown++][1] + ' '; this.said.append(w); }
+        if (now() >= s.end) { clearInterval(this.words); this.level(0); then(); }
+      }, 40);
+    }
+    start() {
+      this.stop();
+      const [ask, reply] = this.talks[this.n++ % this.talks.length], wait = (ms, f) => { this.timer = setTimeout(f, ms); };
+      if (this.only) { this.set(this.only); this.say(this.only === 'speaking' ? reply : ask, () => wait(900, () => this.start())); return this; }
+      this.set('listening');
+      this.say(ask, () => wait(450, () => {
+        this.set('thinking'); this.said?.classList.add('off');
+        wait(3600, () => { this.set('speaking'); this.say(reply, () => { this.set('idle'); if (this.loop) wait(2400, () => this.start()); }); });
+      }));
+      return this;
+    }
+    stop() { clearTimeout(this.timer); clearInterval(this.words); this.level(0); return this; }
+  }
+
+  /* ---------- Examples ---------- */
+  const round = (icon, label) => `<button type="button" class="v-round" aria-label="${label}">${I[icon]}</button>`;
+  const LOOK_NOTES = {
+    glass: 'Thin rings of light that touch at one point and fan apart from it as a voice opens them.',
+    silk: 'A ribbon of fine threads that turns over on its way round, with a colour on each side.',
+    mono: 'Two quiet lines in light or dark ink that pass over and under each other.',
+  };
+  const TILES = [
+    ...[['glass', 'spectrum'], ['silk', 'iris'], ['mono', 'mono']].map(([look, palette]) => ({ size: 'h-look', name: cap(look), note: { glass: 'Rings of light', silk: 'A ribbon that turns', mono: 'Two quiet lines' }[look], html: `<ihui-halo look="${look}" palette="${palette}" size="170" pull="0.5"></ihui-halo>` })),
+    { size: 'w5 tall2', name: 'Voice screen', note: 'A whole conversation', html: `<div class="v-phone h-phone"><div class="v-top"><b>Voice</b><span class="v-now">Ready</span></div><ihui-halo size="180"></ihui-halo><p class="v-said off">Say something</p><div class="v-row">${round('mic', 'Mute')}${round('close', 'Close')}</div></div>`, wire: (tile) => new Talk($('ihui-halo', tile), { said: $('.v-said', tile), onState: (s) => { $('.v-now', tile).textContent = NOW[s]; } }).start() },
+    { size: 'w7', name: 'Message box', note: 'Press the microphone', html: `<div class="h-box"><p class="v-said off">Ask anything</p><ihui-halo size="48" state="off">${round('mic', 'Talk')}</ihui-halo></div>`, wire(tile) {
+      const halo = $('ihui-halo', tile), mic = $('.v-round', tile), text = $('.v-said', tile);
+      const show = (on) => { mic.classList.toggle('on', on); mic.innerHTML = on ? I.stop : I.mic; mic.setAttribute('aria-label', on ? 'Stop' : 'Talk'); };
+      const talk = new Talk(halo, { said: text, loop: false, onState: (s) => { if (s === 'idle') { show(false); setTimeout(() => { if (halo.state === 'idle') halo.state = 'off'; }, 1600); } } });
+      mic.addEventListener('click', () => {
+        if (!mic.classList.contains('on')) { show(true); talk.start(); return; }
+        talk.stop(); show(false); halo.state = 'off'; text.textContent = 'Ask anything'; text.classList.add('off');
+      });
+    } },
+    { size: 'w7', name: 'Two people', note: 'It leans to whoever is talking', html: '<div class="h-call"><div class="h-who"><span class="h-face" aria-hidden="true">PN</span>Priya</div><ihui-halo size="140" look="silk" palette="aurora"></ihui-halo><div class="h-who"><span class="h-face" aria-hidden="true">TO</span>Tomas</div></div>', wire(tile) {
+      const halo = $('ihui-halo', tile), who = $$('.h-who', tile);
+      let side = -1;
+      halo.direction = () => side;
+      new Talk(halo, { only: 'listening', talks: [['The train is on time, meet me by the north exit.'], ['Good. I booked the table for eight.']], onState: (_, n) => { side = n % 2 ? -1 : 1; who.forEach((w, i) => w.classList.toggle('on', i === (side > 0 ? 1 : 0))); } }).start();
+    } },
+    { size: 'w6', name: 'Round a picture', note: 'Anything can sit in the middle', html: '<ihui-halo size="136" palette="ember"><span class="h-face lg" aria-hidden="true">AK</span></ihui-halo>', wire: (tile) => new Talk($('ihui-halo', tile), { only: 'speaking' }).start() },
+    { size: 'w6', name: 'Next to text', note: 'Clear from 24 px', html: '<div class="h-lines"><p><ihui-halo size="28" state="thinking"></ihui-halo>Reading three files</p><p><ihui-halo size="28" class="h-ear"></ihui-halo>Listening</p><p><ihui-halo size="28" look="mono" state="thinking"></ihui-halo>Looking for a time</p></div>', wire: (tile) => new Talk($('.h-ear', tile), { only: 'listening' }).start() },
+  ];
+  for (const { size, name, note, html, wire } of TILES) {
+    const t = document.createElement('section');
+    t.className = `tile ${size}`;
+    t.innerHTML = `<div class="show">${html}</div><div class="cap"><p><b>${name}</b>${note}</p></div>`;
+    $('#example-tiles').append(t);
+    wire?.(t);
+  }
+  new Talk($$('.h-look ihui-halo')).start(); // one conversation drives all three
+
+  /* ---------- Code for each framework ---------- */
+  const PASCAL = (fw) => fw === 'React' || fw === 'Vue';
+  const tag = (fw, opts, vars = {}) => {
+    const name = PASCAL(fw) ? 'Halo' : 'ihui-halo', css = Object.entries(vars);
+    const one = ([k, v]) => (typeof v === 'string' ? ` ${k}="${v}"` : fw === 'React' ? ` ${k}={${v}}` : fw === 'Vue' ? ` :${k}="${v}"` : ` ${k}="${v}"`);
+    const style = !css.length ? '' : fw === 'React' ? ` style={{ ${css.map(([k, v]) => `'${k}': '${v}'`).join(', ')} }}` : ` style="${styleOf(vars)}"`;
+    return `<${name}${opts.map(one).join('')}${style}>\n  <button type="button">Talk</button>\n</${name}>`;
+  };
+  const usage = (fw, code) => ({
+    React: `import { Halo } from '@ihateui/react';\n\nexport function Example() {\n  return (\n${indent(code, 4)}\n  );\n}`,
+    Vue: `<script setup>\nimport { Halo } from '@ihateui/vue';\n<\/script>\n\n<template>\n${indent(code, 2)}\n</template>`,
+    Angular: `import { Component } from '@angular/core';\nimport { Halo } from '@ihateui/angular';\n\n@Component({\n  selector: 'app-example',\n  standalone: true,\n  imports: [Halo],\n  template: \`\n${indent(code, 4)}\n  \`,\n})\nexport class Example {}`,
+  })[fw] ?? `${code}\n\n<script type="module">\n  import { defineHalo } from '@ihateui/core';\n  defineHalo();\n<\/script>`;
+  const SOUND = {
+    React: `import { useEffect, useState } from 'react';
+import { Halo } from '@ihateui/react';
+
+export function Talk() {
+  const [mic, setMic] = useState(null); // TypeScript: useState<MediaStream | null>(null)
+  const [problem, setProblem] = useState('');
+
+  // Halo never stops the microphone, so your app does
+  useEffect(() => () => mic?.getTracks().forEach((track) => track.stop()), [mic]);
+
+  async function toggle() {
+    if (mic) return setMic(null);
+    try {
+      setMic(await navigator.mediaDevices.getUserMedia({ audio: true }));
+      setProblem('');
+    } catch {
+      setProblem('Allow the microphone to talk.');
+    }
+  }
+
+  return (
+    <>
+      <Halo stream={mic} state={mic ? 'listening' : 'idle'}>
+        <button type="button" onClick={toggle}>{mic ? 'Stop' : 'Talk'}</button>
+      </Halo>
+      <p role="status">{problem || (mic ? 'Listening' : 'Ready')}</p>
+    </>
+  );
+}`,
+    Vue: `<script setup>
+import { onUnmounted, ref, shallowRef } from 'vue';
+import { Halo } from '@ihateui/vue';
+
+const mic = shallowRef(null);
+const problem = ref('');
+
+// Halo never stops the microphone, so your app does
+function stop() {
+  mic.value?.getTracks().forEach((track) => track.stop());
+  mic.value = null;
+}
+onUnmounted(stop);
+
+async function toggle() {
+  if (mic.value) return stop();
+  try {
+    mic.value = await navigator.mediaDevices.getUserMedia({ audio: true });
+    problem.value = '';
+  } catch {
+    problem.value = 'Allow the microphone to talk.';
+  }
+}
+<\/script>
+
+<template>
+  <Halo :stream="mic" :state="mic ? 'listening' : 'idle'">
+    <button type="button" @click="toggle">{{ mic ? 'Stop' : 'Talk' }}</button>
+  </Halo>
+  <p role="status">{{ problem || (mic ? 'Listening' : 'Ready') }}</p>
+</template>`,
+    Angular: `import { Component, signal, type OnDestroy } from '@angular/core';
+import { Halo } from '@ihateui/angular';
+
+@Component({
+  selector: 'app-talk',
+  standalone: true,
+  imports: [Halo],
+  template: \`
+    <ihui-halo [stream]="mic()" [state]="mic() ? 'listening' : 'idle'">
+      <button type="button" (click)="toggle()">{{ mic() ? 'Stop' : 'Talk' }}</button>
+    </ihui-halo>
+    <p role="status">{{ problem() || (mic() ? 'Listening' : 'Ready') }}</p>
+  \`,
+})
+export class Talk implements OnDestroy {
+  mic = signal<MediaStream | null>(null);
+  problem = signal('');
+
+  async toggle() {
+    if (this.mic()) return this.stop();
+    try {
+      this.mic.set(await navigator.mediaDevices.getUserMedia({ audio: true }));
+      this.problem.set('');
+    } catch {
+      this.problem.set('Allow the microphone to talk.');
+    }
+  }
+
+  // Halo never stops the microphone, so your app does
+  stop() {
+    this.mic()?.getTracks().forEach((track) => track.stop());
+    this.mic.set(null);
+  }
+  ngOnDestroy() {
+    this.stop();
+  }
+}`,
+    HTML: `const halo = document.querySelector('ihui-halo');
+const status = document.querySelector('#status'); // <p id="status" role="status">Ready</p>
+
+halo.querySelector('button').addEventListener('click', async () => {
+  if (halo.stream) {
+    halo.stream.getTracks().forEach((track) => track.stop()); // Halo never stops it for you
+    halo.stream = null;
+    halo.state = 'idle';
+    status.textContent = 'Ready';
+    return;
+  }
+  try {
+    halo.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    halo.state = 'listening'; // then 'thinking', then 'speaking'
+    status.textContent = 'Listening';
+  } catch {
+    status.textContent = 'Allow the microphone to talk.';
+  }
+});`,
+  };
+  const NOTES = {
+    HTML: 'This import needs a bundler such as Vite. Without one, copy dist/ihui-halo.min.js from the package and import that file instead.',
+    React: 'Works with React 16.14 to 19 and the Next.js App Router. Types are included. Every setting is a prop, level, direction and stream too, and ref gives you the element.',
+    Vue: 'Works with Vue 3.2.47 to 3.5. Types are included, and there is no compiler setting to change. Every setting is a prop, level, direction and stream too.',
+    Angular: 'Works with Angular 16.2 to 22. Add Halo to imports, with no schema needed. Every setting is a typed input, level, direction and stream too.',
+  };
+  /** For whichever AI tool the person uses. Plain text: this page sends nothing anywhere. */
+  const prompt = (fw, code) => `I am using Halo, a ring of light for voice, from the ihateui package.
+Install: ${install(fw)}
+
+My current code (${fw}):
+${usage(fw, code)}
+
+All settings. Do not use any others:
+${SETTINGS.map((s) => `${s.name}: ${says(s)[0]}, default ${says(s)[1]}. ${s.note}.`).join('\n')}
+
+${{ HTML: 'As properties, not attributes', Angular: 'Also inputs' }[fw] ?? 'Also props'}: stream (a MediaStream), level (0 to 1, or a function), direction (-1 left to 1 right, or a function). They are used only while listening or speaking, and stream wins over level.
+Own colours: set --ihui-halo-from and --ihui-halo-to in CSS.
+
+Rules:
+- My app asks for the microphone and stops it. Halo does neither.
+- Say the state in words too, in an element with role="status".
+- If the app sets mood, say that in words as well.
+- Use state "off" when no voice is expected.
+- Leave room round it: the light reaches past its box.
+
+Ask me what I want to change, then give me the new code.`;
+
+  /* ---------- Playground ---------- */
+  const FIRST = { look: 'glass', state: 'auto', palette: 'spectrum', mood: 'none', theme: 'page', size: 240 };
+  const STATE_NOTES = {
+    auto: 'Runs a whole conversation: listening, thinking, speaking, then idle.',
+    idle: 'Nearly one clean circle, breathing slowly.',
+    listening: 'Bends with the person talking. Low tones make the big curves, high tones the fine ones.',
+    thinking: 'A bright light with a tail runs round the ring while a reply is prepared.',
+    speaking: 'Opens wider and sends soft rings outward, so an answer looks different from a question.',
+    off: 'Fades out and stops all work.',
+  };
+  const DEMO = 'The demo voice is made up and silent.';
+  const VALUES = { look: named('look'), state: ['auto', ...named('state')], voice: ['demo', 'mic'], palette: [...named('palette'), 'brand'], mood: ['none', ...named('mood')], theme: ['page', ...named('theme')] };
+  const LABEL = { auto: 'Conversation', demo: 'Demo voice', mic: 'My microphone', brand: 'Your colours', page: 'From the page' };
+  const SLIDERS = SETTINGS.filter(isRange), set = { ...FIRST }, params = new URLSearchParams(location.search), stage = $('#stage'), voiceNote = $('#voice-note');
+  /** [lowest, highest, step, default] of a slider for the look that is chosen. */
+  const range = (s) => s.by?.[set.look] ?? [...s.values, s.fallback];
+
+  for (const key of Object.keys(VALUES)) if (key !== 'voice' && VALUES[key].includes(params.get(key))) set[key] = params.get(key);
+  for (const s of SLIDERS) { const [min, max] = range(s), n = parseFloat(params.get(s.name)); if (n >= min && n <= max) set[s.name] = n; }
+  for (const [key, values] of Object.entries(VALUES)) $(`#panel [data-key=${key}]`).innerHTML = values.map((v) => `<button type="button" data-value="${v}">${LABEL[v] ?? cap(v)}</button>`).join('');
+  for (const group of ['basic', 'fine']) $(`#${group}`).innerHTML = SLIDERS.filter((s) => s.group === group).map((s) => `<label class="slide">${cap(s.name)}<input type="range" id="${s.name}" title="${s.note}"><output></output></label>`).join('');
+  $('#more').open = SLIDERS.some((s) => s.group === 'fine' && s.name in set);
+
+  stage.innerHTML = `<ihui-halo>${round('mic', 'Talk')}</ihui-halo>`;
+  const halo = $('ihui-halo', stage), middle = $('button', stage);
+  let mic = null, talk = null, playing = '', snippet = '';
+  let fw = frameworks($('#fw'), (v) => { fw = v; codes(); });
+  const codes = () => {
+    const opts = SETTINGS.map(({ name }) => [name, name === 'state' && set.state === 'auto' ? 'listening' : set[name]])
+      .filter(([k, v]) => k === 'state' || (v !== undefined && !['none', 'page', 'brand'].includes(v) && v !== SETTINGS.find((s) => s.name === k).fallback));
+    snippet = tag(fw, opts, set.palette === 'brand' ? BRAND : {});
+    showCode($('#code'), snippet);
+    showCode($('#npm'), install(fw));
+    showCode($('#usage'), usage(fw, tag(fw, [['state', 'listening']])));
+    showCode($('#sound-code'), SOUND[fw]);
+    $('#note').textContent = NOTES[fw];
+  };
+  /** Starts the voice the panel asks for. */
+  const play = () => {
+    talk?.stop();
+    talk = null;
+    halo.stream = mic;
+    if (!mic && ['auto', 'listening', 'speaking'].includes(set.state)) talk = new Talk(halo, { only: set.state === 'auto' ? undefined : set.state }).start();
+    else halo.state = set.state === 'auto' ? 'listening' : set.state;
+  };
+  const render = () => {
+    const key = `${set.state} ${!!mic}`;
+    if (key !== playing) { playing = key; play(); }
+    halo.look = set.look;
+    halo.palette = set.palette;
+    halo.mood = set.mood === 'none' ? null : set.mood;
+    halo.theme = set.theme === 'page' ? null : set.theme;
+    stage.dataset.surface = set.theme;
+    for (const [k, v] of Object.entries(BRAND)) set.palette === 'brand' ? halo.style.setProperty(k, v) : halo.style.removeProperty(k);
+    for (const s of SLIDERS) {
+      const [min, max, step, first] = range(s), input = $(`#${s.name}`);
+      halo[s.name] = set[s.name];
+      Object.assign(input, { min, max, step });
+      input.value = set[s.name] ?? first;
+      input.nextElementSibling.value = set[s.name] ?? first;
+      input.parentElement.hidden = !!s.looks && !s.looks.includes(set.look);
+    }
+    middle.hidden = halo.size < 90; // no room for a button
+    middle.classList.toggle('on', !!mic);
+    middle.innerHTML = mic ? I.stop : I.mic;
+    middle.setAttribute('aria-label', mic ? 'Stop my microphone' : 'Use my microphone');
+    const shown = { ...set, voice: mic ? 'mic' : 'demo' };
+    $$('#panel [data-key] button').forEach((b) => b.setAttribute('aria-pressed', String(shown[b.parentElement.dataset.key] === b.dataset.value)));
+    $('#look-note').textContent = LOOK_NOTES[set.look];
+    $('#state-note').textContent = STATE_NOTES[set.state];
+    const q = new URLSearchParams(Object.entries(set).filter(([k, v]) => v !== FIRST[k])).toString();
+    try { history.replaceState(null, '', (q ? `?${q}` : location.pathname) + location.hash); } catch { /* Safari limits how often this may run; the next change catches up */ }
+    codes();
+  };
+  const hush = () => { mic?.getTracks().forEach((t) => t.stop()); mic = null; voiceNote.textContent = DEMO; voiceNote.classList.remove('err'); };
+  async function voice(v) {
+    if (v === 'demo') { hush(); return render(); }
+    if (mic) return;
+    try {
+      mic = await navigator.mediaDevices.getUserMedia({ audio: true });
+      voiceNote.textContent = 'Listening to your microphone. The sound stays on this page.';
+      voiceNote.classList.remove('err');
+    } catch {
+      voiceNote.textContent = 'The browser did not give access to a microphone. Allow it in the address bar, then try again.';
+      voiceNote.classList.add('err');
+    }
+    render();
+  }
+  /** Keeps only what differs from the element's own default, so the code stays short. */
+  const change = (name, value) => {
+    const s = SLIDERS.find((x) => x.name === name);
+    if (s && value === range(s)[3] && !(name in FIRST)) delete set[name];
+    else set[name] = value;
+  };
+  $('#panel').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-key] button');
+    if (!b) return;
+    const key = b.parentElement.dataset.key;
+    if (key === 'voice') { voice(b.dataset.value); return; }
+    if (key === 'look' && b.dataset.value !== set.look) { delete set.rings; delete set.twist; } // each look has its own
+    change(key, b.dataset.value);
+    render();
+  });
+  $('#panel').addEventListener('input', (e) => { change(e.target.id, Number(e.target.value)); render(); });
+  middle.addEventListener('click', () => voice(mic ? 'demo' : 'mic'));
+  $('#reset').addEventListener('click', () => { hush(); for (const k in set) delete set[k]; Object.assign(set, FIRST); render(); });
+
+  $('#copy-prompt').addEventListener('click', (e) => copy(e.target, prompt(fw, snippet)));
+  showCode($('#colour-code'), `/* Two colours; the middle is blended for you */
+ihui-halo.brand { ${styleOf(BRAND)}; }
+
+/* Or choose the middle yourself */
+ihui-halo.lagoon { --ihui-halo-from: #12b5a6; --ihui-halo-via: #3f7bff; --ihui-halo-to: #8b5cff; }`);
+  $('#full').href = `${REPO}/blob/main/docs/halo.md`;
+  hush(); render(); views();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ihui-halo test page</title>
+<link rel="icon" href="data:,">
+<style>
+  html { color-scheme: dark; }
+  body { margin: 0; font: 15px/1.4 system-ui, sans-serif; background: #14121a; color: #f3eef5; }
+  body.light { background: #f7f5f8; color: #1d1820; }
+  html:has(body.light) { color-scheme: light; }
+  main { display: flex; flex-wrap: wrap; gap: 70px; padding: 70px; }
+  main.tight { gap: 4px; padding: 30px; }
+  button { font: inherit; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main id="host"></main>
+<script type="module">
+// ?theme=dark|light&n=<count>&level=<0..1>&hidden, and any attribute of ihui-halo except theme, such as look=silk&size=96
+import { defineHalo } from '/packages/core/dist/ihui-halo.min.js';
+
+const { theme, n = 1, level = 0.7, hidden, ...rest } = Object.fromEntries(new URLSearchParams(location.search)), host = document.getElementById('host');
+if (theme === 'light') document.body.className = 'light';
+const add = ({ level: loud = +level, ...over } = {}) => {
+  const el = document.createElement('ihui-halo'), all = { ...rest, ...over };
+  for (const k in all) if (all[k] !== undefined) el.setAttribute(k, all[k]);
+  if (hidden !== undefined) el.className = 'hidden';
+  el.innerHTML = '<button type="button">Talk</button>';
+  el.level = loud;
+  host.append(el);
+  return el;
+};
+for (let i = 0; i < +n; i++) add();
+defineHalo();
+Object.assign(window, { add, load: (path) => import(path), ready: true });
+</script>
+</body>
+</html>

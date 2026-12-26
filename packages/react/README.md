@@ -1,6 +1,6 @@
 # @ihateui/react
 
-React components for AI apps: `<Beam>`, an animated border light for prompt boxes, cards and buttons, `<Orb>`, a small sign of what your AI is doing, `<Wave>`, which carries one view into the next, `<Goo>`, liquid menus, cards and tabs, and `<Vox>`, light that rises with a voice. Works with React 16.14 to 19 and the Next.js App Router. Types are included.
+React components for AI apps: `<Beam>`, an animated border light for prompt boxes, cards and buttons, `<Orb>`, a small sign of what your AI is doing, `<Wave>`, which carries one view into the next, `<Goo>`, liquid menus, cards and tabs, `<Vox>`, light that rises with a voice, and `<Halo>`, a ring of light for voice. Works with React 16.14 to 19 and the Next.js App Router. Types are included.
 
 **Alpha:** names and defaults may still change between versions, so pin the exact one you use.
 
@@ -171,6 +171,41 @@ export function Composer({ mic, busy }) {
 | `level` | 0 to 1, or a function that returns it, read once per frame | `0` |
 
 Vox never asks for the microphone and never stops it: your app does both. Put `data-vox="clear"` on text the light can reach, so it stays readable, and say the state in words too. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/vox.md), which covers calls, colours and accessibility.
+
+## Halo
+
+A ring of light for voice interfaces. It bends with the person talking, sends a light round while the AI thinks, and opens outward when the AI answers. Put your own button or picture in the middle.
+
+```jsx
+import { Halo } from '@ihateui/react';
+
+export function Voice({ mic, busy }) {
+  return (
+    <Halo stream={mic} state={busy ? 'thinking' : mic ? 'listening' : 'idle'} size={200}>
+      <button type="button">Stop</button>
+    </Halo>
+  );
+}
+```
+
+| Prop | Values | Default |
+|---|---|---|
+| `look` | `glass`, `silk`, `mono` | `glass` |
+| `state` | `idle`, `listening`, `thinking`, `speaking`, `off` | `idle` |
+| `palette` | `spectrum`, `aurora`, `ember`, `iris`, `mono` | `spectrum` |
+| `mood` | `positive`, `calm`, `negative` | none |
+| `theme` | `dark`, `light` | read from the background |
+| `size` | 24 to 480 px | `160` |
+| `strength` | 0.2 to 2: how bright | `1` |
+| `speed` | 0.2 to 3 | `1` |
+| `sensitivity` | 0.2 to 4: raise it for a quiet source | `1` |
+| `stream` | A `MediaStream` with sound, such as a microphone or a call | none |
+| `level` | 0 to 1, or a function that returns it, read once per frame | `0` |
+| `direction` | Who is talking: -1 left to 1 right, or a function | `0` |
+
+For fine tuning there are also `rings`, `line`, `open`, `bend`, `twist`, `glow`, `spot`, `tail`, `ripples` and `pull`.
+
+Halo never asks for the microphone and never stops it: your app does both. The light reaches past the ring, to 1.8 times its size, so leave room round it. Say the state in words too. See the [full guide](https://github.com/kratos619/ihateui/blob/main/docs/halo.md), which covers every setting, calls, colours and accessibility.
 
 ## Licence
 
